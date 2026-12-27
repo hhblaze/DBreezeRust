@@ -4,7 +4,7 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 use std::{fs, thread};
 
-fn checksum(key: i64, v: &[u8]) -> u64 {
+pub(crate) fn checksum(key: i64, v: &[u8]) -> u64 {
     let a = (key as u64)
         .wrapping_mul(6364136223846793005)
         .wrapping_add((v.len() as u64).wrapping_mul(1442695040888963407));
@@ -12,7 +12,7 @@ fn checksum(key: i64, v: &[u8]) -> u64 {
     b.wrapping_mul(1099511628211) ^ v[v.len() - 1] as u64
 }
 
-fn report(
+pub(crate) fn report(
     dir: &Path,
     label: &str,
     count: usize,
@@ -34,12 +34,12 @@ fn report(
     Ok(())
 }
 
-struct Input {
-    random: Vec<i64>,
+pub(crate) struct Input {
+    pub(crate) random: Vec<i64>,
     values: Vec<u8>,
 }
 impl Input {
-    fn load(folder: &Path, n: usize) -> Result<Self> {
+    pub(crate) fn load(folder: &Path, n: usize) -> Result<Self> {
         let mut bytes = fs::read(folder.join(format!("{n}.bin")))?;
         let values = bytes.split_off(n * 8);
         assert_eq!(values.len(), 2048 * 256);
@@ -49,7 +49,7 @@ impl Input {
             .collect();
         Ok(Self { random, values })
     }
-    fn value(&self, k: i64, updated: bool) -> &[u8] {
+    pub(crate) fn value(&self, k: i64, updated: bool) -> &[u8] {
         let i = ((k as usize & 1023) + 1024 * usize::from(updated)) * 256;
         &self.values[i..i + 256]
     }
@@ -331,15 +331,25 @@ impl Input {
             workers * per,
         )
     }
-    fn run(&self, root: &Path) -> Result<()> {
+    pub(crate) fn run(&self, root: &Path, common_only: bool) -> Result<()> {
         let n = self.random.len();
         let main = root.join("seq");
         let seq: Vec<_> = (0..n as i64).collect();
-        for label in ["seq", "batch", "batch_append"] {
+        let inserts = if common_only {
+            &["seq", "batch"][..]
+        } else {
+            &["seq", "batch", "batch_append"]
+        };
+        for &label in inserts {
             self.write(&root.join(label), label, &seq)?;
         }
         self.workers(&root.join("parallel"), true)?;
-        for label in ["random", "random_rks"] {
+        let random_inserts = if common_only {
+            &["random"][..]
+        } else {
+            &["random", "random_rks"]
+        };
+        for &label in random_inserts {
             self.write(&root.join(label), label, &self.random)?;
         }
         for label in ["point", "mixed", "forward", "backward", "ranges"] {
@@ -347,13 +357,18 @@ impl Input {
         }
         self.workers(&main, false)?;
         self.read(&root.join("prefix"), "prefix")?;
-        for label in [
-            "update",
-            "update_rks",
-            "update_append",
-            "delete",
-            "delete_sorted",
-        ] {
+        let edits = if common_only {
+            &["update", "delete"][..]
+        } else {
+            &[
+                "update",
+                "update_rks",
+                "update_append",
+                "delete",
+                "delete_sorted",
+            ]
+        };
+        for &label in edits {
             let dir = root.join(label);
             fs::create_dir(&dir)?;
             for e in fs::read_dir(&main)? {
@@ -373,6 +388,7 @@ impl Input {
         Ok(())
     }
 }
+#[allow(dead_code)]
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     for n in [10_000, 1_000_000] {
@@ -381,7 +397,7 @@ fn main() -> Result<()> {
         }
         let home = Path::new(&args[1]).join(n.to_string());
         fs::create_dir(&home)?;
-        Input::load(Path::new(&args[2]), n)?.run(&home)?;
+        Input::load(Path::new(&args[2]), n)?.run(&home, false)?;
     }
     Ok(())
 }
