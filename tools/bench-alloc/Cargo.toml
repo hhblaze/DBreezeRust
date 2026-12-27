@@ -1,0 +1,10 @@
+[workspace]
+
+[package]
+name = "bench-alloc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+stats_alloc = "0.1.10"

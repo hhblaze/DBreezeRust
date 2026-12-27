@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["."]
+
+[package]
+name = "dbreeze"
+version = "0.117.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Native Rust storage engine for DBreeze databases"
+license = "BSD-2-Clause"
+repository = "https://github.com/hhblaze/DBreezeRust"
+readme = "README.md"
+include = ["/src/**", "/README.md", "/LICENSE", "/LICENSE-DBreeze", "/examples/**", "/Cargo.toml", "/tests/**", "/benches/**"]
+
+[features]
+crash-tests = []
+
+[profile.release]
+lto = false
+codegen-units = 1
+
+[profile.bench]
+lto = "thin"
+
+[[bench]]
+name = "crud"
+harness = false
+
+[dependencies]
+aes = "0.8.4"
+brotli = {version = "=8.0.4", default-features = false, features = ["std"]}
+flate2 = "1.1.11"
+zlib-rs = {version = "0.6.9", default-features = false, features = ["std"]}
+getrandom = "0.2.17"
+memchr = "2.8.4"
+roxmltree = {version = "0.21.3", default-features = false, features = ["std", "positions"]}
+serde = "1.0.228"
+serde_json = {version = "1.0.149", features = ["float_roundtrip", "raw_value"]}
+sha2 = "0.10.9"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+

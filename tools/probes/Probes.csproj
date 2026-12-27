@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Prototype>$(MSBuildThisFileDirectory)..\..\..\DBreeze</Prototype>
+    <Sources>$(Prototype)\DBreeze.Net8.Benchmarks</Sources>
+    <DiskProbe Condition="'$(DiskProbe)'==''">$(Sources)\DiskCompatibilityProbe.cs</DiskProbe>
+    <LianaProbe Condition="'$(LianaProbe)'==''">$(Sources)\LianaTrieCompatibilityProbe.cs</LianaProbe>
+  </PropertyGroup>
+  <Import Project="../oracle/Reference.props"/>
+  <ItemGroup>
+    <Compile Include="../oracle/ReferenceIdentity.cs" Link="ReferenceIdentity.cs"/>
+    <Compile Include="$(DiskProbe)" Link="DiskCompatibilityProbe.cs"/>
+    <Compile Include="$(LianaProbe)" Link="LianaTrieCompatibilityProbe.cs"/>
+    <Compile Include="$(Sources)\NestedTableLifecycleCompatibilityProbe.cs" Link="NestedTableLifecycleCompatibilityProbe.cs"/>
+  </ItemGroup>
+</Project>

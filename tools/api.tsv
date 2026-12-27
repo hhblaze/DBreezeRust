@@ -1,0 +1,1271 @@
+Constructor	DBreeze.DBreezeConfiguration	Void .ctor()	
+Constructor	DBreeze.DBreezeConfiguration+TextSearchConfiguration	Void .ctor()	
+Constructor	DBreeze.DBreezeConfiguration+VectorlayerConfiguration	Void .ctor()	
+Constructor	DBreeze.DBreezeEngine	Void .ctor(DBreeze.DBreezeConfiguration)	dbreezeConfiguration
+Constructor	DBreeze.DBreezeEngine	Void .ctor(System.String)	DBreezeDataFolderName
+Constructor	DBreeze.DBreezeRemoteEngine	Void .ctor(DBreeze.DBreezeConfiguration)	dbreezeConfiguration
+Constructor	DBreeze.DBreezeResources+Settings	Void .ctor()	
+Constructor	DBreeze.DataStructures.DataAsTree	Void .ctor(System.String, Byte[])	name,content=null
+Constructor	DBreeze.DataStructures.DataAsTree	Void .ctor(System.String, DBreeze.Transactions.Transaction, Boolean)	DBreezeTableName,tran,maximalInsertSpeed=False
+Constructor	DBreeze.DataTypes.DbAscii	Void .ctor(Byte[])	btText
+Constructor	DBreeze.DataTypes.DbAscii	Void .ctor(System.String)	text
+Constructor	DBreeze.DataTypes.DbCustomSerializer`1	Void .ctor()	
+Constructor	DBreeze.DataTypes.DbCustomSerializer`1	Void .ctor(T)	obj
+Constructor	DBreeze.DataTypes.DbMJSON`1	Void .ctor()	
+Constructor	DBreeze.DataTypes.DbMJSON`1	Void .ctor(T)	obj
+Constructor	DBreeze.DataTypes.DbUTF8	Void .ctor(Byte[])	btText
+Constructor	DBreeze.DataTypes.DbUTF8	Void .ctor(System.String)	text
+Constructor	DBreeze.DataTypes.DbUnicode	Void .ctor(Byte[])	btText
+Constructor	DBreeze.DataTypes.DbUnicode	Void .ctor(System.String)	text
+Constructor	DBreeze.DataTypes.DbXML`1	Void .ctor()	
+Constructor	DBreeze.DataTypes.DbXML`1	Void .ctor(T)	obj
+Constructor	DBreeze.DataTypes.Row`2	Void .ctor(DBreeze.LianaTrie.LTrieRow, DBreeze.LianaTrie.LTrie, Boolean)	row,masterTrie,useCache
+Constructor	DBreeze.Diagnostic.SpeedStatistic+Counter	Void .ctor(System.String)	counterName
+Constructor	DBreeze.Exceptions.DBreezeException	Void .ctor()	
+Constructor	DBreeze.Exceptions.DBreezeException	Void .ctor(System.String)	message
+Constructor	DBreeze.Exceptions.DBreezeException	Void .ctor(System.String, System.Exception)	message,innerException
+Constructor	DBreeze.Exceptions.TableNotOperableException	Void .ctor()	
+Constructor	DBreeze.Exceptions.TableNotOperableException	Void .ctor(System.String)	message
+Constructor	DBreeze.Exceptions.TableNotOperableException	Void .ctor(System.String, System.Exception)	message,innerException
+Constructor	DBreeze.HNSW.TurboQuantParams	Void .ctor()	
+Constructor	DBreeze.LianaTrie.Iterations.Backward	Void .ctor(DBreeze.LianaTrie.LTrieRootNode, Boolean)	root,ValuesLazyLoadingIsOn
+Constructor	DBreeze.LianaTrie.Iterations.Forward	Void .ctor(DBreeze.LianaTrie.LTrieRootNode, Boolean)	root,ValuesLazyLoadingIsOn
+Constructor	DBreeze.LianaTrie.LTrie	Void .ctor(DBreeze.Storage.IStorage)	storage
+Constructor	DBreeze.LianaTrie.LTrieRootNode	Void .ctor(DBreeze.LianaTrie.LTrie)	tree
+Constructor	DBreeze.LianaTrie.LTrieRow	Void .ctor(DBreeze.LianaTrie.LTrieRootNode)	root
+Constructor	DBreeze.LianaTrie.LTrieSetupKidResult	Void .ctor()	
+Constructor	DBreeze.Objects.DBreezeIndex	Void .ctor(Byte, System.Object[])	indexNumber,props
+Constructor	DBreeze.Objects.DBreezeObjectInsertResult`1	Void .ctor()	
+Constructor	DBreeze.Objects.DBreezeObject`1	Void .ctor()	
+Constructor	DBreeze.Scheme	Void .ctor(DBreeze.DBreezeEngine)	DBreezeEngine
+Constructor	DBreeze.SchemeInternal.OpenTable	Void .ctor(DBreeze.LianaTrie.LTrie)	trie
+Constructor	DBreeze.Storage.Backup	Void .ctor()	
+Constructor	DBreeze.Storage.Backup	Void .ctor(System.String)	backupFolderName
+Constructor	DBreeze.Storage.BackupRestorer	Void .ctor()	
+Constructor	DBreeze.Storage.BackupRestorer+BackupRestorationProcess	Void .ctor()	
+Constructor	DBreeze.Storage.RemoteInstance.RemoteTablesHandler	Void .ctor(System.String)	databasePreFolderPath
+Constructor	DBreeze.Storage.StorageLayer	Void .ctor(System.String, DBreeze.Storage.TrieSettings, DBreeze.DBreezeConfiguration)	fileName,trieSettings,configuration
+Constructor	DBreeze.Storage.TrieSettings	Void .ctor()	
+Constructor	DBreeze.TextSearch.BlockAnd	Void .ctor(System.String, System.String)	containsWords,fullMatchWords=
+Constructor	DBreeze.TextSearch.BlockOr	Void .ctor(System.String, System.String)	containsWords,fullMatchWords=
+Constructor	DBreeze.TextSearch.TextSearchTable	Void .ctor(DBreeze.Transactions.Transaction, System.String)	tran,tableName
+Constructor	DBreeze.TextSearch.WabiStreamCrypto	Void .ctor(Byte[], Byte[])	key,iv
+Constructor	DBreeze.TextSearch.WabiStreamCrypto	Void .ctor(System.String, System.String)	key,iv
+Constructor	DBreeze.TextSearch.WabiStreamCrypto+AesKeyInfo	Void .ctor()	
+Constructor	DBreeze.Transactions.RandomKeySorter	Void .ctor()	
+Constructor	DBreeze.Transactions.Transaction+VectorTableParameters`1	Void .ctor()	
+Constructor	DBreeze.Transactions.TransactionsJournal	Void .ctor(DBreeze.DBreezeEngine)	DBreezeEngine
+Constructor	DBreeze.Utils.Biser+Decoder	Void .ctor(Byte[])	encoded
+Constructor	DBreeze.Utils.Biser+Encoder	Void .ctor(Encoder)	existingEncoder=null
+Constructor	DBreeze.Utils.Biser+Encoder	Void .ctor(IEncoder)	obj
+Constructor	DBreeze.Utils.Biser+JsonDecoder	Void .ctor(System.String, JsonSettings)	encoded,settings=null
+Constructor	DBreeze.Utils.Biser+JsonEncoder	Void .ctor(IJsonEncoder, JsonSettings)	obj,settings=null
+Constructor	DBreeze.Utils.Biser+JsonEncoder	Void .ctor(JsonSettings)	settings=null
+Constructor	DBreeze.Utils.Biser+JsonSettings	Void .ctor()	
+Constructor	DBreeze.Utils.BloomFilter	Void .ctor()	
+Constructor	DBreeze.Utils.BloomFilter+Filter`1	Void .ctor(Int32)	capacity
+Constructor	DBreeze.Utils.BloomFilter+Filter`1	Void .ctor(Int32, HashFunction)	capacity,hashFunction
+Constructor	DBreeze.Utils.BloomFilter+Filter`1	Void .ctor(Int32, Int32)	capacity,errorRate
+Constructor	DBreeze.Utils.BloomFilter+Filter`1	Void .ctor(Int32, Single, HashFunction)	capacity,errorRate,hashFunction
+Constructor	DBreeze.Utils.BloomFilter+Filter`1	Void .ctor(Int32, Single, HashFunction, Int32, Int32)	capacity,errorRate,hashFunction,m,k
+Constructor	DBreeze.Utils.BloomFilter+Filter`1+HashFunction	Void .ctor(System.Object, IntPtr)	object,method
+Constructor	DBreeze.Utils.ByteListComparer	Void .ctor()	
+Constructor	DBreeze.Utils.DbReaderWriterLock	Void .ctor()	
+Constructor	DBreeze.Utils.DbReaderWriterSpinLock	Void .ctor()	
+Constructor	DBreeze.Utils.FastRandom	Void .ctor()	
+Constructor	DBreeze.Utils.FastRandom	Void .ctor(Int32)	seed
+Constructor	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void .ctor()	
+Constructor	DBreeze.Utils.MultiKeyDictionary`2	Void .ctor()	
+Constructor	DBreeze.Utils.MultiKeySortedDictionary`2	Void .ctor()	
+Event	DBreeze.Storage.BackupRestorer	System.Action`1[DBreeze.Storage.BackupRestorer+BackupRestorationProcess] OnRestore	
+Field	DBreeze.DBreezeConfiguration	Boolean NotifyAhead_WhenWriteTablePossibleDeadlock	
+Field	DBreeze.DBreezeConfiguration	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommunicator RICommunicator	
+Field	DBreeze.DBreezeConfiguration	System.Collections.Generic.Dictionary`2[System.String,System.String] AlternativeTablesLocations	
+Field	DBreeze.DBreezeConfiguration	TextSearchConfiguration TextSearchConfig	
+Field	DBreeze.DBreezeConfiguration	VectorlayerConfiguration VectorLayerConfig	
+Field	DBreeze.DBreezeConfiguration+TextSearchConfiguration	Boolean UseTextEncryptor	
+Field	DBreeze.DBreezeConfiguration+TextSearchConfiguration	DBreeze.TextSearch.ITextStreamCrypto TextEncryptor	
+Field	DBreeze.DBreezeConfiguration+TextSearchConfiguration	Int32 MaximalWordSize	
+Field	DBreeze.DBreezeConfiguration+TextSearchConfiguration	Int32 MinimalBlockReservInBytes	
+Field	DBreeze.DBreezeConfiguration+TextSearchConfiguration	Int32 QuantityOfWordsInBlock	
+Field	DBreeze.DBreezeConfiguration+VectorlayerConfiguration	Int32 Dense	
+Field	DBreeze.DBreezeConfiguration+eStorage	eStorage DISK	
+Field	DBreeze.DBreezeConfiguration+eStorage	eStorage MEMORY	
+Field	DBreeze.DBreezeConfiguration+eStorage	eStorage RemoteInstance	
+Field	DBreeze.DBreezeEngine	DBreeze.DBreezeResources Resources	
+Field	DBreeze.DBreezeEngine	System.Action`2[System.String,System.Object] BackgroundTasksExternalNotifier	
+Field	DBreeze.DataStructures.DataAsTree	Byte[] NodeContent	
+Field	DBreeze.DataStructures.DataAsTree	Int64 NodeId	
+Field	DBreeze.DataStructures.DataAsTree	Int64 ParentNodeId	
+Field	DBreeze.DataStructures.DataAsTree	System.String NodeName	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_BOOL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_BOOL_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_BYTE	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_BYTE_ARRAY	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_BYTE_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_CHAR	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_CHAR_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DATETIME	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DATETIME_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DB_ASCII	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DB_UNICODE	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DB_UTF8	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DECIMAL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DECIMAL_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DOUBLE	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_DOUBLE_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_FLOAT	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_FLOAT_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_GUID	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_INT	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_INT_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_LONG	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_LONG_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_OBJECT	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_SBYTE	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_SBYTE_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_SHORT	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_SHORT_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_STRING	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_UINT	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_UINT_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_ULONG	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_ULONG_NULL	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_USHORT	
+Field	DBreeze.DataTypes.DataTypesConvertor	System.Type TYPE_USHORT_NULL	
+Field	DBreeze.Diagnostic.SpeedStatistic	Boolean ToConsole	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions BACKUP_FOLDER_CREATE_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions CLEAN_ROLLBACK_FILES_FOR_FINISHED_TRANSACTIONS_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions COMMIT_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions CREATE_DB_FOLDER_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions CUSTOM_DESERIALIZATION_ERROR	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions CUSTOM_SERIALIZATION_ERROR	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions DBINTABLE_CHANGEDATA_FROMSELECTVIEW	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions DBREEZE_RESOURCES_CONCERNING	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions DB_IS_NOT_OPERABLE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions DYNAMIC_DATA_BLOCK_VALUE_IS_BIG	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions GENERAL_EXCEPTION_DB_NOT_OPERABLE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions GENERAL_EXCEPTION_DB_OPERABLE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions KEYS_IN_TABLES_HAVE_DIFFERENT_SIZE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions KEY_CANT_BE_NULL	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions KEY_IS_TOO_LONG	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions MJSON_DESERIALIZATION_ERROR	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions MJSON_SERIALIZATION_ERROR	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions PARTIAL_VALUE_CANT_BE_NULL	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions PREPARE_ROLLBACK_FILE_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions RECREATE_TABLE_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions RESTORE_ROLLBACK_DATA_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions ROLLBACK_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions ROLLBACK_NOT_OPERABLE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions ROW_TRANSACTION_IS_NOT_ACTIVE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions SCHEME_FILE_PROTOCOL_IS_UNKNOWN	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions SCHEME_GET_TABLE_WRITE_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions SCHEME_TABLE_DELETE_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions SCHEME_TABLE_RENAME_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TABLE_IS_NOT_OPEARABLE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TABLE_NAMES_TABLENAMECANTBEEMPTY	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TABLE_NAMES_TABLENAMECANT_CONTAINRESERVEDSYMBOLS	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TABLE_PATTERN_CANTBEEMPTY	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TABLE_PATTERN_SYMBOLS_AFTER_SHARP	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TABLE_WAS_CHANGED_LINKS_ARE_NOT_ACTUAL	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTIONAL_COMMIT_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTIONAL_ROLLBACK_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_CANBEUSED_FROM_ONE_THREAD	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_DOESNT_EXIST	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_GETTING_TRANSACTION_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_IN_DEADLOCK	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_NESTED_NOT_ALLOWED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_TABLES_RESERVATION_CANBEDONE_ONCE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_TABLES_RESERVATION_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_TABLES_RESERVATION_LIST_MUSTBEFILLED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions TRANSACTION_TABLE_WRITE_REGISTRATION_FAILED	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions UNKNOWN	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions UNSUPPORTED_DATATYPE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions UNSUPPORTED_DATATYPE_VALUE	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions XML_DESERIALIZATION_ERROR	
+Field	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	eDBreezeExceptions XML_SERIALIZATION_ERROR	
+Field	DBreeze.HNSW.TurboQuantParams	DBreeze.HNSW.eTurboQuantMode Mode	
+Field	DBreeze.HNSW.TurboQuantParams	Int32 BitWidth	
+Field	DBreeze.HNSW.TurboQuantParams	Int32 RandomSeed	
+Field	DBreeze.HNSW.eTurboQuantMode	DBreeze.HNSW.eTurboQuantMode InnerProduct	
+Field	DBreeze.HNSW.eTurboQuantMode	DBreeze.HNSW.eTurboQuantMode MSE	
+Field	DBreeze.HNSW.eTurboQuantMode	DBreeze.HNSW.eTurboQuantMode None	
+Field	DBreeze.LianaTrie.Iterations.Forward	Boolean ReturnKeyValuePair	
+Field	DBreeze.LianaTrie.Iterations.Forward	Int32 PrefixDeep	
+Field	DBreeze.LianaTrie.LTrieRootNode	Byte[] EmptyPointer	
+Field	DBreeze.LianaTrie.LTrieRootNode	Byte[] LinkToZeroNode	
+Field	DBreeze.LianaTrie.LTrieRootNode	DBreeze.LianaTrie.LTrie Tree	
+Field	DBreeze.LianaTrie.LTrieRootNode	UInt64 RecordsCount	
+Field	DBreeze.LianaTrie.LTrieRow	Boolean ValueIsReadOut	
+Field	DBreeze.LianaTrie.LTrieRow	Byte[] Key	
+Field	DBreeze.LianaTrie.LTrieRow	Byte[] Value	
+Field	DBreeze.LianaTrie.LTrieRow	Int64 ValueStartPointer	
+Field	DBreeze.LianaTrie.LTrieRow	UInt32 ValueFullLength	
+Field	DBreeze.LianaTrie.LTrieSetupKidResult	Boolean IterateFurther	
+Field	DBreeze.LianaTrie.LTrieSetupKidResult	Byte[] KeyOldKid	
+Field	DBreeze.LianaTrie.LTrieSetupKidResult	Byte[] ValPtrOldKid	
+Field	DBreeze.LianaTrie.LTrieSetupKidResult	Byte[] ValueLink	
+Field	DBreeze.SchemeInternal.OpenTable	DBreeze.LianaTrie.LTrie Trie	
+Field	DBreeze.Storage.TrieSettings	UInt16 POINTER_LENGTH	
+Field	DBreeze.TextSearch.TextSearchTable	Boolean Descending	
+Field	DBreeze.TextSearch.TextSearchTable	Boolean SearchCriteriaIsNoisy	
+Field	DBreeze.TextSearch.TextSearchTable	Byte[] ExternalDocumentIdStart	
+Field	DBreeze.TextSearch.TextSearchTable	Byte[] ExternalDocumentIdStop	
+Field	DBreeze.TextSearch.TextSearchTable	Int32 NoisyQuantity	
+Field	DBreeze.Transactions.RandomKeySorter	Int32 AutomaticFlushLimitQuantityPerTable	
+Field	DBreeze.Transactions.Transaction	Boolean ReadVisibilityScopeModifier_DirtyRead	
+Field	DBreeze.Transactions.Transaction	Boolean ReadVisibilityScopeModifier_GenerateNewTableForRead	
+Field	DBreeze.Transactions.Transaction	DBreeze.Transactions.RandomKeySorter RandomKeySorter	
+Field	DBreeze.Transactions.Transaction	Int32 ManagedThreadId	
+Field	DBreeze.Transactions.Transaction	Int64 CreatedUdt	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1	DBreeze.HNSW.TurboQuantParams TurboQuant	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1	Int32 BucketSize	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1	Int32 QuantityOfLogicalProcessorToCompute	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1	System.Func`2[System.Int64,TVector] GetItem	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1	eNeighbourSelectionHeuristic NeighbourSelection	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1+eNeighbourSelectionHeuristic	eNeighbourSelectionHeuristic NeighbourSelectSimple	
+Field	DBreeze.Transactions.Transaction+VectorTableParameters`1+eNeighbourSelectionHeuristic	eNeighbourSelectionHeuristic NeighbourSelectionHeuristic	
+Field	DBreeze.Utils.Biser+JsonSettings+DateTimeStyle	DateTimeStyle Default	
+Field	DBreeze.Utils.Biser+JsonSettings+DateTimeStyle	DateTimeStyle EpochTime	
+Field	DBreeze.Utils.Biser+JsonSettings+DateTimeStyle	DateTimeStyle ISO	
+Field	DBreeze.Utils.Biser+JsonSettings+DateTimeStyle	DateTimeStyle Javascript	
+Field	DBreeze.Utils.Biser+JsonSettings+JsonStringStyle	JsonStringStyle Default	
+Field	DBreeze.Utils.Biser+JsonSettings+JsonStringStyle	JsonStringStyle Prettify	
+Field	DBreeze.Utils.Compression+eCompressionMethod	eCompressionMethod Gzip	
+Field	DBreeze.Utils.Compression+eCompressionMethod	eCompressionMethod NoCompression	
+Field	DBreeze.Utils.CustomSerializator	System.Func`2[System.Object,System.Byte[]] ByteArraySerializator	
+Field	DBreeze.Utils.CustomSerializator	System.Func`2[System.Object,System.String] Serializator	
+Field	DBreeze.Utils.CustomSerializator	System.Func`3[System.Byte[],System.Type,System.Object] ByteArrayDeSerializator	
+Field	DBreeze.Utils.CustomSerializator	System.Func`3[System.String,System.Type,System.Object] Deserializator	
+Field	DBreeze.Utils.MultiKeyDictionary	System.Func`2[System.Object,System.Byte[]] ByteArraySerializator	
+Field	DBreeze.Utils.MultiKeyDictionary	System.Func`3[System.Byte[],System.Type,System.Object] ByteArrayDeSerializator	
+Field	DBreeze.Utils.MultiKeyDictionary`2	Int64 Count	
+Field	DBreeze.Utils.MultiKeyDictionary`2	System.Threading.ReaderWriterLockSlim Sync	
+Field	DBreeze.Utils.MultiKeySortedDictionary`2	Int64 Count	
+Field	DBreeze.Utils.MultiKeySortedDictionary`2	System.Threading.ReaderWriterLockSlim Sync	
+Field	DBreeze.eTransactionTablesLockTypes	DBreeze.eTransactionTablesLockTypes EXCLUSIVE	
+Field	DBreeze.eTransactionTablesLockTypes	DBreeze.eTransactionTablesLockTypes SHARED	
+Method	DBreeze.DBreezeConfiguration	Void Dispose()	
+Method	DBreeze.DBreezeEngine	DBreeze.Transactions.Transaction GetTransaction()	
+Method	DBreeze.DBreezeEngine	DBreeze.Transactions.Transaction GetTransaction(DBreeze.eTransactionTablesLockTypes, System.String[])	tablesLockType,tables
+Method	DBreeze.DBreezeEngine	Void Dispose()	
+Method	DBreeze.DBreezeRemoteEngine	DBreeze.Transactions.Transaction GetTransaction()	
+Method	DBreeze.DBreezeRemoteEngine	DBreeze.Transactions.Transaction GetTransaction(DBreeze.eTransactionTablesLockTypes, System.String[])	tablesLockType,tables
+Method	DBreeze.DBreezeResources	System.Collections.Generic.IDictionary`2[System.String,TValue] Select[TValue](System.Collections.Generic.IList`1[System.String], Settings)	resourcesNames,resourceSettings=null
+Method	DBreeze.DBreezeResources	System.Collections.Generic.IEnumerable`1[System.Collections.Generic.KeyValuePair`2[System.String,TValue]] SelectStartsWith[TValue](System.String, Settings)	resourceNameStartsWith,resourceSettings=null
+Method	DBreeze.DBreezeResources	TValue Select[TValue](System.String, Settings)	resourceName,resourceSettings=null
+Method	DBreeze.DBreezeResources	Void Dispose()	
+Method	DBreeze.DBreezeResources	Void Insert(System.Collections.Generic.IDictionary`2[System.String,System.Byte[]], Settings)	resources,resourceSettings=null
+Method	DBreeze.DBreezeResources	Void Insert[TValue](System.Collections.Generic.IDictionary`2[System.String,TValue], Settings)	resources,resourceSettings=null
+Method	DBreeze.DBreezeResources	Void Insert[TValue](System.String, TValue, Settings)	resourceName,resourceObject,resourceSettings=null
+Method	DBreeze.DBreezeResources	Void Remove(System.Collections.Generic.IList`1[System.String])	resourcesNames
+Method	DBreeze.DBreezeResources	Void Remove(System.String)	resourceName
+Method	DBreeze.DataStructures.DataAsTree	Byte[] GetContent()	
+Method	DBreeze.DataStructures.DataAsTree	DBreeze.DataStructures.DataAsTree AddNode(DBreeze.DataStructures.DataAsTree)	node
+Method	DBreeze.DataStructures.DataAsTree	DBreeze.DataStructures.DataAsTree GetNodeByParentIdAndNodeId(Int64, Int64)	parentNodeId,nodeId
+Method	DBreeze.DataStructures.DataAsTree	System.Collections.Generic.IEnumerable`1[DBreeze.DataStructures.DataAsTree] GetChildren()	
+Method	DBreeze.DataStructures.DataAsTree	System.Collections.Generic.IEnumerable`1[DBreeze.DataStructures.DataAsTree] GetFirstLevelChildrenNodesByParentId(Int64)	parentId
+Method	DBreeze.DataStructures.DataAsTree	System.Collections.Generic.IEnumerable`1[DBreeze.DataStructures.DataAsTree] GetNodesByName(System.String)	nameStartsWithPart
+Method	DBreeze.DataStructures.DataAsTree	System.Collections.Generic.IEnumerable`1[DBreeze.DataStructures.DataAsTree] ReadOutAllChildrenNodesFromCurrentRecursively()	
+Method	DBreeze.DataStructures.DataAsTree	Void AddNodes(System.Collections.Generic.IEnumerable`1[DBreeze.DataStructures.DataAsTree])	nodes
+Method	DBreeze.DataStructures.DataAsTree	Void RemoveNode(DBreeze.DataStructures.DataAsTree)	node
+Method	DBreeze.DataStructures.DataAsTree	Void RemoveNode(Int64, Int64)	parentNodeId,nodeId
+Method	DBreeze.DataTypes.DataTypesConvertor	Byte[] ConvertKey[TData](TData)	data
+Method	DBreeze.DataTypes.DataTypesConvertor	Byte[] ConvertValue[TData](TData)	data
+Method	DBreeze.DataTypes.DataTypesConvertor	TData ConvertBack[TData](Byte[])	dt
+Method	DBreeze.DataTypes.DbAscii	Byte[] GetBytes()	
+Method	DBreeze.DataTypes.DbAscii	System.String ToString()	
+Method	DBreeze.DataTypes.DbUTF8	Byte[] GetBytes()	
+Method	DBreeze.DataTypes.DbUTF8	System.String ToString()	
+Method	DBreeze.DataTypes.DbUnicode	Byte[] GetBytes()	
+Method	DBreeze.DataTypes.DbUnicode	System.String ToString()	
+Method	DBreeze.DataTypes.NestedTable	Byte[] InsertDataBlock(Byte[], Byte[])	initialPointer,data
+Method	DBreeze.DataTypes.NestedTable	Byte[] SelectDataBlock(Byte[])	initialPointer
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable ChangeKey[TKey](TKey, TKey)	oldKey,newKey
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable ChangeKey[TKey](TKey, TKey, Byte[] ByRef)	oldKey,newKey,out ptrToNewKey
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable ChangeKey[TKey](TKey, TKey, Byte[] ByRef, Boolean ByRef)	oldKey,newKey,out ptrToNewKey,out WasChanged
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable GetTable[TKey](TKey, UInt32)	key,tableIndex
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertDictionary[TDictionaryKey,TDictionaryValue](System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue], Boolean)	value,withValuesRemove
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertDictionary[TTableKey,TDictionaryKey,TDictionaryValue](TTableKey, System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue], UInt32, Boolean)	key,value,tableIndex,withValuesRemove
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertHashSet[THashSetKey](System.Collections.Generic.HashSet`1[THashSetKey], Boolean)	value,withValuesRemove
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertHashSet[TTableKey,THashSetKey](TTableKey, System.Collections.Generic.HashSet`1[THashSetKey], UInt32, Boolean)	key,value,tableIndex,withValuesRemove
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertPart[TKey,TValue](TKey, TValue, UInt32)	key,value,startIndex
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertPart[TKey,TValue](TKey, TValue, UInt32, Byte[] ByRef)	key,value,startIndex,out refToInsertedValue
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable InsertPart[TKey,TValue](TKey, TValue, UInt32, Byte[] ByRef, Boolean ByRef)	key,value,startIndex,out refToInsertedValue,out WasUpdated
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable Insert[TKey,TValue](TKey, TValue)	key,value
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable Insert[TKey,TValue](TKey, TValue, Byte[] ByRef)	key,value,out refToInsertedValue
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable Insert[TKey,TValue](TKey, TValue, Byte[] ByRef, Boolean ByRef)	key,value,out refToInsertedValue,out WasUpdated
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable Insert[TKey,TValue](TKey, TValue, Byte[] ByRef, Boolean ByRef, Boolean)	key,value,out refToInsertedValue,out WasUpdated,dontUpdateIfExists
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable RemoveAllKeys()	
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable RemoveKey[TKey](TKey)	key
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable RemoveKey[TKey](TKey, Boolean ByRef)	key,out WasRemoved
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable RemoveKey[TKey](TKey, Boolean ByRef, Byte[] ByRef)	key,out WasRemoved,out deletedValue
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.Row`2[TKey,TValue] Max[TKey,TValue]()	
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.Row`2[TKey,TValue] Min[TKey,TValue]()	
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.Row`2[TKey,TValue] SelectDirect[TKey,TValue](Byte[])	refToInsertedValue
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.Row`2[TKey,TValue] Select[TKey,TValue](TKey)	key
+Method	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.Row`2[TKey,TValue] Select[TKey,TValue](TKey, Boolean)	key,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue] SelectDictionary[TDictionaryKey,TDictionaryValue]()	
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue] SelectDictionary[TTableKey,TDictionaryKey,TDictionaryValue](TTableKey, UInt32)	key,tableIndex
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.HashSet`1[THashSetKey] SelectHashSet[THashSetKey]()	
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.HashSet`1[THashSetKey] SelectHashSet[TTableKey,THashSetKey](TTableKey, UInt32)	key,tableIndex
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardFromTo[TKey,TValue](TKey, Boolean, TKey, Boolean, Boolean, Int32)	startKey,includeStartKey,stopKey,includeStopKey,AsReadVisibilityScope,grabSomeLeadingRecords=0
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardFromTo[TKey,TValue](TKey, Boolean, TKey, Boolean, Int32)	startKey,includeStartKey,stopKey,includeStopKey,grabSomeLeadingRecords=0
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardSkipFrom[TKey,TValue](TKey, UInt64)	key,skippingQuantity
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardSkipFrom[TKey,TValue](TKey, UInt64, Boolean)	key,skippingQuantity,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardSkip[TKey,TValue](UInt64)	skippingQuantity
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardSkip[TKey,TValue](UInt64, Boolean)	skippingQuantity,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartFrom[TKey,TValue](TKey, Boolean)	key,includeStartFromKey
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartFrom[TKey,TValue](TKey, Boolean, Boolean)	key,includeStartFromKey,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartsWithClosestToPrefix[TKey,TValue](TKey)	startWithClosestPrefix
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartsWithClosestToPrefix[TKey,TValue](TKey, Boolean)	startWithClosestPrefix,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartsWith[TKey,TValue](TKey)	startWithKeyPart
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartsWith[TKey,TValue](TKey, Boolean)	startWithKeyPart,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackward[TKey,TValue]()	
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackward[TKey,TValue](Boolean)	AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardFromTo[TKey,TValue](TKey, Boolean, TKey, Boolean, Boolean, Int32)	startKey,includeStartKey,stopKey,includeStopKey,AsReadVisibilityScope,grabSomeLeadingRecords=0
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardFromTo[TKey,TValue](TKey, Boolean, TKey, Boolean, Int32)	startKey,includeStartKey,stopKey,includeStopKey,grabSomeLeadingRecords=0
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardSkipFrom[TKey,TValue](TKey, UInt64)	key,skippingQuantity
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardSkipFrom[TKey,TValue](TKey, UInt64, Boolean)	key,skippingQuantity,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardSkip[TKey,TValue](UInt64)	skippingQuantity
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardSkip[TKey,TValue](UInt64, Boolean)	skippingQuantity,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartFrom[TKey,TValue](TKey, Boolean)	key,includeStartFromKey
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartFrom[TKey,TValue](TKey, Boolean, Boolean)	key,includeStartFromKey,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartsWithClosestToPrefix[TKey,TValue](TKey)	startWithClosestPrefix
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartsWithClosestToPrefix[TKey,TValue](TKey, Boolean)	startWithClosestPrefix,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartsWith[TKey,TValue](TKey)	startWithKeyPart
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartsWith[TKey,TValue](TKey, Boolean)	startWithKeyPart,AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForward[TKey,TValue]()	
+Method	DBreeze.DataTypes.NestedTable	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForward[TKey,TValue](Boolean)	AsReadVisibilityScope
+Method	DBreeze.DataTypes.NestedTable	UInt64 Count()	
+Method	DBreeze.DataTypes.NestedTable	Void CloseTable()	
+Method	DBreeze.DataTypes.NestedTable	Void Dispose()	
+Method	DBreeze.DataTypes.NestedTable	Void Technical_SetTable_OverwriteIsNotAllowed()	
+Method	DBreeze.DataTypes.Row`2	Byte[] GetDataBlock(UInt32)	startIndex=0
+Method	DBreeze.DataTypes.Row`2	Byte[] GetValuePart(UInt32)	startIndex
+Method	DBreeze.DataTypes.Row`2	Byte[] GetValuePart(UInt32, UInt32)	startIndex,length
+Method	DBreeze.DataTypes.Row`2	DBreeze.DataTypes.NestedTable GetTable(UInt32)	tableIndex
+Method	DBreeze.DataTypes.Row`2	DBreeze.Objects.DBreezeObject`1[TVal] ObjectGet[TVal]()	
+Method	DBreeze.DataTypes.Row`2	TVal GetDataBlockWithFixedAddress[TVal](UInt32)	startIndex=0
+Method	DBreeze.DataTypes.Row`2	Void PrintOut()	
+Method	DBreeze.DataTypes.Row`2	Void PrintOut(System.String)	leadingText
+Method	DBreeze.Diagnostic.SpeedStatistic	Counter GetCounter(System.String)	counterName
+Method	DBreeze.Diagnostic.SpeedStatistic	Void ClearAll()	
+Method	DBreeze.Diagnostic.SpeedStatistic	Void PrintOut()	
+Method	DBreeze.Diagnostic.SpeedStatistic	Void PrintOut(Boolean)	withResetingStatistic
+Method	DBreeze.Diagnostic.SpeedStatistic	Void PrintOut(System.String)	counterName
+Method	DBreeze.Diagnostic.SpeedStatistic	Void PrintOut(System.String, Boolean)	counterName,withClearingCounter
+Method	DBreeze.Diagnostic.SpeedStatistic	Void StartCounter(System.String)	counterName
+Method	DBreeze.Diagnostic.SpeedStatistic	Void StopCounter(System.String)	counterName
+Method	DBreeze.Diagnostic.SpeedStatistic+Counter	Void Clear()	
+Method	DBreeze.Diagnostic.SpeedStatistic+Counter	Void PrintOut()	
+Method	DBreeze.Diagnostic.SpeedStatistic+Counter	Void Start()	
+Method	DBreeze.Diagnostic.SpeedStatistic+Counter	Void Stop()	
+Method	DBreeze.Exceptions.DBreezeException	System.Exception Throw(System.Exception)	innerException
+Method	DBreeze.Exceptions.DBreezeException	System.Exception Throw(eDBreezeExceptions)	exceptionType
+Method	DBreeze.Exceptions.DBreezeException	System.Exception Throw(eDBreezeExceptions, System.Exception)	exceptionType,innerException
+Method	DBreeze.Exceptions.DBreezeException	System.Exception Throw(eDBreezeExceptions, System.String, System.Exception)	exceptionType,message,innerException
+Method	DBreeze.HNSW.TurboQuantParams	DBreeze.HNSW.TurboQuantParams Clone()	
+Method	DBreeze.LianaTrie.Iterations.Backward	DBreeze.LianaTrie.LTrieRow IterateBackwardForMaximal(Boolean)	useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackward(Boolean)	useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardFromTo(Byte[], Byte[], Boolean, Boolean, Boolean)	initKey,stopKey,inclStartKey,inclStopKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardSkip(UInt64, Boolean)	skippingQuantity,useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardSkipFrom(Byte[], UInt64, Boolean)	initKey,skippingQuantity,useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartFrom(Byte[], Boolean, Boolean)	initKey,inclStartKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartsWith(Byte[], Boolean)	initKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Backward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartsWithClosestToPrefix(Byte[], Boolean)	initKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	DBreeze.LianaTrie.LTrieRow IterateForwardForMinimal(Boolean)	useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForward(Boolean)	useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardFromTo(Byte[], Byte[], Boolean, Boolean, Boolean)	initKey,stopKey,inclStartKey,inclStopKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardSkip(UInt64, Boolean)	skippingQuantity,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardSkipFrom(Byte[], UInt64, Boolean)	initKey,skippingQuantity,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartFrom(Byte[], Boolean, Boolean)	initKey,inclStartKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartsWith(Byte[], Boolean)	initKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartsWithClosestToPrefix(Byte[], Boolean)	initKey,useCache
+Method	DBreeze.LianaTrie.Iterations.Forward	Void IterateForwardStartsWith_Prefix_Helper(Byte[], Boolean)	initKey,useCache
+Method	DBreeze.LianaTrie.LTrie	Byte[] Add(Byte[] ByRef, Byte[] ByRef)	key,value
+Method	DBreeze.LianaTrie.LTrie	Byte[] Add(Byte[] ByRef, Byte[] ByRef, Boolean ByRef)	key,value,out WasUpdated
+Method	DBreeze.LianaTrie.LTrie	Byte[] Add(Byte[] ByRef, Byte[] ByRef, Boolean ByRef, Boolean)	key,value,out WasUpdated,dontUpdateIfExists
+Method	DBreeze.LianaTrie.LTrie	Byte[] Add(Byte[], Byte[])	key,value
+Method	DBreeze.LianaTrie.LTrie	Byte[] AddPartially(Byte[] ByRef, Byte[] ByRef, UInt32, Int64 ByRef)	key,value,startIndex,out valueStartPtr
+Method	DBreeze.LianaTrie.LTrie	Byte[] AddPartially(Byte[] ByRef, Byte[] ByRef, UInt32, Int64 ByRef, Boolean ByRef)	key,value,startIndex,out valueStartPtr,out WasUpdated
+Method	DBreeze.LianaTrie.LTrie	Byte[] AddPartially(Byte[], Byte[], UInt32, Int64 ByRef)	key,value,startIndex,out valueStartPtr
+Method	DBreeze.LianaTrie.LTrie	Byte[] InsertDataBlock(Byte[] ByRef, Byte[] ByRef)	initialPtr,data
+Method	DBreeze.LianaTrie.LTrie	Byte[] SelectDataBlock(Byte[] ByRef, Boolean)	initialPtr,useCache
+Method	DBreeze.LianaTrie.LTrie	DBreeze.DataTypes.NestedTable GetTable(DBreeze.LianaTrie.LTrieRow, Byte[] ByRef, UInt32, DBreeze.LianaTrie.LTrie, Boolean, Boolean)	row,btKey,tableIndex,masterTrie,insertTable,useCache
+Method	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrieRow GetKey(Byte[] ByRef, DBreeze.Tries.ITrieRootNode, Boolean)	key,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrieRow GetKey(Byte[], Boolean, Boolean)	key,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrieRow IterateBackwardForMaximal(Boolean, Boolean)	useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrieRow IterateBackwardForMaximal(DBreeze.Tries.ITrieRootNode, Boolean)	readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrieRow IterateForwardForMinimal(Boolean, Boolean)	useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrieRow IterateForwardForMinimal(DBreeze.Tries.ITrieRootNode, Boolean)	readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	DBreeze.Tries.ITrieRootNode GetTrieReadNode(Int64 ByRef)	out dtTableFixed
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackward(Boolean, Boolean)	useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackward(DBreeze.Tries.ITrieRootNode, Boolean)	readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardFromTo(Byte[], Byte[], Boolean, Boolean, Boolean, Boolean)	startKey,stopKey,includeStartKey,includeStopKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardFromTo(Byte[], Byte[], Boolean, Boolean, DBreeze.Tries.ITrieRootNode, Boolean)	startKey,stopKey,includeStartKey,includeStopKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardSkip(UInt64, Boolean, Boolean)	skippingQuantity,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardSkip(UInt64, DBreeze.Tries.ITrieRootNode, Boolean)	skippingQuantity,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardSkipFrom(Byte[], UInt64, Boolean, Boolean)	key,skippingQuantity,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardSkipFrom(Byte[], UInt64, DBreeze.Tries.ITrieRootNode, Boolean)	key,skippingQuantity,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartFrom(Byte[], Boolean, Boolean, Boolean)	key,includeStartKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartFrom(Byte[], Boolean, DBreeze.Tries.ITrieRootNode, Boolean)	key,includeStartKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartsWith(Byte[], Boolean, Boolean)	startKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartsWith(Byte[], DBreeze.Tries.ITrieRootNode, Boolean)	startKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartsWithClosestToPrefix(Byte[], Boolean, Boolean)	startKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateBackwardStartsWithClosestToPrefix(Byte[], DBreeze.Tries.ITrieRootNode, Boolean)	startKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForward(Boolean, Boolean)	useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForward(DBreeze.Tries.ITrieRootNode, Boolean)	readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardFromTo(Byte[], Byte[], Boolean, Boolean, Boolean, Boolean)	startKey,stopKey,includeStartKey,includeStopKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardFromTo(Byte[], Byte[], Boolean, Boolean, DBreeze.Tries.ITrieRootNode, Boolean)	startKey,stopKey,includeStartKey,includeStopKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardSkip(UInt64, Boolean, Boolean)	skippingQuantity,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardSkip(UInt64, DBreeze.Tries.ITrieRootNode, Boolean)	skippingQuantity,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardSkipFrom(Byte[], UInt64, Boolean, Boolean)	key,skippingQuantity,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardSkipFrom(Byte[], UInt64, DBreeze.Tries.ITrieRootNode, Boolean)	key,skippingQuantity,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartFrom(Byte[], Boolean, Boolean, Boolean)	key,includeStartKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartFrom(Byte[], Boolean, DBreeze.Tries.ITrieRootNode, Boolean)	key,includeStartKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartsWith(Byte[], Boolean, Boolean)	startKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartsWith(Byte[], DBreeze.Tries.ITrieRootNode, Boolean)	startKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartsWithClosestToPrefix(Byte[], Boolean, Boolean)	startKey,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	System.Collections.Generic.IEnumerable`1[DBreeze.LianaTrie.LTrieRow] IterateForwardStartsWithClosestToPrefix(Byte[], DBreeze.Tries.ITrieRootNode, Boolean)	startKey,readRootNode,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrie	UInt64 Count(Boolean)	useCache
+Method	DBreeze.LianaTrie.LTrie	UInt64 Count(DBreeze.Tries.ITrieRootNode)	readRootNode
+Method	DBreeze.LianaTrie.LTrie	Void ChangeKey(Byte[] ByRef, Byte[] ByRef)	oldKey,newKey
+Method	DBreeze.LianaTrie.LTrie	Void ChangeKey(Byte[] ByRef, Byte[] ByRef, Byte[] ByRef, Boolean ByRef)	oldKey,newKey,out ptrToNewKey,out WasChanged
+Method	DBreeze.LianaTrie.LTrie	Void Commit()	
+Method	DBreeze.LianaTrie.LTrie	Void Dispose()	
+Method	DBreeze.LianaTrie.LTrie	Void ITRCommit()	
+Method	DBreeze.LianaTrie.LTrie	Void ITRCommitFinished()	
+Method	DBreeze.LianaTrie.LTrie	Void ITRRollBack()	
+Method	DBreeze.LianaTrie.LTrie	Void ModificationThreadId(Int32)	transactionThreadId
+Method	DBreeze.LianaTrie.LTrie	Void Remove(Byte[] ByRef)	key
+Method	DBreeze.LianaTrie.LTrie	Void Remove(Byte[] ByRef, Boolean ByRef, Boolean, Byte[] ByRef)	key,out WasRemoved,retrieveDeletedValue,out deletedValue
+Method	DBreeze.LianaTrie.LTrie	Void RemoveAll(Boolean)	withFileRecreation
+Method	DBreeze.LianaTrie.LTrie	Void RollBack()	
+Method	DBreeze.LianaTrie.LTrie	Void SingleCommit()	
+Method	DBreeze.LianaTrie.LTrie	Void SingleRollback()	
+Method	DBreeze.LianaTrie.LTrie	Void TransactionIsFinished(Int32)	transactionThreadId
+Method	DBreeze.LianaTrie.LTrieRootNode	Boolean ChangeKey(Byte[] ByRef, Byte[] ByRef)	oldKey,newKey
+Method	DBreeze.LianaTrie.LTrieRootNode	Boolean ChangeKey(Byte[] ByRef, Byte[] ByRef, Byte[] ByRef)	oldKey,newKey,out refToInsertedValue
+Method	DBreeze.LianaTrie.LTrieRootNode	Byte[] AddKey(Byte[] ByRef, Byte[] ByRef, Boolean ByRef, Boolean)	key,value,out WasUpdated,dontUpdateIfExists
+Method	DBreeze.LianaTrie.LTrieRootNode	Byte[] AddKeyPartially(Byte[] ByRef, Byte[] ByRef, UInt32, Int64 ByRef, Boolean ByRef)	key,value,startIndex,out valueStartPtr,out WasUpdated
+Method	DBreeze.LianaTrie.LTrieRootNode	DBreeze.LianaTrie.LTrieRow GetKey(Byte[], Boolean, Boolean)	key,useCache,ValuesLazyLoadingIsOn
+Method	DBreeze.LianaTrie.LTrieRootNode	Void Commit()	
+Method	DBreeze.LianaTrie.LTrieRootNode	Void RemoveAll(Boolean)	withFileRecreation
+Method	DBreeze.LianaTrie.LTrieRootNode	Void RemoveKey(Byte[] ByRef, Boolean ByRef, Boolean, Byte[] ByRef)	key,out WasRemoved,retrieveDeletedValue,out deletedValue
+Method	DBreeze.LianaTrie.LTrieRootNode	Void RollBack()	
+Method	DBreeze.LianaTrie.LTrieRootNode	Void Save_GM_nodes_Starting_From(Int32)	index
+Method	DBreeze.LianaTrie.LTrieRootNode	Void TransactionalCommit()	
+Method	DBreeze.LianaTrie.LTrieRootNode	Void TransactionalRollBack()	
+Method	DBreeze.LianaTrie.LTrieRow	Byte[] GetFullValue(Boolean)	useCache
+Method	DBreeze.LianaTrie.LTrieRow	Byte[] GetPartialValue(UInt32, UInt32, Boolean)	startIndex,length,useCache
+Method	DBreeze.Scheme	Boolean IfUserTableExists(System.String)	userTableName
+Method	DBreeze.Scheme	System.Collections.Generic.List`1[System.String] GetUserTableNamesStartingWith(System.String)	mask
+Method	DBreeze.Scheme	System.String GetTablePathFromTableName(System.String)	userTableName
+Method	DBreeze.Scheme	Void DeleteTable(System.String)	userTableName
+Method	DBreeze.Scheme	Void Dispose()	
+Method	DBreeze.Scheme	Void RenameTable(System.String, System.String)	oldUserTableName,newUserTableName
+Method	DBreeze.SchemeInternal.DbUserTables	Boolean PatternsIntersect(System.String, System.String)	p1,p2
+Method	DBreeze.SchemeInternal.DbUserTables	Boolean TableNamesContains(System.Collections.Generic.List`1[System.String], System.String)	list1,tableName
+Method	DBreeze.SchemeInternal.DbUserTables	Boolean TableNamesIntersect(System.Collections.Generic.List`1[System.String], System.Collections.Generic.List`1[System.String])	list1,list2
+Method	DBreeze.SchemeInternal.DbUserTables	System.String UserTablePatternIsOk(System.String)	tableName
+Method	DBreeze.SchemeInternal.DbUserTables	Void UserTableNameIsOk(System.String)	tableName
+Method	DBreeze.SchemeInternal.OpenTable	Boolean Remove(UInt64)	cnt
+Method	DBreeze.SchemeInternal.OpenTable	Void Add()	
+Method	DBreeze.SchemeInternal.OpenTable	Void Dispose()	
+Method	DBreeze.Storage.Backup	Void Dispose()	
+Method	DBreeze.Storage.Backup	Void Flush()	
+Method	DBreeze.Storage.BackupRestorer	Void StartRestoration()	
+Method	DBreeze.Storage.IStorage	Byte[] Table_Read(Boolean, Byte[], Int32)	useCache,offset,quantity
+Method	DBreeze.Storage.IStorage	Byte[] Table_Read(Boolean, Int64, Int32)	useCache,offset,quantity
+Method	DBreeze.Storage.IStorage	Byte[] Table_WriteToTheEnd(Byte[])	data
+Method	DBreeze.Storage.IStorage	Void Commit()	
+Method	DBreeze.Storage.IStorage	Void RecreateFiles()	
+Method	DBreeze.Storage.IStorage	Void RestoreTableFromTheOtherTable(System.String)	newTableFullPath
+Method	DBreeze.Storage.IStorage	Void Rollback()	
+Method	DBreeze.Storage.IStorage	Void Table_Dispose()	
+Method	DBreeze.Storage.IStorage	Void Table_WriteByOffset(Byte[], Byte[])	offset,data
+Method	DBreeze.Storage.IStorage	Void Table_WriteByOffset(Int64, Byte[])	offset,data
+Method	DBreeze.Storage.IStorage	Void TransactionalCommit()	
+Method	DBreeze.Storage.IStorage	Void TransactionalCommitIsFinished()	
+Method	DBreeze.Storage.IStorage	Void TransactionalRollback()	
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int32 DataFileRead(Byte[], Int32, Int32)	array,offset,count
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int32 RollbackFileRead(Byte[], Int32, Int32)	array,offset,count
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int32 RollbackHelperFileRead(Byte[], Int32, Int32)	array,offset,count
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void CloseRemoteTable()	
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void DataFileFlush()	
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void DataFileWrite(Byte[], Int32, Int32, Boolean)	array,offset,count,withFlush
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void DeleteRemoteTable()	
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void OpenRemoteTable(System.String)	fileName
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void RollbackFileFlush()	
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void RollbackFileRecreate()	
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void RollbackFileWrite(Byte[], Int32, Int32, Boolean)	array,offset,count,withFlush
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Void RollbackHelperFileWrite(Byte[], Int32, Int32, Boolean)	array,offset,count,withFlush
+Method	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommunicator	Byte[] Send(Byte[])	data
+Method	DBreeze.Storage.RemoteInstance.RemoteTablesHandler	Byte[] ParseProtocol(Byte[])	protocol
+Method	DBreeze.Storage.RemoteInstance.RemoteTablesHandler	Void Dispose()	
+Method	DBreeze.Storage.StorageLayer	Byte[] Table_Read(Boolean, Byte[], Int32)	useCache,offset,quantity
+Method	DBreeze.Storage.StorageLayer	Byte[] Table_Read(Boolean, Int64, Int32)	useCache,offset,quantity
+Method	DBreeze.Storage.StorageLayer	Byte[] Table_WriteToTheEnd(Byte[])	data
+Method	DBreeze.Storage.StorageLayer	Void Commit()	
+Method	DBreeze.Storage.StorageLayer	Void RecreateFiles()	
+Method	DBreeze.Storage.StorageLayer	Void RestoreTableFromTheOtherTable(System.String)	newTableFullPath
+Method	DBreeze.Storage.StorageLayer	Void Rollback()	
+Method	DBreeze.Storage.StorageLayer	Void Table_Dispose()	
+Method	DBreeze.Storage.StorageLayer	Void Table_WriteByOffset(Byte[], Byte[])	offset,data
+Method	DBreeze.Storage.StorageLayer	Void Table_WriteByOffset(Int64, Byte[])	offset,data
+Method	DBreeze.Storage.StorageLayer	Void TransactionalCommit()	
+Method	DBreeze.Storage.StorageLayer	Void TransactionalCommitIsFinished()	
+Method	DBreeze.Storage.StorageLayer	Void TransactionalRollback()	
+Method	DBreeze.TextSearch.ITextStreamCrypto	Byte[] TextEncrypt(System.String)	text
+Method	DBreeze.TextSearch.ITextStreamCrypto	System.String TextDecrypt(Byte[])	encryptedText
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock And(DBreeze.TextSearch.SBlock, Boolean)	block,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock And(System.String, System.String, Boolean, Boolean)	containsWords,fullMatchWords=,blockAnd=True,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock Exclude(DBreeze.TextSearch.SBlock, Boolean)	block,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock Exclude(System.String, System.String, Boolean, Boolean)	containsWords,fullMatchWords=,blockAnd=True,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock Or(DBreeze.TextSearch.SBlock, Boolean)	block,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock Or(System.String, System.String, Boolean, Boolean)	containsWords,fullMatchWords=,blockAnd=True,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock Xor(DBreeze.TextSearch.SBlock, Boolean)	block,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock Xor(System.String, System.String, Boolean, Boolean)	containsWords,fullMatchWords=,blockAnd=True,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.SBlock	System.Collections.Generic.IEnumerable`1[System.Byte[]] GetDocumentIDs()	
+Method	DBreeze.TextSearch.TextSearchTable	DBreeze.TextSearch.SBlock Block(System.String, System.String, Boolean, Boolean)	containsWords=,fullMatchWords=,blockAnd=True,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.TextSearchTable	DBreeze.TextSearch.SBlock BlockAnd(System.Collections.Generic.IEnumerable`1[System.String], System.Collections.Generic.IEnumerable`1[System.String], Boolean)	containsWords,fullMatchWords,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.TextSearchTable	DBreeze.TextSearch.SBlock BlockAnd(System.String, System.String, Boolean)	containsWords=,fullMatchWords=,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.TextSearchTable	DBreeze.TextSearch.SBlock BlockOr(System.Collections.Generic.IEnumerable`1[System.String], System.Collections.Generic.IEnumerable`1[System.String], Boolean)	containsWords,fullMatchWords,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.TextSearchTable	DBreeze.TextSearch.SBlock BlockOr(System.String, System.String, Boolean)	containsWords=,fullMatchWords=,ignoreOnEmptyParameters=False
+Method	DBreeze.TextSearch.WabiStreamCrypto	AesKeyInfo GenerateKey()	
+Method	DBreeze.TextSearch.WabiStreamCrypto	Byte[] TextEncrypt(System.String)	inputText
+Method	DBreeze.TextSearch.WabiStreamCrypto	System.String Helper_TextEncryptor_HEX(System.String, Boolean)	input,encrypt=True
+Method	DBreeze.TextSearch.WabiStreamCrypto	System.String TextDecrypt(Byte[])	encryptedText
+Method	DBreeze.Transactions.ITransactable	Void ITRCommit()	
+Method	DBreeze.Transactions.ITransactable	Void ITRCommitFinished()	
+Method	DBreeze.Transactions.ITransactable	Void ITRRollBack()	
+Method	DBreeze.Transactions.ITransactable	Void ModificationThreadId(Int32)	transactionThreadId
+Method	DBreeze.Transactions.ITransactable	Void SingleCommit()	
+Method	DBreeze.Transactions.ITransactable	Void SingleRollback()	
+Method	DBreeze.Transactions.ITransactable	Void TransactionIsFinished(Int32)	transactionThreadId
+Method	DBreeze.Transactions.RandomKeySorter	Void Flush()	
+Method	DBreeze.Transactions.RandomKeySorter	Void Flush(System.String)	tableName
+Method	DBreeze.Transactions.RandomKeySorter	Void Insert[TKey,TValue](System.String, TKey, TValue)	tableName,key,value
+Method	DBreeze.Transactions.RandomKeySorter	Void Remove[TKey](System.String, TKey)	tableName,key
+Method	DBreeze.Transactions.Transaction	Byte[] InsertDataBlock(System.String, Byte[], Byte[])	tableName,initialPointer,data
+Method	DBreeze.Transactions.Transaction	Byte[] InsertDataBlockWithFixedAddress[TValue](System.String, Byte[], TValue)	tableName,initialPointer,data
+Method	DBreeze.Transactions.Transaction	Byte[] SelectDataBlock(System.String, Byte[])	tableName,ptrToDataBlock
+Method	DBreeze.Transactions.Transaction	DBreeze.DataTypes.NestedTable InsertTable[TKey](System.String, TKey, UInt32)	tableName,key,tableIndex
+Method	DBreeze.Transactions.Transaction	DBreeze.DataTypes.NestedTable SelectTable[TKey](System.String, TKey, UInt32)	tableName,key,tableIndex
+Method	DBreeze.Transactions.Transaction	DBreeze.DataTypes.Row`2[TKey,TValue] Max[TKey,TValue](System.String)	tableName
+Method	DBreeze.Transactions.Transaction	DBreeze.DataTypes.Row`2[TKey,TValue] Min[TKey,TValue](System.String)	tableName
+Method	DBreeze.Transactions.Transaction	DBreeze.DataTypes.Row`2[TKey,TValue] SelectDirect[TKey,TValue](System.String, Byte[])	tableName,refToInsertedValue
+Method	DBreeze.Transactions.Transaction	DBreeze.DataTypes.Row`2[TKey,TValue] Select[TKey,TValue](System.String, TKey, Boolean)	tableName,key,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	DBreeze.Objects.DBreezeObjectInsertResult`1[TObject] ObjectInsert[TObject](System.String, DBreeze.Objects.DBreezeObject`1[TObject], Boolean)	tableName,toInsert,speedUpdate=False
+Method	DBreeze.Transactions.Transaction	DBreeze.Objects.DBreezeObject`1[TVal] ObjectGetByFixedAddress[TVal](System.String, Byte[])	tableName,address
+Method	DBreeze.Transactions.Transaction	DBreeze.TextSearch.TextSearchTable TextSearch(System.String)	tableName
+Method	DBreeze.Transactions.Transaction	Int64 VectorsCount[TVector](System.String, VectorTableParameters`1, Boolean)	tableName,vectorTableParameters=null,onlyDeletedCount=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.Dictionary`2[System.Byte[],System.Collections.Generic.HashSet`1[System.String]] TextGetDocumentsSearchables(System.String, System.Collections.Generic.HashSet`1[System.Byte[]])	tableName,documentIds
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue] SelectDictionary[TDictionaryKey,TDictionaryValue](System.String)	tableName
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue] SelectDictionary[TTableKey,TDictionaryKey,TDictionaryValue](System.String, TTableKey, UInt32)	tableName,key,tableIndex
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.HashSet`1[THashSetKey] SelectHashSet[THashSetKey](System.String)	tableName
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.HashSet`1[THashSetKey] SelectHashSet[TTableKey,THashSetKey](System.String, TTableKey, UInt32)	tableName,key,tableIndex
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] Multi_SelectBackwardFromTo[TKey,TValue](System.Collections.Generic.HashSet`1[System.String], TKey, Boolean, TKey, Boolean, Boolean)	tables,startKey,includeStartKey,stopKey,includeStopKey,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] Multi_SelectForwardFromTo[TKey,TValue](System.Collections.Generic.HashSet`1[System.String], TKey, Boolean, TKey, Boolean, Boolean)	tables,startKey,includeStartKey,stopKey,includeStopKey,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardFromTo[TKey,TValue](System.String, TKey, Boolean, TKey, Boolean, Boolean)	tableName,startKey,includeStartKey,stopKey,includeStopKey,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardFromTo[TKey,TValue](System.String, TKey, Boolean, TKey, Boolean, Int32, Boolean)	tableName,startKey,includeStartKey,stopKey,includeStopKey,grabSomeLeadingRecords,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardSkipFrom[TKey,TValue](System.String, TKey, UInt64, Boolean)	tableName,key,skippingQuantity,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardSkip[TKey,TValue](System.String, UInt64, Boolean)	tableName,skippingQuantity,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartFrom[TKey,TValue](System.String, TKey, Boolean, Boolean)	tableName,key,includeStartFromKey,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartsWithClosestToPrefix[TKey,TValue](System.String, TKey, Boolean)	tableName,startWithClosestPrefix,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackwardStartsWith[TKey,TValue](System.String, TKey, Boolean)	tableName,startWithKeyPart,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectBackward[TKey,TValue](System.String, Boolean)	tableName,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardFromTo[TKey,TValue](System.String, TKey, Boolean, TKey, Boolean, Boolean)	tableName,startKey,includeStartKey,stopKey,includeStopKey,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardFromTo[TKey,TValue](System.String, TKey, Boolean, TKey, Boolean, Int32, Boolean)	tableName,startKey,includeStartKey,stopKey,includeStopKey,grabSomeLeadingRecords,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardSkipFrom[TKey,TValue](System.String, TKey, UInt64, Boolean)	tableName,key,skippingQuantity,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardSkip[TKey,TValue](System.String, UInt64, Boolean)	tableName,skippingQuantity,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartFrom[TKey,TValue](System.String, TKey, Boolean, Boolean)	tableName,key,includeStartFromKey,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartsWithClosestToPrefix[TKey,TValue](System.String, TKey, Boolean)	tableName,startWithClosestPrefix,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForwardStartsWith[TKey,TValue](System.String, TKey, Boolean)	tableName,startWithKeyPart,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[DBreeze.DataTypes.Row`2[TKey,TValue]] SelectForward[TKey,TValue](System.String, Boolean)	tableName,AsReadVisibilityScope=False
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[System.Int64,System.Double]] VectorsSearchSimilar(System.String, Double[], Int32, VectorTableParameters`1, Boolean)	tableName,queryVector,quantity=10,vectorTableParameters=null,ignoreDeleted=True
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[System.Int64,System.Single]] VectorsSearchSimilar(System.String, Single[], Int32, VectorTableParameters`1, Boolean)	tableName,queryVector,quantity=10,vectorTableParameters=null,ignoreDeleted=True
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[System.Int64,TVector]] VectorsGetAll[TVector](System.String, VectorTableParameters`1, Boolean)	tableName,vectorTableParameters=null,ignoreDeleted=True
+Method	DBreeze.Transactions.Transaction	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[System.Int64,TVector]] VectorsGetByExternalId[TVector](System.String, System.Collections.Generic.List`1[System.Int64], VectorTableParameters`1, Boolean)	tableName,externalIds,vectorTableParameters=null,ignoreDeleted=True
+Method	DBreeze.Transactions.Transaction	TIdentity ObjectGetNewIdentity[TIdentity](System.String, Byte[], UInt32)	tableName,addressOfIdentity=null,seed=1
+Method	DBreeze.Transactions.Transaction	TValue SelectDataBlockWithFixedAddress[TValue](System.String, Byte[])	tableName,ptrToDataBlock
+Method	DBreeze.Transactions.Transaction	UInt64 Count(System.String)	tableName
+Method	DBreeze.Transactions.Transaction	Void ChangeKey[TKey](System.String, TKey, TKey)	tableName,oldKey,newKey
+Method	DBreeze.Transactions.Transaction	Void ChangeKey[TKey](System.String, TKey, TKey, Byte[] ByRef)	tableName,oldKey,newKey,out ptrToNewKey
+Method	DBreeze.Transactions.Transaction	Void ChangeKey[TKey](System.String, TKey, TKey, Byte[] ByRef, Boolean ByRef)	tableName,oldKey,newKey,out ptrToNewKey,out WasChanged
+Method	DBreeze.Transactions.Transaction	Void Commit()	
+Method	DBreeze.Transactions.Transaction	Void Dispose()	
+Method	DBreeze.Transactions.Transaction	Void InsertDictionary[TDictionaryKey,TDictionaryValue](System.String, System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue], Boolean)	tableName,value,withValuesRemove
+Method	DBreeze.Transactions.Transaction	Void InsertDictionary[TTableKey,TDictionaryKey,TDictionaryValue](System.String, TTableKey, System.Collections.Generic.Dictionary`2[TDictionaryKey,TDictionaryValue], UInt32, Boolean)	tableName,key,value,tableIndex,withValuesRemove
+Method	DBreeze.Transactions.Transaction	Void InsertHashSet[THashSetKey](System.String, System.Collections.Generic.HashSet`1[THashSetKey], Boolean)	tableName,value,withValuesRemove
+Method	DBreeze.Transactions.Transaction	Void InsertHashSet[TTableKey,THashSetKey](System.String, TTableKey, System.Collections.Generic.HashSet`1[THashSetKey], UInt32, Boolean)	tableName,key,value,tableIndex,withValuesRemove
+Method	DBreeze.Transactions.Transaction	Void InsertPart[TKey,TValue](System.String, TKey, TValue, UInt32)	tableName,key,value,startIndex
+Method	DBreeze.Transactions.Transaction	Void InsertPart[TKey,TValue](System.String, TKey, TValue, UInt32, Byte[] ByRef)	tableName,key,value,startIndex,out refToInsertedValue
+Method	DBreeze.Transactions.Transaction	Void InsertPart[TKey,TValue](System.String, TKey, TValue, UInt32, Byte[] ByRef, Boolean ByRef)	tableName,key,value,startIndex,out refToInsertedValue,out WasUpdated
+Method	DBreeze.Transactions.Transaction	Void InsertRandomKeySorter[TKey,TValue](System.String, TKey, TValue)	tableName,key,value
+Method	DBreeze.Transactions.Transaction	Void Insert[TKey,TValue](System.String, TKey, TValue)	tableName,key,value
+Method	DBreeze.Transactions.Transaction	Void Insert[TKey,TValue](System.String, TKey, TValue, Byte[] ByRef)	tableName,key,value,out refToInsertedValue
+Method	DBreeze.Transactions.Transaction	Void Insert[TKey,TValue](System.String, TKey, TValue, Byte[] ByRef, Boolean ByRef)	tableName,key,value,out refToInsertedValue,out WasUpdated
+Method	DBreeze.Transactions.Transaction	Void Insert[TKey,TValue](System.String, TKey, TValue, Byte[] ByRef, Boolean ByRef, Boolean)	tableName,key,value,out refToInsertedValue,out WasUpdated,dontUpdateIfExists
+Method	DBreeze.Transactions.Transaction	Void ObjectRemove(System.String, Byte[], Boolean)	tableName,index,speedUpdate=False
+Method	DBreeze.Transactions.Transaction	Void RemoveAllKeys(System.String, Boolean)	tableName,withFileRecreation
+Method	DBreeze.Transactions.Transaction	Void RemoveKey[TKey](System.String, TKey)	tableName,key
+Method	DBreeze.Transactions.Transaction	Void RemoveKey[TKey](System.String, TKey, Boolean ByRef)	tableName,key,out WasRemoved
+Method	DBreeze.Transactions.Transaction	Void RemoveKey[TKey](System.String, TKey, Boolean ByRef, Byte[] ByRef)	tableName,key,out WasRemoved,out deletedValue
+Method	DBreeze.Transactions.Transaction	Void RemoveRandomKeySorter[TKey](System.String, TKey)	tableName,key
+Method	DBreeze.Transactions.Transaction	Void RestoreTableFromTheOtherFile(System.String, System.String, Boolean)	tableName,newTableFullPath,sourceTableBelongsToEngine=False
+Method	DBreeze.Transactions.Transaction	Void Rollback()	
+Method	DBreeze.Transactions.Transaction	Void Support_Migration_EncryptTextSearchTable(System.String, System.String)	oldTableName,newTableName
+Method	DBreeze.Transactions.Transaction	Void SynchronizeTables(System.Collections.Generic.IList`1[System.String])	tablesNamesPatterns
+Method	DBreeze.Transactions.Transaction	Void SynchronizeTables(System.String[])	tablesNamesPatterns
+Method	DBreeze.Transactions.Transaction	Void Technical_SetTable_OverwriteIsNotAllowed(System.String)	tableName
+Method	DBreeze.Transactions.Transaction	Void TextAppend(System.String, Byte[], System.String, System.String, Boolean, Int32, Boolean)	tableName,documentId,containsWords=,fullMatchWords=,deferredIndexing=False,containsMinimalLength=3,encryptedTable=False
+Method	DBreeze.Transactions.Transaction	Void TextInsert(System.String, Byte[], System.String, System.String, Boolean, Int32)	tableName,documentId,containsWords=,fullMatchWords=,deferredIndexing=False,containsMinimalLength=3
+Method	DBreeze.Transactions.Transaction	Void TextRemove(System.String, Byte[], System.String, Boolean, Int32)	tableName,documentId,fullMatchWords,deferredIndexing=False,containsMinimalLength=3
+Method	DBreeze.Transactions.Transaction	Void TextRemoveAll(System.String, Byte[], Boolean)	tableName,documentId,deferredIndexing=False
+Method	DBreeze.Transactions.Transaction	Void VectorsInsert(System.String, System.Collections.Generic.IList`1[System.ValueTuple`2[System.Int64,System.Double[]]], VectorTableParameters`1)	tableName,vectors,vectorTableParameters=null
+Method	DBreeze.Transactions.Transaction	Void VectorsInsert(System.String, System.Collections.Generic.IList`1[System.ValueTuple`2[System.Int64,System.Single[]]], VectorTableParameters`1)	tableName,vectors,vectorTableParameters=null
+Method	DBreeze.Transactions.Transaction	Void VectorsRemove[TVector](System.String, System.Collections.Generic.List`1[System.Int64], VectorTableParameters`1)	tableName,externalIds,vectorTableParameters=null
+Method	DBreeze.Transactions.TransactionsJournal	UInt64 GetTransactionNumber()	
+Method	DBreeze.Transactions.TransactionsJournal	Void AddTableForTransaction(UInt64, DBreeze.Transactions.ITransactable)	tranNumber,table
+Method	DBreeze.Transactions.TransactionsJournal	Void Dispose()	
+Method	DBreeze.Transactions.TransactionsJournal	Void FinishTransaction(UInt64)	tranNumber
+Method	DBreeze.Transactions.TransactionsJournal	Void RemoveTransactionFromDictionary(UInt64)	tranNumber
+Method	DBreeze.Tries.ITrie	DBreeze.Tries.ITrieRootNode GetTrieReadNode(Int64 ByRef)	out modifiedDt
+Method	DBreeze.Utils.Biser	Byte[] Encode_DICT_PROTO_STRING_BYTEARRAYHASHSET(System.Collections.Generic.IDictionary`2[System.String,System.Collections.Generic.List`1[System.Byte[]]], eCompressionMethod)	d,compression=NoCompression
+Method	DBreeze.Utils.Biser	Byte[] Encode_DICT_PROTO_STRING_UINTHASHSET(System.Collections.Generic.IDictionary`2[System.String,System.Collections.Generic.HashSet`1[System.UInt32]], eCompressionMethod)	d,compression=NoCompression
+Method	DBreeze.Utils.Biser	Byte[] Encode_DICT_PROTO_UINT_BYTEARRAY(System.Collections.Generic.IDictionary`2[System.UInt32,System.Byte[]], eCompressionMethod)	d,compression=NoCompression
+Method	DBreeze.Utils.Biser	Byte[] Encode_PROTO_ListByteArray(System.Collections.Generic.IList`1[System.Byte[]])	d
+Method	DBreeze.Utils.Biser	Byte[] GetVarintBytes(Int64)	value
+Method	DBreeze.Utils.Biser	Byte[] GetVarintBytes(UInt64)	value
+Method	DBreeze.Utils.Biser	Int64 DecodeZigZag(UInt64)	value
+Method	DBreeze.Utils.Biser	Int64 EncodeZigZag(Int64, Int32)	value,bitLength
+Method	DBreeze.Utils.Biser	System.Collections.Generic.List`1[System.Byte[]] Decode_PROTO_ListByteArray(Byte[])	encB
+Method	DBreeze.Utils.Biser	UInt64 ToTarget(Byte[], Int32)	bytes,sizeBites
+Method	DBreeze.Utils.Biser	Void Decode_DICT_PROTO_STRING_BYTEARRAYHASHSET(Byte[], System.Collections.Generic.IDictionary`2[System.String,System.Collections.Generic.List`1[System.Byte[]]], eCompressionMethod)	encB,retD,compression=NoCompression
+Method	DBreeze.Utils.Biser	Void Decode_DICT_PROTO_STRING_UINTHASHSET(Byte[], System.Collections.Generic.IDictionary`2[System.String,System.Collections.Generic.HashSet`1[System.UInt32]], eCompressionMethod)	encB,retD,compression=NoCompression
+Method	DBreeze.Utils.Biser	Void Decode_DICT_PROTO_UINT_BYTEARRAY(Byte[], System.Collections.Generic.IDictionary`2[System.UInt32,System.Byte[]], eCompressionMethod)	encB,retD,compression=NoCompression
+Method	DBreeze.Utils.Biser+Decoder	Boolean CheckNull()	
+Method	DBreeze.Utils.Biser+Decoder	Boolean GetBool()	
+Method	DBreeze.Utils.Biser+Decoder	Boolean JSGetBool()	
+Method	DBreeze.Utils.Biser+Decoder	Byte GetByte()	
+Method	DBreeze.Utils.Biser+Decoder	Byte[] GetByteArray()	
+Method	DBreeze.Utils.Biser+Decoder	Byte[] JSGetByteArray()	
+Method	DBreeze.Utils.Biser+Decoder	Char GetChar()	
+Method	DBreeze.Utils.Biser+Decoder	Double GetDouble()	
+Method	DBreeze.Utils.Biser+Decoder	Double JSGetDouble()	
+Method	DBreeze.Utils.Biser+Decoder	Int16 GetShort()	
+Method	DBreeze.Utils.Biser+Decoder	Int32 GetInt()	
+Method	DBreeze.Utils.Biser+Decoder	Int64 GetLong()	
+Method	DBreeze.Utils.Biser+Decoder	Int64 JSGetLong()	
+Method	DBreeze.Utils.Biser+Decoder	SByte GetSByte()	
+Method	DBreeze.Utils.Biser+Decoder	Single GetFloat()	
+Method	DBreeze.Utils.Biser+Decoder	System.Collections.Generic.IEnumerable`1[DBreeze.Utils.Biser+Decoder] GetCollection(Boolean)	isNullChecked=False
+Method	DBreeze.Utils.Biser+Decoder	System.DateTime GetDateTime()	
+Method	DBreeze.Utils.Biser+Decoder	System.DateTime JSGetDate()	
+Method	DBreeze.Utils.Biser+Decoder	System.Decimal GetDecimal()	
+Method	DBreeze.Utils.Biser+Decoder	System.Guid GetGuid()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Boolean] GetBool_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Byte] GetByte_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Char] GetChar_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.DateTime] GetDateTime_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Decimal] GetDecimal_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Double] GetDouble_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Guid] GetGuid_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Int16] GetShort_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Int32] GetInt_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Int64] GetLong_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.SByte] GetSByte_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.Single] GetFloat_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.UInt16] GetUShort_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.UInt32] GetUInt_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.Nullable`1[System.UInt64] GetULong_NULL()	
+Method	DBreeze.Utils.Biser+Decoder	System.String GetString()	
+Method	DBreeze.Utils.Biser+Decoder	System.String JSGetString()	
+Method	DBreeze.Utils.Biser+Decoder	UInt16 GetUShort()	
+Method	DBreeze.Utils.Biser+Decoder	UInt32 GetUInt()	
+Method	DBreeze.Utils.Biser+Decoder	UInt64 GetULong()	
+Method	DBreeze.Utils.Biser+Decoder	Void GetCollection[K,V](System.Func`1[K], System.Func`1[V], System.Collections.Generic.IDictionary`2[K,V], Boolean)	fk,fv,dict,isNullChecked=False
+Method	DBreeze.Utils.Biser+Decoder	Void GetCollection[K](System.Func`1[K], System.Collections.Generic.IList`1[K], Boolean)	fk,lst,isNullChecked=False
+Method	DBreeze.Utils.Biser+Decoder	Void GetCollection[K](System.Func`1[K], System.Collections.Generic.ISet`1[K], Boolean)	fk,set,isNullChecked=False
+Method	DBreeze.Utils.Biser+Encoder	Byte[] Encode()	
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Boolean)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Byte)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Byte[])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Char)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Double)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(IEncoder)	item
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Int16)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Int32)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Int64)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(SByte)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(Single)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.DateTime)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Decimal)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Guid)	guid
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Boolean])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Byte])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Char])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.DateTime])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Decimal])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Double])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Guid])	guid
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Int16])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Int32])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Int64])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.SByte])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.Single])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.UInt16])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.UInt32])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.Nullable`1[System.UInt64])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(System.String)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(UInt16)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(UInt32)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add(UInt64)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder Add[T](System.Collections.Generic.IEnumerable`1[T], System.Action`1[T])	items,f
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(Boolean)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(Byte[])	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(Double)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(IJSEncoder)	item
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(Int32)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(Int64)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(Single)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(System.DateTime)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(System.Decimal)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(System.String)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(UInt32)	value
+Method	DBreeze.Utils.Biser+Encoder	Encoder JSAdd(UInt64)	value
+Method	DBreeze.Utils.Biser+IEncoder	Encoder BiserEncoder(Encoder)	existingEncoder=null
+Method	DBreeze.Utils.Biser+IJSEncoder	Encoder BiserJSEncoder(Encoder)	existingEncoder=null
+Method	DBreeze.Utils.Biser+IJsonEncoder	Void BiserJsonEncode(JsonEncoder)	encoder
+Method	DBreeze.Utils.Biser+JsonDecoder	Boolean CheckNull()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Boolean GetBool()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Byte GetByte()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Byte[] GetByteArray()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Char GetChar()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Double GetDouble()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Int16 GetShort()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Int32 GetInt()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Int64 GetLong()	
+Method	DBreeze.Utils.Biser+JsonDecoder	SByte GetSByte()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Single GetFloat()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Collections.Generic.IEnumerable`1[K] GetDictionary[K](Boolean)	checkNull=False
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Collections.Generic.IEnumerable`1[System.Int32] GetList(Boolean)	checkNull=False
+Method	DBreeze.Utils.Biser+JsonDecoder	System.DateTime GetDateTime()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Decimal GetDecimal()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Guid GetGuid()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Boolean] GetBool_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Byte] GetByte_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Char] GetChar_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.DateTime] GetDateTime_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Decimal] GetDecimal_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Double] GetDouble_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Guid] GetGuid_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Int16] GetShort_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Int32] GetInt_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Int64] GetLong_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.SByte] GetSByte_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.Single] GetFloat_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.UInt16] GetUShort_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.UInt32] GetUInt_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.Nullable`1[System.UInt64] GetULong_NULL()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.String GetString()	
+Method	DBreeze.Utils.Biser+JsonDecoder	System.TimeSpan GetTimeSpan()	
+Method	DBreeze.Utils.Biser+JsonDecoder	UInt16 GetUShort()	
+Method	DBreeze.Utils.Biser+JsonDecoder	UInt32 GetUInt()	
+Method	DBreeze.Utils.Biser+JsonDecoder	UInt64 GetULong()	
+Method	DBreeze.Utils.Biser+JsonDecoder	Void SkipValue()	
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Boolean)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Byte)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Byte[])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Char)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Double)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(IJsonEncoder)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Int16)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Int32)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Int64)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(SByte)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(Single)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Collections.Generic.Dictionary`2[System.String,System.Action])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Collections.Generic.List`1[System.Action])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.DateTime)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Decimal)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Guid)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Boolean])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Byte])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Char])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.DateTime])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Decimal])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Double])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Guid])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Int16])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Int32])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Int64])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.SByte])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.Single])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.UInt16])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.UInt32])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.Nullable`1[System.UInt64])	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Boolean)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Byte)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Byte[])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Char)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Double)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, IJsonEncoder)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Int16)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Int32)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Int64)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, SByte)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, Single)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Collections.Generic.Dictionary`2[System.String,System.Action])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Collections.Generic.List`1[System.Action])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.DateTime)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Decimal)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Guid)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Boolean])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Byte])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Char])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.DateTime])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Decimal])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Double])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Guid])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Int16])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Int32])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Int64])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.SByte])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.Single])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.UInt16])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.UInt32])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.Nullable`1[System.UInt64])	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.String)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, System.TimeSpan)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, UInt16)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, UInt32)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.String, UInt64)	propertyName,val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(System.TimeSpan)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(UInt16)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(UInt32)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add(UInt64)	val
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add[K,V](System.Collections.Generic.IDictionary`2[K,V], System.Action`1[V])	val,f
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add[K,V](System.String, System.Collections.Generic.IDictionary`2[K,V], System.Action`1[V])	propertyName,val,f
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add[T](System.Collections.Generic.IEnumerable`1[T], System.Action`1[T])	val,f
+Method	DBreeze.Utils.Biser+JsonEncoder	JsonEncoder Add[T](System.String, System.Collections.Generic.IEnumerable`1[T], System.Action`1[T])	propertyName,val,f
+Method	DBreeze.Utils.Biser+JsonEncoder	System.String GetJSON()	
+Method	DBreeze.Utils.Biser+JsonEncoder	System.String GetJSON(JsonStringStyle)	style
+Method	DBreeze.Utils.BloomFilter+Filter`1	Boolean Contains(T)	item
+Method	DBreeze.Utils.BloomFilter+Filter`1	Void Add(T)	item
+Method	DBreeze.Utils.BloomFilter+Filter`1+HashFunction	Int32 EndInvoke(System.IAsyncResult)	result
+Method	DBreeze.Utils.BloomFilter+Filter`1+HashFunction	Int32 Invoke(T)	input
+Method	DBreeze.Utils.BloomFilter+Filter`1+HashFunction	System.IAsyncResult BeginInvoke(T, System.AsyncCallback, System.Object)	input,callback,object
+Method	DBreeze.Utils.ByteListComparer	Int32 Compare(System.Collections.Generic.IList`1[System.Byte], System.Collections.Generic.IList`1[System.Byte])	x,y
+Method	DBreeze.Utils.BytesProcessing	Boolean IfStringArrayBiggerOrEqualThen(Byte[], Byte[])	array,arrayToCompare
+Method	DBreeze.Utils.BytesProcessing	Boolean IfStringArrayBiggerThen(Byte[], Byte[])	array,arrayToCompare
+Method	DBreeze.Utils.BytesProcessing	Boolean IfStringArraySmallerOrEqualThen(Byte[], Byte[])	array,arrayToCompare
+Method	DBreeze.Utils.BytesProcessing	Boolean IfStringArraySmallerThen(Byte[], Byte[])	array,arrayToCompare
+Method	DBreeze.Utils.BytesProcessing	Boolean IfStringArrayStartsWith(Byte[], Byte[])	array,startsWith
+Method	DBreeze.Utils.BytesProcessing	Boolean To_Bool(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Boolean _ByteArrayEquals(Byte[], Byte[])	b1,b2
+Method	DBreeze.Utils.BytesProcessing	Boolean _Equals(Byte[], Byte[])	ar,compareArray
+Method	DBreeze.Utils.BytesProcessing	Boolean _IfDynamicDataPointerIsEmpty(Byte[])	initPtr
+Method	DBreeze.Utils.BytesProcessing	Boolean _IfPointerIsEmpty(Byte[], UInt16)	ptr,DefaultPointerLen
+Method	DBreeze.Utils.BytesProcessing	Byte To_Byte(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] BytesAction_GoDownNextByteStart_NoArrayGrow_BigEndian(Byte[], Int32)	bt,index
+Method	DBreeze.Utils.BytesProcessing	Byte[] BytesAction_GoOneBitDown_NoArrayGrow_BigEndian(Byte[])	bt
+Method	DBreeze.Utils.BytesProcessing	Byte[] BytesAction_GoOneBitUp_ArrayGrows_BigEndian(Byte[])	bt
+Method	DBreeze.Utils.BytesProcessing	Byte[] BytesAction_GoOneBitUp_NoArrayGrow_BigEndian(Byte[])	bt
+Method	DBreeze.Utils.BytesProcessing	Byte[] BytesAction_GoUpNextByteStart_NoArrayGrow_BigEndian(Byte[], Int32)	bt,index
+Method	DBreeze.Utils.BytesProcessing	Byte[] CloneArray(Byte[])	ar
+Method	DBreeze.Utils.BytesProcessing	Byte[] Concat(Byte, Byte)	ar1,ar2
+Method	DBreeze.Utils.BytesProcessing	Byte[] Concat(Byte, Byte[])	ar1,ar2
+Method	DBreeze.Utils.BytesProcessing	Byte[] Concat(Byte[], Byte)	ar1,ar2
+Method	DBreeze.Utils.BytesProcessing	Byte[] Concat(Byte[], Byte[])	ar1,ar2
+Method	DBreeze.Utils.BytesProcessing	Byte[] Concat(System.Collections.Generic.IList`1[System.Byte[]])	arrays
+Method	DBreeze.Utils.BytesProcessing	Byte[] ConcatMany(Byte[], Byte[][])	ar1,arrays
+Method	DBreeze.Utils.BytesProcessing	Byte[] ConcatMany(Byte[], System.Collections.Generic.IList`1[System.Byte[]])	ar1,arrays
+Method	DBreeze.Utils.BytesProcessing	Byte[] CopyInsideArrayCanGrow(Byte[], Int32, Byte[])	destArray,destOffset,srcArray
+Method	DBreeze.Utils.BytesProcessing	Byte[] DoubleArrayToByteArray(Double[])	doubleArray
+Method	DBreeze.Utils.BytesProcessing	Byte[] EnlargeByteArray_BigEndian(Byte[], Int32)	ar,size
+Method	DBreeze.Utils.BytesProcessing	Byte[] EnlargeByteArray_LittleEndian(Byte[], Int32)	ar,size
+Method	DBreeze.Utils.BytesProcessing	Byte[] Get_CRC16_AsByteArray(Byte[])	ar
+Method	DBreeze.Utils.BytesProcessing	Byte[] RemoveLeadingElement(Byte[], Byte)	array,elementToRemove
+Method	DBreeze.Utils.BytesProcessing	Byte[] Reverse(Byte[])	ar
+Method	DBreeze.Utils.BytesProcessing	Byte[] Substring(Byte[], Int32)	ar,startIndex
+Method	DBreeze.Utils.BytesProcessing	Byte[] Substring(Byte[], Int32, Int32)	ar,startIndex,length
+Method	DBreeze.Utils.BytesProcessing	Byte[] ToBitArray(Byte)	bt
+Method	DBreeze.Utils.BytesProcessing	Byte[] ToByteArrayFromHex(System.String)	str
+Method	DBreeze.Utils.BytesProcessing	Byte[] ToBytes(System.Object, System.Object[])	par1,pars
+Method	DBreeze.Utils.BytesProcessing	Byte[] ToBytes(System.Object[])	pars
+Method	DBreeze.Utils.BytesProcessing	Byte[] ToIndex(Byte, System.Object[])	indexNumber,pars
+Method	DBreeze.Utils.BytesProcessing	Byte[] ToIndex(Int32, System.Object[])	indexNumber,pars
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_10_bytes_array_BigEndian(System.Nullable`1[System.Double])	input
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_15_bytes_array_BigEndian(System.Decimal)	input
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_16_bytes_array_BigEndian(System.Nullable`1[System.Decimal])	input
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_1_byte_array(Boolean)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_1_byte_array(Byte)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_1_byte_array(SByte)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_1_byte_array(System.Nullable`1[System.Boolean])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_byte_array(Char)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_byte_array(System.Nullable`1[System.Byte])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_byte_array(System.Nullable`1[System.SByte])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_bytes_array_BigEndian(Int16)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_bytes_array_BigEndian(UInt16)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_bytes_array_LittleEndian(Int16)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_2_bytes_array_LittleEndian(UInt16)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_3_byte_array(System.Nullable`1[System.Char])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_3_bytes_array_BigEndian(System.Nullable`1[System.Int16])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_3_bytes_array_BigEndian(System.Nullable`1[System.UInt16])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_3_bytes_array_LittleEndian(System.Nullable`1[System.Int16])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_3_bytes_array_LittleEndian(System.Nullable`1[System.UInt16])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_4_bytes_array_BigEndian(Int32)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_4_bytes_array_BigEndian(Single)	input
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_4_bytes_array_BigEndian(UInt32)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_4_bytes_array_LittleEndian(Int32)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_4_bytes_array_LittleEndian(UInt32)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_5_bytes_array_BigEndian(System.Nullable`1[System.Int32])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_5_bytes_array_BigEndian(System.Nullable`1[System.Single])	input
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_5_bytes_array_BigEndian(System.Nullable`1[System.UInt32])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_5_bytes_array_LittleEndian(System.Nullable`1[System.Int32])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_5_bytes_array_LittleEndian(System.Nullable`1[System.UInt32])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_8_bytes_array(System.DateTime)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_8_bytes_array_BigEndian(Int64)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_8_bytes_array_BigEndian(UInt64)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_8_bytes_array_LittleEndian(Int64)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_8_bytes_array_LittleEndian(UInt64)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_8_bytes_array_zCompatibility(System.DateTime)	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_9_bytes_array(System.Nullable`1[System.DateTime])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_9_bytes_array_BigEndian(Double)	input
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_9_bytes_array_BigEndian(System.Nullable`1[System.Int64])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_9_bytes_array_BigEndian(System.Nullable`1[System.UInt64])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_9_bytes_array_LittleEndian(System.Nullable`1[System.Int64])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_9_bytes_array_LittleEndian(System.Nullable`1[System.UInt64])	value
+Method	DBreeze.Utils.BytesProcessing	Byte[] To_FixedSizeColumn(System.String, Int16, Boolean)	value,fixedSize,isASCII
+Method	DBreeze.Utils.BytesProcessing	Char To_Char(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Double To_Double_BigEndian(Byte[])	input
+Method	DBreeze.Utils.BytesProcessing	Double[] ByteArrayToDoubleArray(Byte[])	byteArray
+Method	DBreeze.Utils.BytesProcessing	Int16 To_Int16_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Int16 To_Int16_LittleEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Int32 IndexOfByteArray(Byte[], Byte[])	ar,search
+Method	DBreeze.Utils.BytesProcessing	Int32 IndexOfByteArray(System.ReadOnlySpan`1[System.Byte], System.ReadOnlySpan`1[System.Byte])	ar,search
+Method	DBreeze.Utils.BytesProcessing	Int32 IndexOfStringInByteArray(Byte[], System.String, System.Text.Encoding)	ar,search,en
+Method	DBreeze.Utils.BytesProcessing	Int32 To_Int32_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Int32 To_Int32_LittleEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Int32 _ByteArrayEquals_EqualityBrokenIndex(Byte[], Byte[])	b1,b2
+Method	DBreeze.Utils.BytesProcessing	Int32 indexOfStringInByteArray(Byte[], System.String, System.Text.Encoding)	ar,search,en
+Method	DBreeze.Utils.BytesProcessing	Int64 To_Int64_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Int64 To_Int64_LittleEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	SByte To_SByte(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Single To_Float_BigEndian(Byte[])	input
+Method	DBreeze.Utils.BytesProcessing	System.DateTime To_DateTime(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.DateTime To_DateTime_zCompatibility(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Decimal To_Decimal_BigEndian(Byte[])	input
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Boolean] To_Bool_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Byte] To_Byte_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Char] To_Char_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.DateTime] To_DateTime_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Decimal] To_Decimal_BigEndian_NULL(Byte[])	input
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Double] To_Double_BigEndian_NULL(Byte[])	input
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Int16] To_Int16_BigEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Int16] To_Int16_LittleEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Int32] To_Int32_BigEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Int32] To_Int32_LittleEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Int64] To_Int64_BigEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Int64] To_Int64_LittleEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.SByte] To_SByte_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.Single] To_Float_BigEndian_NULL(Byte[])	input
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.UInt16] To_UInt16_BigEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.UInt16] To_UInt16_LittleEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.UInt32] To_UInt32_BigEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.UInt32] To_UInt32_LittleEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.UInt64] To_UInt64_BigEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.Nullable`1[System.UInt64] To_UInt64_LittleEndian_NULL(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	System.String From_FixedSizeColumn(Byte[], Boolean)	value,isASCII
+Method	DBreeze.Utils.BytesProcessing	System.String ToAsciiString(Byte[])	dBytes
+Method	DBreeze.Utils.BytesProcessing	System.String ToBase64String(Byte[])	dBytes
+Method	DBreeze.Utils.BytesProcessing	System.String ToBytesString(Byte[])	dBytes
+Method	DBreeze.Utils.BytesProcessing	System.String ToBytesString(Byte[], System.String)	dBytes,replaceWith
+Method	DBreeze.Utils.BytesProcessing	System.String ToBytesStringDec(Byte[], System.String)	dBytes,replaceWith
+Method	DBreeze.Utils.BytesProcessing	System.String ToHex(Byte)	dByte
+Method	DBreeze.Utils.BytesProcessing	System.String ToHexFromByteArray(Byte[])	dBytes
+Method	DBreeze.Utils.BytesProcessing	System.String ToUTF8String(Byte[])	dBytes
+Method	DBreeze.Utils.BytesProcessing	System.String ToUnicodeString(Byte[])	dBytes
+Method	DBreeze.Utils.BytesProcessing	UInt16 To_UInt16_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	UInt16 To_UInt16_LittleEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	UInt32 To_UInt32_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	UInt32 To_UInt32_LittleEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	UInt64 DynamicLength_To_UInt64_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	UInt64 To_UInt64_BigEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	UInt64 To_UInt64_LittleEndian(Byte[])	value
+Method	DBreeze.Utils.BytesProcessing	Void CopyInside(Byte[], Int32, Byte[])	destArray,destOffset,srcArray
+Method	DBreeze.Utils.BytesProcessing	Void CopyInside(Byte[], Int32, Byte[], Int32, Int32)	destArray,destOffset,srcArray,srcOffset,quantity
+Method	DBreeze.Utils.Compression	Byte[] GZip_Compress(Byte[])	data
+Method	DBreeze.Utils.Compression	Byte[] GZip_Decompress(Byte[])	data
+Method	DBreeze.Utils.CompressionBrotli	Byte[] CompressBytesBrotliDBreeze(Byte[], System.IO.Compression.CompressionLevel)	data,compressionLevel=Optimal
+Method	DBreeze.Utils.CompressionBrotli	Byte[] DecompressBytesBrotliDBreeze(Byte[])	data
+Method	DBreeze.Utils.CompressionBrotli	System.Threading.Tasks.Task CompressFileAsyncBrotliDBreeze(System.String, System.String, System.Threading.CancellationToken, System.IO.Compression.CompressionLevel)	originalFileName,compressedFileName,cancel=null,compressionLevel=Optimal
+Method	DBreeze.Utils.CompressionBrotli	System.Threading.Tasks.Task CompressStreamAsyncBrotliDBreeze(System.IO.Stream, System.IO.Stream, System.Threading.CancellationToken, System.IO.Compression.CompressionLevel)	originalStream,compressedStream,cancel=null,compressionLevel=Optimal
+Method	DBreeze.Utils.CompressionBrotli	System.Threading.Tasks.Task DecompressFileAsyncBrotliDBreeze(System.String, System.String, System.Threading.CancellationToken)	compressedFileName,outputFileName,cancel=null
+Method	DBreeze.Utils.CompressionBrotli	System.Threading.Tasks.Task DecompressStreamAsyncBrotliDBreeze(System.IO.Stream, System.IO.Stream, System.Threading.CancellationToken)	compressedStream,outputStream,cancel=null
+Method	DBreeze.Utils.CompressionBrotli	System.Threading.Tasks.Task`1[System.Byte[]] CompressBytesAsyncBrotliDBreeze(Byte[], System.IO.Compression.CompressionLevel, System.Threading.CancellationToken)	bytes,compressionLevel=Optimal,cancel=null
+Method	DBreeze.Utils.CompressionBrotli	System.Threading.Tasks.Task`1[System.Byte[]] DecompressBytesAsyncBrotliDBreeze(Byte[], System.Threading.CancellationToken)	bytes,cancel=null
+Method	DBreeze.Utils.CompressionBrotli	Void CompressFileBrotliDBreeze(System.String, System.String, System.IO.Compression.CompressionLevel)	originalFileName,compressedFileName,compressionLevel=Optimal
+Method	DBreeze.Utils.CompressionBrotli	Void CompressStreamBrotliDBreeze(System.IO.Stream, System.IO.Stream, System.IO.Compression.CompressionLevel)	originalStream,compressedStream,compressionLevel=Optimal
+Method	DBreeze.Utils.CompressionBrotli	Void DecompressFileBrotliDBreeze(System.String, System.String)	compressedFileName,outputFileName
+Method	DBreeze.Utils.CompressionBrotli	Void DecompressStreamBrotliDBreeze(System.IO.Stream, System.IO.Stream)	compressedStream,outputStream
+Method	DBreeze.Utils.CustomSerializator	System.String SerializeCustom(System.Object)	objectForSerialization
+Method	DBreeze.Utils.CustomSerializator	T DeserializeCustom[T](System.String)	str
+Method	DBreeze.Utils.DbReaderWriterLock	Void Dispose()	
+Method	DBreeze.Utils.DbReaderWriterLock	Void EnterReadLock()	
+Method	DBreeze.Utils.DbReaderWriterLock	Void EnterUpgradeableReadLock()	
+Method	DBreeze.Utils.DbReaderWriterLock	Void EnterWriteLock()	
+Method	DBreeze.Utils.DbReaderWriterLock	Void ExitReadLock()	
+Method	DBreeze.Utils.DbReaderWriterLock	Void ExitUpgradeableReadLock()	
+Method	DBreeze.Utils.DbReaderWriterLock	Void ExitWriteLock()	
+Method	DBreeze.Utils.DbReaderWriterSpinLock	Void EnterReadLock()	
+Method	DBreeze.Utils.DbReaderWriterSpinLock	Void EnterWriteLock()	
+Method	DBreeze.Utils.DbReaderWriterSpinLock	Void ExitReadLock()	
+Method	DBreeze.Utils.DbReaderWriterSpinLock	Void ExitWriteLock()	
+Method	DBreeze.Utils.DeepCopyByExpressionTrees	T CloneByExpressionTree[T](T, System.Collections.Generic.Dictionary`2[System.Object,System.Object])	original,copiedReferencesDict=null
+Method	DBreeze.Utils.DeepCopyByExpressionTrees	T DeepCopyByExpressionTree[T](T, System.Collections.Generic.Dictionary`2[System.Object,System.Object])	original,copiedReferencesDict=null
+Method	DBreeze.Utils.FastRandom	Boolean NextBool()	
+Method	DBreeze.Utils.FastRandom	Double NextDouble()	
+Method	DBreeze.Utils.FastRandom	Int32 Next()	
+Method	DBreeze.Utils.FastRandom	Int32 Next(Int32)	upperBound
+Method	DBreeze.Utils.FastRandom	Int32 Next(Int32, Int32)	lowerBound,upperBound
+Method	DBreeze.Utils.FastRandom	Int32 NextInt()	
+Method	DBreeze.Utils.FastRandom	Single NextFloat()	
+Method	DBreeze.Utils.FastRandom	UInt32 NextUInt()	
+Method	DBreeze.Utils.FastRandom	Void NextBytes(Byte[])	buffer
+Method	DBreeze.Utils.FastRandom	Void Reinitialise(Int32)	seed
+Method	DBreeze.Utils.Hash.MurMurHash	Byte[] MixedMurMurHash3_128(Byte[])	data
+Method	DBreeze.Utils.Hash.MurMurHash	Byte[] MixedMurMurHash3_128_Stream(System.IO.Stream)	stream
+Method	DBreeze.Utils.Hash.MurMurHash	UInt32 MurmurHash3(Byte[], UInt32)	data,seed=42
+Method	DBreeze.Utils.Hash.MurMurHash	UInt64 MixedMurMurHash3_64(Byte[])	data
+Method	DBreeze.Utils.JsonSerializator	System.String SerializeMJSON(System.Object)	objectForSerialization
+Method	DBreeze.Utils.JsonSerializator	T DeserializeMJSON[T](System.String)	str
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Boolean Contains(TKey)	keys
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Boolean TryGetValue(TKey, TValue ByRef)	keys,out result
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Byte[] Serialize()	
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	System.Collections.Generic.IReadOnlyList`1[System.ValueTuple`2[TKey,TValue]] GetAll()	
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	System.Collections.Generic.IReadOnlyList`1[System.ValueTuple`2[TKey,TValue]] GetByKeyStart(System.Object[])	keys
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	TValue Get(TKey)	keys
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void Add(TKey, TValue)	keys,value
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void Clear()	
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void Deserialize(Byte[])	data
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void Dispose()	
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void Remove(System.Object[])	keys
+Method	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Void Remove(TKey)	keys
+Method	DBreeze.Utils.MultiKeyDictionary`2	Boolean Contains(TKey)	keys
+Method	DBreeze.Utils.MultiKeyDictionary`2	Boolean TryGetValue(TKey, TValue ByRef)	keys,out result
+Method	DBreeze.Utils.MultiKeyDictionary`2	Byte[] Serialize()	
+Method	DBreeze.Utils.MultiKeyDictionary`2	DBreeze.Utils.MultiKeyDictionary`2[TKey,TValue] CloneMultiKeyDictionary()	
+Method	DBreeze.Utils.MultiKeyDictionary`2	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[TKey,TValue]] GetAll()	
+Method	DBreeze.Utils.MultiKeyDictionary`2	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[TKey,TValue]] GetByKeyStart(System.Object[])	keys
+Method	DBreeze.Utils.MultiKeyDictionary`2	TValue Get(TKey)	keys
+Method	DBreeze.Utils.MultiKeyDictionary`2	Void Add(TKey, TValue)	keys,value
+Method	DBreeze.Utils.MultiKeyDictionary`2	Void Clear()	
+Method	DBreeze.Utils.MultiKeyDictionary`2	Void Deserialize(Byte[])	data
+Method	DBreeze.Utils.MultiKeyDictionary`2	Void Remove(System.Object[])	keys
+Method	DBreeze.Utils.MultiKeyDictionary`2	Void Remove(TKey)	keys
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Boolean Contains(TKey)	keys
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Boolean TryGetValue(TKey, TValue ByRef)	keys,out result
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Byte[] Serialize()	
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	DBreeze.Utils.MultiKeySortedDictionary`2[TKey,TValue] CloneMultiKeySortedDictionary()	
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[TKey,TValue]] GetAll()	
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	System.Collections.Generic.IEnumerable`1[System.ValueTuple`2[TKey,TValue]] GetByKeyStart(System.Object[])	keys
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	TValue Get(TKey)	keys
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Void Add(TKey, TValue)	keys,value
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Void Clear()	
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Void Deserialize(Byte[])	data
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Void Remove(System.Object[])	keys
+Method	DBreeze.Utils.MultiKeySortedDictionary`2	Void Remove(TKey)	keys
+Method	DBreeze.Utils.StringProcessing	Byte[] To_AsciiBytes(System.String)	text
+Method	DBreeze.Utils.StringProcessing	Byte[] To_UTF8Bytes(System.String)	text
+Method	DBreeze.Utils.StringProcessing	Byte[] To_UnicodeBytes(System.String)	text
+Method	DBreeze.Utils.StringProcessing	System.String Ascii_GetString(Byte[])	btText
+Method	DBreeze.Utils.StringProcessing	System.String ReplaceMultiple(System.String, System.Collections.Generic.Dictionary`2[System.String,System.String])	input,replaceWith
+Method	DBreeze.Utils.StringProcessing	System.String ReverseString(System.String)	input
+Method	DBreeze.Utils.StringProcessing	System.String UTF8_GetString(Byte[])	btText
+Method	DBreeze.Utils.StringProcessing	System.String Unicode_GetString(Byte[])	btText
+Operator	DBreeze.DataTypes.DbAscii	DBreeze.DataTypes.DbAscii op_Implicit(System.String)	value
+Operator	DBreeze.DataTypes.DbCustomSerializer`1	DBreeze.DataTypes.DbCustomSerializer`1[T] op_Implicit(T)	value
+Operator	DBreeze.DataTypes.DbMJSON`1	DBreeze.DataTypes.DbMJSON`1[T] op_Implicit(T)	value
+Operator	DBreeze.DataTypes.DbUTF8	DBreeze.DataTypes.DbUTF8 op_Implicit(System.String)	value
+Operator	DBreeze.DataTypes.DbUnicode	DBreeze.DataTypes.DbUnicode op_Implicit(System.String)	value
+Operator	DBreeze.DataTypes.DbXML`1	DBreeze.DataTypes.DbXML`1[T] op_Implicit(T)	value
+Property	DBreeze.DBreezeConfiguration	DBreeze.Storage.Backup Backup	
+Property	DBreeze.DBreezeConfiguration	System.String DBreezeDataFolderName	
+Property	DBreeze.DBreezeConfiguration	eStorage Storage	
+Property	DBreeze.DBreezeEngine	Boolean DBisOperable	
+Property	DBreeze.DBreezeEngine	Boolean Disposed	
+Property	DBreeze.DBreezeEngine	DBreeze.Scheme Scheme	
+Property	DBreeze.DBreezeEngine	System.String DBisOperableReason	
+Property	DBreeze.DBreezeRemoteEngine	DBreeze.Scheme Scheme	
+Property	DBreeze.DBreezeResources+Settings	Boolean FastUpdates	
+Property	DBreeze.DBreezeResources+Settings	Boolean HoldInMemory	
+Property	DBreeze.DBreezeResources+Settings	Boolean HoldOnDisk	
+Property	DBreeze.DBreezeResources+Settings	Boolean InsertWithVerification	
+Property	DBreeze.DBreezeResources+Settings	Boolean SortingAscending	
+Property	DBreeze.DataTypes.DbAscii	System.String Get	
+Property	DBreeze.DataTypes.DbCustomSerializer`1	System.String SerializedObject	
+Property	DBreeze.DataTypes.DbCustomSerializer`1	T Get	
+Property	DBreeze.DataTypes.DbMJSON`1	System.String SerializedObject	
+Property	DBreeze.DataTypes.DbMJSON`1	T Get	
+Property	DBreeze.DataTypes.DbUTF8	System.String Get	
+Property	DBreeze.DataTypes.DbUnicode	System.String Get	
+Property	DBreeze.DataTypes.DbXML`1	System.String SerializedObject	
+Property	DBreeze.DataTypes.DbXML`1	T Get	
+Property	DBreeze.DataTypes.NestedTable	Boolean ValuesLazyLoadingIsOn	
+Property	DBreeze.DataTypes.Row`2	Boolean Exists	
+Property	DBreeze.DataTypes.Row`2	Byte[] LinkToValue	
+Property	DBreeze.DataTypes.Row`2	System.String TableName	
+Property	DBreeze.DataTypes.Row`2	TKey Key	
+Property	DBreeze.DataTypes.Row`2	TValue Value	
+Property	DBreeze.Diagnostic.SpeedStatistic+Counter	Int64 ElapsedMs	
+Property	DBreeze.Diagnostic.SpeedStatistic+Counter	Int64 ElapsedTicks	
+Property	DBreeze.Diagnostic.SpeedStatistic+Counter	UInt64 QuantityRuns	
+Property	DBreeze.HNSW.TurboQuantParams	Boolean IsEnabled	
+Property	DBreeze.LianaTrie.LTrie	Int64 DtTableFixed	
+Property	DBreeze.LianaTrie.LTrie	System.String TableName	
+Property	DBreeze.LianaTrie.LTrieRow	Boolean Exists	
+Property	DBreeze.LianaTrie.LTrieRow	Byte[] LinkToValue	
+Property	DBreeze.LianaTrie.LTrieRow	DBreeze.LianaTrie.LTrieRootNode Root	
+Property	DBreeze.Objects.DBreezeIndex	Boolean AddPrimaryToTheEnd	
+Property	DBreeze.Objects.DBreezeIndex	Boolean PrimaryIndex	
+Property	DBreeze.Objects.DBreezeObjectInsertResult`1	Boolean EntityWasInserted	
+Property	DBreeze.Objects.DBreezeObjectInsertResult`1	Boolean OldEntityWasFound	
+Property	DBreeze.Objects.DBreezeObjectInsertResult`1	Byte[] PtrToObject	
+Property	DBreeze.Objects.DBreezeObjectInsertResult`1	TEntityType OldEntity	
+Property	DBreeze.Objects.DBreezeObject`1	Boolean IncludeOldEntityIntoResult	
+Property	DBreeze.Objects.DBreezeObject`1	Boolean NewEntity	
+Property	DBreeze.Objects.DBreezeObject`1	System.Collections.Generic.IList`1[DBreeze.Objects.DBreezeIndex] Indexes	
+Property	DBreeze.Objects.DBreezeObject`1	TEntityType Entity	
+Property	DBreeze.Storage.Backup	System.String BackupFolderName	
+Property	DBreeze.Storage.Backup	UInt32 IncrementalBackupFileIntervalMin	
+Property	DBreeze.Storage.BackupRestorer	System.String BackupFolder	
+Property	DBreeze.Storage.BackupRestorer	System.String DataBaseFolder	
+Property	DBreeze.Storage.BackupRestorer+BackupRestorationProcess	Boolean Finished	
+Property	DBreeze.Storage.BackupRestorer+BackupRestorationProcess	Int32 ReadinessInProcent	
+Property	DBreeze.Storage.IStorage	DBreeze.DBreezeConfiguration DbreezeConfiguration	
+Property	DBreeze.Storage.IStorage	DBreeze.Storage.TrieSettings TrieSettings	
+Property	DBreeze.Storage.IStorage	Int64 Length	
+Property	DBreeze.Storage.IStorage	System.DateTime StorageFixTime	
+Property	DBreeze.Storage.IStorage	System.String Table_FileName	
+Property	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int64 DataFileLength	
+Property	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int64 DataFilePosition	
+Property	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int64 RollbackFileLength	
+Property	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int64 RollbackFilePosition	
+Property	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int64 RollbackHelperFileLength	
+Property	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	Int64 RollbackHelperFilePosition	
+Property	DBreeze.Storage.StorageLayer	DBreeze.DBreezeConfiguration DbreezeConfiguration	
+Property	DBreeze.Storage.StorageLayer	DBreeze.Storage.TrieSettings TrieSettings	
+Property	DBreeze.Storage.StorageLayer	Int64 Length	
+Property	DBreeze.Storage.StorageLayer	System.DateTime StorageFixTime	
+Property	DBreeze.Storage.StorageLayer	System.String Table_FileName	
+Property	DBreeze.TextSearch.WabiStreamCrypto+AesKeyInfo	System.String IV	
+Property	DBreeze.TextSearch.WabiStreamCrypto+AesKeyInfo	System.String Key	
+Property	DBreeze.Transactions.ITransactable	System.String TableName	
+Property	DBreeze.Transactions.Transaction	Boolean ValuesLazyLoadingIsOn	
+Property	DBreeze.Tries.ITrie	Int64 DtTableFixed	
+Property	DBreeze.Utils.Biser+JsonSettings	DateTimeStyle DateFormat	
+Property	DBreeze.Utils.Biser+JsonSettings	JsonStringStyle JsonStringFormat	
+Property	DBreeze.Utils.BloomFilter+Filter`1	Double Truthiness	
+Property	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	Int64 Count	
+Property	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	TValue Item [TKey]	
+Property	DBreeze.Utils.MultiKeyDictionary`2	TValue Item [TKey]	
+Property	DBreeze.Utils.MultiKeySortedDictionary`2	TValue Item [TKey]	
+Type	DBreeze.DBreezeConfiguration	DBreeze.DBreezeConfiguration
+Type	DBreeze.DBreezeConfiguration+TextSearchConfiguration	DBreeze.DBreezeConfiguration+TextSearchConfiguration
+Type	DBreeze.DBreezeConfiguration+VectorlayerConfiguration	DBreeze.DBreezeConfiguration+VectorlayerConfiguration
+Type	DBreeze.DBreezeConfiguration+eStorage	DBreeze.DBreezeConfiguration+eStorage
+Type	DBreeze.DBreezeEngine	DBreeze.DBreezeEngine
+Type	DBreeze.DBreezeRemoteEngine	DBreeze.DBreezeRemoteEngine
+Type	DBreeze.DBreezeResources	DBreeze.DBreezeResources
+Type	DBreeze.DBreezeResources+Settings	DBreeze.DBreezeResources+Settings
+Type	DBreeze.DataStructures.DataAsTree	DBreeze.DataStructures.DataAsTree
+Type	DBreeze.DataTypes.DataTypesConvertor	DBreeze.DataTypes.DataTypesConvertor
+Type	DBreeze.DataTypes.DbAscii	DBreeze.DataTypes.DbAscii
+Type	DBreeze.DataTypes.DbCustomSerializer`1	DBreeze.DataTypes.DbCustomSerializer`1[T]
+Type	DBreeze.DataTypes.DbMJSON`1	DBreeze.DataTypes.DbMJSON`1[T]
+Type	DBreeze.DataTypes.DbUTF8	DBreeze.DataTypes.DbUTF8
+Type	DBreeze.DataTypes.DbUnicode	DBreeze.DataTypes.DbUnicode
+Type	DBreeze.DataTypes.DbXML`1	DBreeze.DataTypes.DbXML`1[T]
+Type	DBreeze.DataTypes.NestedTable	DBreeze.DataTypes.NestedTable
+Type	DBreeze.DataTypes.Row`2	DBreeze.DataTypes.Row`2[TKey,TValue]
+Type	DBreeze.Diagnostic.SpeedStatistic	DBreeze.Diagnostic.SpeedStatistic
+Type	DBreeze.Diagnostic.SpeedStatistic+Counter	DBreeze.Diagnostic.SpeedStatistic+Counter
+Type	DBreeze.Exceptions.DBreezeException	DBreeze.Exceptions.DBreezeException
+Type	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	DBreeze.Exceptions.DBreezeException+eDBreezeExceptions
+Type	DBreeze.Exceptions.TableNotOperableException	DBreeze.Exceptions.TableNotOperableException
+Type	DBreeze.HNSW.TurboQuantParams	DBreeze.HNSW.TurboQuantParams
+Type	DBreeze.HNSW.eTurboQuantMode	DBreeze.HNSW.eTurboQuantMode
+Type	DBreeze.LianaTrie.Iterations.Backward	DBreeze.LianaTrie.Iterations.Backward
+Type	DBreeze.LianaTrie.Iterations.Forward	DBreeze.LianaTrie.Iterations.Forward
+Type	DBreeze.LianaTrie.LTrie	DBreeze.LianaTrie.LTrie
+Type	DBreeze.LianaTrie.LTrieRootNode	DBreeze.LianaTrie.LTrieRootNode
+Type	DBreeze.LianaTrie.LTrieRow	DBreeze.LianaTrie.LTrieRow
+Type	DBreeze.LianaTrie.LTrieSetupKidResult	DBreeze.LianaTrie.LTrieSetupKidResult
+Type	DBreeze.Objects.DBreezeIndex	DBreeze.Objects.DBreezeIndex
+Type	DBreeze.Objects.DBreezeObjectInsertResult`1	DBreeze.Objects.DBreezeObjectInsertResult`1[TEntityType]
+Type	DBreeze.Objects.DBreezeObject`1	DBreeze.Objects.DBreezeObject`1[TEntityType]
+Type	DBreeze.Scheme	DBreeze.Scheme
+Type	DBreeze.SchemeInternal.DbUserTables	DBreeze.SchemeInternal.DbUserTables
+Type	DBreeze.SchemeInternal.OpenTable	DBreeze.SchemeInternal.OpenTable
+Type	DBreeze.Storage.Backup	DBreeze.Storage.Backup
+Type	DBreeze.Storage.BackupRestorer	DBreeze.Storage.BackupRestorer
+Type	DBreeze.Storage.BackupRestorer+BackupRestorationProcess	DBreeze.Storage.BackupRestorer+BackupRestorationProcess
+Type	DBreeze.Storage.IStorage	DBreeze.Storage.IStorage
+Type	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander
+Type	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommunicator	DBreeze.Storage.RemoteInstance.IRemoteInstanceCommunicator
+Type	DBreeze.Storage.RemoteInstance.RemoteTablesHandler	DBreeze.Storage.RemoteInstance.RemoteTablesHandler
+Type	DBreeze.Storage.StorageLayer	DBreeze.Storage.StorageLayer
+Type	DBreeze.Storage.TrieSettings	DBreeze.Storage.TrieSettings
+Type	DBreeze.TextSearch.BlockAnd	DBreeze.TextSearch.BlockAnd
+Type	DBreeze.TextSearch.BlockOr	DBreeze.TextSearch.BlockOr
+Type	DBreeze.TextSearch.ITextStreamCrypto	DBreeze.TextSearch.ITextStreamCrypto
+Type	DBreeze.TextSearch.SBlock	DBreeze.TextSearch.SBlock
+Type	DBreeze.TextSearch.TextSearchTable	DBreeze.TextSearch.TextSearchTable
+Type	DBreeze.TextSearch.WabiStreamCrypto	DBreeze.TextSearch.WabiStreamCrypto
+Type	DBreeze.TextSearch.WabiStreamCrypto+AesKeyInfo	DBreeze.TextSearch.WabiStreamCrypto+AesKeyInfo
+Type	DBreeze.Transactions.ITransactable	DBreeze.Transactions.ITransactable
+Type	DBreeze.Transactions.RandomKeySorter	DBreeze.Transactions.RandomKeySorter
+Type	DBreeze.Transactions.Transaction	DBreeze.Transactions.Transaction
+Type	DBreeze.Transactions.Transaction+VectorTableParameters`1	DBreeze.Transactions.Transaction+VectorTableParameters`1[TVector]
+Type	DBreeze.Transactions.Transaction+VectorTableParameters`1+eNeighbourSelectionHeuristic	DBreeze.Transactions.Transaction+VectorTableParameters`1+eNeighbourSelectionHeuristic[TVector]
+Type	DBreeze.Transactions.TransactionsJournal	DBreeze.Transactions.TransactionsJournal
+Type	DBreeze.Tries.ITrie	DBreeze.Tries.ITrie
+Type	DBreeze.Tries.ITrieRootNode	DBreeze.Tries.ITrieRootNode
+Type	DBreeze.Utils.Biser	DBreeze.Utils.Biser
+Type	DBreeze.Utils.Biser+Decoder	DBreeze.Utils.Biser+Decoder
+Type	DBreeze.Utils.Biser+Encoder	DBreeze.Utils.Biser+Encoder
+Type	DBreeze.Utils.Biser+IEncoder	DBreeze.Utils.Biser+IEncoder
+Type	DBreeze.Utils.Biser+IJSEncoder	DBreeze.Utils.Biser+IJSEncoder
+Type	DBreeze.Utils.Biser+IJsonEncoder	DBreeze.Utils.Biser+IJsonEncoder
+Type	DBreeze.Utils.Biser+JsonDecoder	DBreeze.Utils.Biser+JsonDecoder
+Type	DBreeze.Utils.Biser+JsonEncoder	DBreeze.Utils.Biser+JsonEncoder
+Type	DBreeze.Utils.Biser+JsonSettings	DBreeze.Utils.Biser+JsonSettings
+Type	DBreeze.Utils.Biser+JsonSettings+DateTimeStyle	DBreeze.Utils.Biser+JsonSettings+DateTimeStyle
+Type	DBreeze.Utils.Biser+JsonSettings+JsonStringStyle	DBreeze.Utils.Biser+JsonSettings+JsonStringStyle
+Type	DBreeze.Utils.BloomFilter	DBreeze.Utils.BloomFilter
+Type	DBreeze.Utils.BloomFilter+Filter`1	DBreeze.Utils.BloomFilter+Filter`1[T]
+Type	DBreeze.Utils.BloomFilter+Filter`1+HashFunction	DBreeze.Utils.BloomFilter+Filter`1+HashFunction[T]
+Type	DBreeze.Utils.ByteListComparer	DBreeze.Utils.ByteListComparer
+Type	DBreeze.Utils.BytesProcessing	DBreeze.Utils.BytesProcessing
+Type	DBreeze.Utils.Compression	DBreeze.Utils.Compression
+Type	DBreeze.Utils.Compression+eCompressionMethod	DBreeze.Utils.Compression+eCompressionMethod
+Type	DBreeze.Utils.CompressionBrotli	DBreeze.Utils.CompressionBrotli
+Type	DBreeze.Utils.CustomSerializator	DBreeze.Utils.CustomSerializator
+Type	DBreeze.Utils.DbReaderWriterLock	DBreeze.Utils.DbReaderWriterLock
+Type	DBreeze.Utils.DbReaderWriterSpinLock	DBreeze.Utils.DbReaderWriterSpinLock
+Type	DBreeze.Utils.DeepCopyByExpressionTrees	DBreeze.Utils.DeepCopyByExpressionTrees
+Type	DBreeze.Utils.FastRandom	DBreeze.Utils.FastRandom
+Type	DBreeze.Utils.Hash.MurMurHash	DBreeze.Utils.Hash.MurMurHash
+Type	DBreeze.Utils.JsonSerializator	DBreeze.Utils.JsonSerializator
+Type	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2[TKey,TValue]
+Type	DBreeze.Utils.MultiKeyDictionary	DBreeze.Utils.MultiKeyDictionary
+Type	DBreeze.Utils.MultiKeyDictionary`2	DBreeze.Utils.MultiKeyDictionary`2[TKey,TValue]
+Type	DBreeze.Utils.MultiKeySortedDictionary`2	DBreeze.Utils.MultiKeySortedDictionary`2[TKey,TValue]
+Type	DBreeze.Utils.StringProcessing	DBreeze.Utils.StringProcessing
+Type	DBreeze.Utils.XmlSerializator	DBreeze.Utils.XmlSerializator
+Type	DBreeze.eTransactionTablesLockTypes	DBreeze.eTransactionTablesLockTypes

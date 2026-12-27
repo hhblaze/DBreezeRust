@@ -1,0 +1,18 @@
+{
+  "release": {
+    "path": ".artifacts/dbreeze-net8-reference-1.148.2026.1225-7fa760ad/DBreeze.dll",
+    "sha256": "7FA760AD4C9290DE068EA7ECA26D48BF61A24A170C5908224147578BBC86F456"
+  },
+  "v1": {
+    "path": ".artifacts/ri148/release/net8.0/DBreeze.dll",
+    "sha256": "D9EDA9524CAB301BEAB83B7674FA371E97E5609B09F282EE8F43BEC99C57749A"
+  },
+  "v2": {
+    "path": ".artifacts/vector148/release/net8.0/DBreeze.dll",
+    "sha256": "A9B6AC2DB848E6470AC96DFFEE47119B8214E899A86282364D301D267A4FDA72"
+  },
+  "v3": {
+    "path": ".artifacts/vector148/release/net8.0/DBreeze.dll",
+    "sha256": "A9B6AC2DB848E6470AC96DFFEE47119B8214E899A86282364D301D267A4FDA72"
+  }
+}

@@ -1,0 +1,7 @@
+delete ok -,202 -,202 3,3 [2/10000001]
+delete-cold ok -,202 -,202 3,3 []
+rename ok -,101 -,101 3,3 [2/10000001,2/10000002]
+rename-cold ok -,101 -,101 3,3 []
+delete-fail close-error 101,202 101,202 3,3 [2/10000001]
+rename-source close-error 101,202 101,202 3,3 [2/10000001]
+rename-target close-error 101,202 101,202 3,3 [2/10000001,2/10000002]

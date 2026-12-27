@@ -1,0 +1,106 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <Import Project="Reference.props"/>
+  <PropertyGroup Condition="'$(DBreezeHookHash)'!=''">
+    <DefineConstants>$(DefineConstants);DBREEZE_HOOKS</DefineConstants>
+  </PropertyGroup>
+  <!-- DBREEZE_144 marks the post-audit API shared by 1.144 through 1.149. -->
+  <!-- Deployment helpers are source examples outside the exported DLL.
+       Compile the originals read-only, with all outputs under .artifacts. -->
+  <PropertyGroup Condition="'$(DBreezeBaseline)'=='1.144' Or '$(DBreezeBaseline)'=='1.145' Or '$(DBreezeBaseline)'=='1.146' Or '$(DBreezeBaseline)'=='1.147' Or '$(DBreezeBaseline)'=='1.148' Or '$(DBreezeBaseline)'=='1.149'">
+    <DefineConstants>$(DefineConstants);DBREEZE_144</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DBreezeBaseline)'=='1.144' Or '$(DBreezeBaseline)'=='1.145' Or '$(DBreezeBaseline)'=='1.146' Or '$(DBreezeBaseline)'=='1.147' Or '$(DBreezeBaseline)'=='1.148' Or '$(DBreezeBaseline)'=='1.149'">
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserDateTests.cs" Link="BiserDateTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserUnsignedTests.cs" Link="BiserUnsignedTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserCursorTests.cs" Link="BiserCursorTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/DataAsTreeTests.cs" Link="DataAsTreeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BrotliFileTests.cs" Link="BrotliFileTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/StreamEndTests.cs" Link="StreamEndTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/DbXmlTests.cs" Link="DbXmlTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/DbXmlMemberTests.cs" Link="DbXmlMemberTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VectorCountTests.cs" Link="VectorCountTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VectorRemoveTests.cs" Link="VectorRemoveTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VectorSettingsTests.cs" Link="VectorSettingsTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VectorSourceTests.cs" Link="VectorSourceTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VectorIdTests.cs" Link="VectorIdTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VectorCycleTests.cs" Link="VectorCycleTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BufferAllocationTests.cs" Link="BufferAllocationTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/StorageRegressionTests.cs" Link="StorageRegressionTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/PartialRangeTests.cs" Link="PartialRangeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/TurboCacheTests.cs" Link="TurboCacheTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NeighborTests.cs" Link="NeighborTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserJsonTests.cs" Link="BiserJsonTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/MultiKeyCopyTests.cs" Link="MultiKeyCopyTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/MultiKeyLoadTests.cs" Link="MultiKeyLoadTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/DeepCopyGraphTests.cs" Link="DeepCopyGraphTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RemoteTableConnections.cs" Link="RemoteTableConnections.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RemoteCloseTests.cs" Link="RemoteCloseTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RemoteReadBoundsTests.cs" Link="RemoteReadBoundsTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RemoteCommitTests.cs" Link="RemoteCommitTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/VerifiedDiskPlacement.cs" Link="VerifiedDiskPlacement.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RegisteredDiskPlacement.cs" Link="RegisteredDiskPlacement.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/TableNumbers.cs" Link="TableNumbers.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/TableNumberTests.cs" Link="TableNumberTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/TablePlacementTests.cs" Link="TablePlacementTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/StorageFileNameTests.cs" Link="StorageFileNameTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/StoragePhaseTests.cs" Link="StoragePhaseTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/TransactionalCommitOrderTests.cs" Link="TransactionalCommitOrderTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/WriteBufferOwnershipTests.cs" Link="WriteBufferOwnershipTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RestoreNameTests.cs" Link="RestoreNameTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RestoreSourceTests.cs" Link="RestoreSourceTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RestorePathTests.cs" Link="RestorePathTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RestoreTableTests.cs" Link="RestoreTableTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RestoreArchiveTests.cs" Link="RestoreArchiveTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RestorePublicationTests.cs" Link="RestorePublicationTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ConfigurationLifetimeTests.cs" Link="ConfigurationLifetimeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BackupActionTests.cs" Link="BackupActionTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ReadVisibilityTests.cs" Link="ReadVisibilityTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/RowLinkReassignmentTests.cs" Link="RowLinkReassignmentTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/PartialOverwriteTests.cs" Link="PartialOverwriteTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/DynamicEmptyBlockTests.cs" Link="DynamicEmptyBlockTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/DynamicBlockAddressTests.cs" Link="DynamicBlockAddressTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ObjectIndexTests.cs" Link="ObjectIndexTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/WriteValidationTests.cs" Link="WriteValidationTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/EmptyKeyTraversalTests.cs" Link="EmptyKeyTraversalTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ExceptionFactoryTests.cs" Link="ExceptionFactoryTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ExactNumericIndexes.cs" Link="ExactNumericIndexes.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ExactNumericKeys.cs" Link="ExactNumericKeys.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ExactNumericTests.cs" Link="ExactNumericTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/LegacyNumericInsert.cs" Link="LegacyNumericInsert.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/LegacyNumericInsertTests.cs" Link="LegacyNumericInsertTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NumericKeyTests.cs" Link="NumericKeyTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NumericLimitTests.cs" Link="NumericLimitTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ByteOrderTests.cs" Link="ByteOrderTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ConverterLifetimeTests.cs" Link="ConverterLifetimeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NullableEnumTests.cs" Link="NullableEnumTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/UtilityBoundsTests.cs" Link="UtilityBoundsTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NumericRanges.cs" Link="NumericRanges.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NumericRangeTests.cs" Link="NumericRangeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/TransactionOwnerTests.cs" Link="TransactionOwnerTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ActiveTableTests.cs" Link="ActiveTableTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/WriterHandoffTests.cs" Link="WriterHandoffTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ReservationPatternTests.cs" Link="ReservationPatternTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ResourceCursorTests.cs" Link="ResourceCursorTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/ReaderWriterLockDisposeTests.cs" Link="ReaderWriterLockDisposeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/SpeedStatisticTests.cs" Link="SpeedStatisticTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NestedPointerWidthTests.cs" Link="NestedPointerWidthTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NestedReopenTests.cs" Link="NestedReopenTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/CommittedReadCacheLifetimeTests.cs" Link="CommittedReadCacheLifetimeTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Benchmarks/CacheOrderProbe.cs" Link="CacheOrderProbe.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NestedWriteKeyTests.cs" Link="NestedWriteKeyTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/NestedSlotIndexTests.cs" Link="NestedSlotIndexTests.cs"/>
+    <Compile Include="../../../DBreeze/DBreeze.Net8/Engine/DiskPlacementRecord.cs" Link="DiskPlacementRecord.cs"/>
+  </ItemGroup>
+  <!-- DbReaderWriterLock.Dispose is absent from 1.138. -->
+  <PropertyGroup Condition="'$(DBreezeBaseline)'=='1.138'">
+    <DefineConstants>$(DefineConstants);DBREEZE_138</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DBreezeBaseline)'=='1.138'">
+    <Compile Remove="SyncProbe.cs;SyncCases.cs"/>
+  </ItemGroup>
+</Project>

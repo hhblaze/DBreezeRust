@@ -1,0 +1,11 @@
+graph True True True True True True
+reuse True 3
+plain False False
+map 1 False True
+hash 24
+begin PlatformNotSupportedException
+end PlatformNotSupportedException
+object True True True
+Unsupported data type "System.Object"!
+Unsupported data type "System.Object"!
+Unsupported data type "System.Object"!

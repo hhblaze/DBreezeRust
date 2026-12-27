@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <DBreezeBaseline Condition="'$(DBreezeBaseline)'==''">1.149</DBreezeBaseline>
+    <ArtifactsRoot>$(MSBuildThisFileDirectory)..\..\.artifacts</ArtifactsRoot>
+    <CandidateRoot>$(ArtifactsRoot)\dbreeze-net8-candidate-1.144.2026.1223-5a09f024</CandidateRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(DBreezeAssemblyReference)'==''">
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.149'">$(ArtifactsRoot)\dbreeze-net8-reference-1.149.2026.1227-1e5af7b3\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.148'">$(ArtifactsRoot)\dbreeze-net8-reference-1.148.2026.1225-7fa760ad\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.147'">$(ArtifactsRoot)\dbreeze-net8-reference-1.147.2026.1224-dd46f955\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.146'">$(ArtifactsRoot)\dbreeze-net8-reference-1.146.2026.1224-521d2fe5\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.145'">$(ArtifactsRoot)\dbreeze-net8-reference-1.145.2026.1224-1bdc6619\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.144'">$(CandidateRoot)\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.143'">$(ArtifactsRoot)\dbreeze-net8-reference-1.143.2026.1203-9cf5f3a\DBreeze.dll</DBreezeAssemblyReference>
+    <DBreezeAssemblyReference Condition="'$(DBreezeBaseline)'=='1.138'">$(CandidateRoot)\probe\138-net8\DBreeze.dll</DBreezeAssemblyReference>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="DBreezeBaseline" Value="$(DBreezeBaseline)"/>
+    <AssemblyMetadata Include="DBreezeHookHash" Value="$(DBreezeHookHash)" Condition="'$(DBreezeHookHash)'!=''"/>
+    <Reference Include="DBreeze" HintPath="$(DBreezeAssemblyReference)" Private="true"/>
+  </ItemGroup>
+  <Target Name="CheckReferenceFile" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DBreezeAssemblyReference)')" Text="Missing DBreeze $(DBreezeBaseline) reference. Supply -p:DBreezeAssemblyReference with the pinned net8.0 DLL."/>
+  </Target>
+</Project>

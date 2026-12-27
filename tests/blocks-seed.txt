@@ -1,0 +1,15 @@
+missing dynamic zero-0000000080000000 null null
+missing fixed zero-0000000080000000 null null
+missing child zero-0000000080000000 null null
+empty offsets - - - 1
+empty dynamic offset-0000000000000000 [] []
+empty fixed offset-0000000000000000 [] []
+empty child offset-0000000000000000 [] []
+six offsets - - - 1
+six dynamic offset-0000000600000006 [010203040506] [010203040506]
+six fixed offset-0000000600000006 [010203040506] [010203040506]
+six child offset-0000000600000006 [010203040506] [010203040506]
+reserved offsets 1 1 1 1
+reserved dynamic offset-0000000680000000 null null
+reserved fixed offset-0000000680000000 null null
+reserved child offset-0000000680000000 null null

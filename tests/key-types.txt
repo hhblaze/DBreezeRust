@@ -1,0 +1,71 @@
+key DBreezeException Unsupported data type "System.Boolean"!
+value 00
+index 01008007
+select missing 00
+sort DBreezeException Unsupported data type "System.Boolean"!
+remove DBreezeException Unsupported data type "System.Boolean"!
+insert DBreezeException Unsupported data type "System.Boolean"!
+created 01
+select DBreezeException Unsupported data type "System.Boolean"!
+key DBreezeException Unsupported data type "System.Boolean"!
+value 01
+index 01018007
+select missing 00
+sort DBreezeException Unsupported data type "System.Boolean"!
+remove DBreezeException Unsupported data type "System.Boolean"!
+insert DBreezeException Unsupported data type "System.Boolean"!
+created 01
+select DBreezeException Unsupported data type "System.Boolean"!
+long insert DBreezeException Key is too long, maximal key size is: 65535!
+long after 6131
+long partial DBreezeException Key is too long, maximal key size is: 65535!
+long after 6132
+long remove DBreezeException Key is too long, maximal key size is: 65535!
+long after 6133
+long select null
+long after 6134
+long change old 00
+long after 6134
+long change new DBreezeException Key is too long, maximal key size is: 65535!
+long after 6134
+type fail DBreezeException Unsupported data type "System.Boolean"!
+type after 6135
+part range 01
+part after range 6135
+part before 646566
+part DBreezeException Partial value can't be NULL!
+part immediate 646566
+part sibling 343536
+part new DBreezeException Partial value can't be NULL!
+part after 646566
+part count 03
+nested before 676869
+nested part DBreezeException Partial value can't be NULL!
+nested after 676869
+nested key DBreezeException Unsupported data type "System.Boolean"!
+nested select DBreezeException Unsupported data type "System.Boolean"!
+max key 6D6178
+part committed 646566
+part retained 6E6577
+part final 6C61746572
+part side 343536
+object 018007
+object 02007FFFFFFFD1918007
+object 0301FFFF
+int -2147483648 Exception DBreezeIndex: 1-255 is an allowed index region!
+int -1 Exception DBreezeIndex: 1-255 is an allowed index region!
+int 0 Exception DBreezeIndex: 1-255 is an allowed index region!
+byte 0 Exception DBreezeIndex: 1-255 is an allowed index region!
+int 1 01FF7FFFFFFF00D191
+byte 1 01FF7FFFFFFF00D191
+int 2 02FF7FFFFFFF00D191
+byte 2 02FF7FFFFFFF00D191
+int 254 FEFF7FFFFFFF00D191
+byte 254 FEFF7FFFFFFF00D191
+int 255 FFFF7FFFFFFF00D191
+byte 255 FFFF7FFFFFFF00D191
+int 256 Exception DBreezeIndex: 1-255 is an allowed index region!
+int 2147483647 Exception DBreezeIndex: 1-255 is an allowed index region!
+index empty 01
+index null 01
+index missing null element

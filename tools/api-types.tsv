@@ -1,0 +1,95 @@
+declaring_type	clr_kind	base_or_underlying	interfaces	generic_parameters	rust_kind	rust_samples
+DBreeze.DBreezeConfiguration	class	System.Object	System.IDisposable	-	struct	Configuration|Net8Configuration
+DBreeze.DBreezeConfiguration+TextSearchConfiguration	class	System.Object	-	-	struct	text_search::TextSearchConfiguration|text_search::Net8TextSearchConfiguration
+DBreeze.DBreezeConfiguration+VectorlayerConfiguration	class	System.Object	-	-	struct	VectorLayerConfiguration
+DBreeze.DBreezeConfiguration+eStorage	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	StorageMode
+DBreeze.DBreezeEngine	class	System.Object	System.IDisposable	-	struct	DBreezeEngine|Net8Engine<'static>
+DBreeze.DBreezeRemoteEngine	class	DBreeze.DBreezeEngine	System.IDisposable	-	struct	remote::DBreezeRemoteEngine
+DBreeze.DBreezeResources	class	System.Object	System.IDisposable	-	struct	Resources<'static>
+DBreeze.DBreezeResources+Settings	class	System.Object	-	-	struct	ResourceSettings
+DBreeze.DataStructures.DataAsTree	class	System.Object	-	-	struct	data_structures::DataAsTree<'static, 'static>|data_structures::Net8DataAsTree<'static, 'static>
+DBreeze.DataTypes.DataTypesConvertor	static	System.Object	-	-	struct	data_types::DataTypesConvertor|data_types::Net8DataTypesConvertor
+DBreeze.DataTypes.DbAscii	class	System.Object	-	-	struct	data_types::DbAscii|data_types::DbText<dbreeze::data_types::DbAscii>
+DBreeze.DataTypes.DbCustomSerializer`1	class	System.Object	DBreeze.DataTypes.IDBConvertable	T/None	struct	data_types::DbCustomSerializer<i32>|data_types::Net8DbCustomSerializer<i32>
+DBreeze.DataTypes.DbMJSON`1	class	System.Object	DBreeze.DataTypes.IDBConvertable	T/None	struct	data_types::DbMJson<i32>
+DBreeze.DataTypes.DbUTF8	class	System.Object	-	-	struct	data_types::DbUtf8|data_types::DbText<dbreeze::data_types::DbUtf8>
+DBreeze.DataTypes.DbUnicode	class	System.Object	-	-	struct	data_types::DbUnicode|data_types::DbText<dbreeze::data_types::DbUnicode>
+DBreeze.DataTypes.DbXML`1	class	System.Object	DBreeze.DataTypes.IDBConvertable	T/None	struct	data_types::DbXml<i32>
+DBreeze.DataTypes.NestedTable	class	System.Object	System.IDisposable	-	struct	NestedTable<'static>|Net8NestedHandle
+DBreeze.DataTypes.Row`2	class	System.Object	-	TKey/None|TValue/None	struct	Row<'static, i32, String>|liana_trie::Net8DirectRow<'static, i32, String>|Net8DirectSelection<'static, i32, String>
+DBreeze.Diagnostic.SpeedStatistic	static	System.Object	-	-	struct	diagnostic::SpeedStatistic
+DBreeze.Diagnostic.SpeedStatistic+Counter	class	System.Object	-	-	struct	diagnostic::Counter
+DBreeze.Exceptions.DBreezeException	class	System.Exception	System.Runtime.Serialization.ISerializable	-	struct	exceptions::DBreezeException
+DBreeze.Exceptions.DBreezeException+eDBreezeExceptions	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	exceptions::DBreezeErrorCode
+DBreeze.Exceptions.TableNotOperableException	class	System.Exception	System.Runtime.Serialization.ISerializable	-	struct	exceptions::TableNotOperableException
+DBreeze.HNSW.TurboQuantParams	class	System.Object	-	-	struct	vector::TurboQuantParams|vector::Net8TurboQuantParams
+DBreeze.HNSW.eTurboQuantMode	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	vector::TurboQuantMode
+DBreeze.LianaTrie.Iterations.Backward	class	System.Object	-	-	struct	liana_trie::iterations::Backward<'static>
+DBreeze.LianaTrie.Iterations.Forward	class	System.Object	-	-	struct	liana_trie::iterations::Forward<'static>
+DBreeze.LianaTrie.LTrie	class	System.Object	DBreeze.Transactions.ITransactable|DBreeze.Tries.ITrie|System.IDisposable	-	struct	liana_trie::LTrie
+DBreeze.LianaTrie.LTrieRootNode	class	System.Object	DBreeze.Tries.ITrieRootNode	-	struct	liana_trie::LTrieRootNode<'static>|liana_trie::LTrieRootEditor<'static>|liana_trie::Net8LTrieRootNode<'static>
+DBreeze.LianaTrie.LTrieRow	class	System.Object	-	-	struct	liana_trie::LTrieRow<'static>|liana_trie::Net8LTrieRow<'static>|liana_trie::DetachedLTrieRow
+DBreeze.LianaTrie.LTrieSetupKidResult	class	System.Object	-	-	struct	liana_trie::LTrieSetupKidResult
+DBreeze.Objects.DBreezeIndex	class	System.Object	-	-	struct	objects::ObjectIndex
+DBreeze.Objects.DBreezeObjectInsertResult`1	class	System.Object	-	TEntityType/None	struct	objects::ObjectInsertResult<i32>|objects::Net8ObjectInsertResult<i32>
+DBreeze.Objects.DBreezeObject`1	class	System.Object	-	TEntityType/None	struct	objects::ObjectWrite<i32>|objects::Net8Object<i32>
+DBreeze.Scheme	class	System.Object	System.IDisposable	-	struct	Scheme<'static>
+DBreeze.SchemeInternal.DbUserTables	static	System.Object	-	-	module	user_tables
+DBreeze.SchemeInternal.OpenTable	class	System.Object	System.IDisposable	-	struct	liana_trie::OpenTable|liana_trie::Net8OpenTable|liana_trie::SharedTrie
+DBreeze.Storage.Backup	class	System.Object	System.IDisposable	-	struct	backup::Backup
+DBreeze.Storage.BackupRestorer	class	System.Object	-	-	struct	backup::BackupRestorer|backup::Net8BackupRestorer
+DBreeze.Storage.BackupRestorer+BackupRestorationProcess	class	System.Object	-	-	struct	backup::BackupRestorationProcess
+DBreeze.Storage.IStorage	interface	-	-	-	trait	storage::Storage
+DBreeze.Storage.RemoteInstance.IRemoteInstanceCommander	interface	-	-	-	struct	remote::RemoteInstanceCommander|remote::Net8RemoteInstanceCommander
+DBreeze.Storage.RemoteInstance.IRemoteInstanceCommunicator	interface	-	-	-	trait	remote::Communicator
+DBreeze.Storage.RemoteInstance.RemoteTablesHandler	class	System.Object	System.IDisposable	-	struct	remote::RemoteTablesHandler
+DBreeze.Storage.StorageLayer	class	System.Object	DBreeze.Storage.IStorage	-	struct	storage::StorageLayer|storage::Net8StorageLayer
+DBreeze.Storage.TrieSettings	class	System.Object	-	-	struct	storage::TrieSettings
+DBreeze.TextSearch.BlockAnd	class	DBreeze.TextSearch.SBlock	-	-	struct	text_search::TextBlock|text_search::Net8TextBlock
+DBreeze.TextSearch.BlockOr	class	DBreeze.TextSearch.SBlock	-	-	struct	text_search::TextBlock|text_search::Net8TextBlock
+DBreeze.TextSearch.ITextStreamCrypto	interface	-	-	-	trait	text_search::TextStreamCrypto
+DBreeze.TextSearch.SBlock	abstract	System.Object	-	-	struct	text_search::TextBlock|text_search::Net8TextBlock
+DBreeze.TextSearch.TextSearchTable	class	System.Object	-	-	struct	text_search::TextSearchTable<'static, 'static>|text_search::Net8TextSearchTable<'static, 'static>
+DBreeze.TextSearch.WabiStreamCrypto	class	System.Object	DBreeze.TextSearch.ITextStreamCrypto	-	struct	text_search::WabiStreamCrypto
+DBreeze.TextSearch.WabiStreamCrypto+AesKeyInfo	class	System.Object	-	-	struct	text_search::AesKeyInfo|text_search::Net8AesKeyInfo
+DBreeze.Transactions.ITransactable	interface	-	-	-	trait	liana_trie::Transactable
+DBreeze.Transactions.RandomKeySorter	class	System.Object	-	-	struct	RandomKeySorter<'static, 'static>
+DBreeze.Transactions.Transaction	class	System.Object	System.IDisposable	-	struct	Transaction<'static>
+DBreeze.Transactions.Transaction+VectorTableParameters`1	class	System.Object	-	TVector/None	struct	vector::VectorTableParameters|vector::Net8VectorTableParameters<f32>|vector::Net8VectorTableParameters<f64>
+DBreeze.Transactions.Transaction+VectorTableParameters`1+eNeighbourSelectionHeuristic	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	TVector/None	enum	vector::NeighbourSelection
+DBreeze.Transactions.TransactionsJournal	class	System.Object	System.IDisposable	-	struct	TransactionsJournal<'static>|Net8TransactionsJournal<'static>
+DBreeze.Tries.ITrie	interface	-	-	-	struct	liana_trie::LTrie
+DBreeze.Tries.ITrieRootNode	interface	-	-	-	trait	liana_trie::TrieRootNode
+DBreeze.Utils.Biser	static	System.Object	-	-	module	utils::biser
+DBreeze.Utils.Biser+Decoder	class	System.Object	-	-	struct	utils::biser::Decoder<'static>|utils::biser::Net8Decoder<'static>
+DBreeze.Utils.Biser+Encoder	class	System.Object	-	-	struct	utils::biser::Encoder|utils::biser::Net8Encoder<'static>
+DBreeze.Utils.Biser+IEncoder	interface	-	-	-	trait	utils::biser::BiserEncode|utils::biser::Net8Encode
+DBreeze.Utils.Biser+IJSEncoder	interface	-	-	-	trait	utils::biser::JsEncode
+DBreeze.Utils.Biser+IJsonEncoder	interface	-	-	-	trait	utils::biser::json::JsonEncode|utils::biser::json::Net8JsonEncode
+DBreeze.Utils.Biser+JsonDecoder	class	System.Object	-	-	struct	utils::biser::json::JsonDecoder<'static>|utils::biser::json::Net8JsonDecoder<'static>
+DBreeze.Utils.Biser+JsonEncoder	class	System.Object	-	-	struct	utils::biser::json::JsonEncoder|utils::biser::json::Net8JsonEncoder
+DBreeze.Utils.Biser+JsonSettings	class	System.Object	-	-	struct	utils::biser::json::JsonSettings
+DBreeze.Utils.Biser+JsonSettings+DateTimeStyle	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	utils::biser::json::DateTimeStyle
+DBreeze.Utils.Biser+JsonSettings+JsonStringStyle	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	utils::biser::json::JsonStringStyle
+DBreeze.Utils.BloomFilter	class	System.Object	-	-	struct	utils::bloom::Net8BloomFilter
+DBreeze.Utils.BloomFilter+Filter`1	class	System.Object	-	T/None	struct	utils::bloom::BloomFilter<i32>
+DBreeze.Utils.BloomFilter+Filter`1+HashFunction	delegate	System.MulticastDelegate	System.ICloneable|System.Runtime.Serialization.ISerializable	T/None	struct	utils::bloom::HashFunction<i32>
+DBreeze.Utils.ByteListComparer	class	System.Object	System.Collections.Generic.IComparer`1[System.Collections.Generic.IList`1[System.Byte]]	-	struct	utils::ByteListComparer
+DBreeze.Utils.BytesProcessing	static	System.Object	-	-	struct	utils::BytesProcessing
+DBreeze.Utils.Compression	static	System.Object	-	-	module	utils::compression
+DBreeze.Utils.Compression+eCompressionMethod	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	utils::biser::Compression
+DBreeze.Utils.CompressionBrotli	static	System.Object	-	-	struct	utils::CompressionBrotli
+DBreeze.Utils.CustomSerializator	static	System.Object	-	-	struct	data_types::CustomSerializator<i32>|data_types::Net8CustomSerializator<'static>
+DBreeze.Utils.DbReaderWriterLock	class	System.Object	System.IDisposable	-	struct	utils::DbReaderWriterLock|utils::Net8ReaderWriterLock
+DBreeze.Utils.DbReaderWriterSpinLock	class	System.Object	-	-	struct	utils::DbReaderWriterSpinLock|utils::Net8ReaderWriterSpinLock
+DBreeze.Utils.DeepCopyByExpressionTrees	static	System.Object	-	-	struct	utils::DeepCopyByExpressionTrees
+DBreeze.Utils.FastRandom	class	System.Object	-	-	struct	utils::FastRandom
+DBreeze.Utils.Hash.MurMurHash	static	System.Object	-	-	struct	utils::MurmurHash
+DBreeze.Utils.JsonSerializator	static	System.Object	-	-	struct	data_types::JsonSerializator
+DBreeze.Utils.MultiKeyConcurrentSortedDictionary`2	class	System.Object	System.IDisposable	TKey/None/System.Runtime.CompilerServices.ITuple|TValue/None	struct	utils::multi_key::MultiKeyConcurrentSortedDictionary<(i32, i64), String>
+DBreeze.Utils.MultiKeyDictionary	static	System.Object	-	-	struct	utils::multi_key::MultiKeyCodec<(i32, i64), String>|utils::multi_key::Net8MultiKeyCodec<(i32, i64), String>
+DBreeze.Utils.MultiKeyDictionary`2	class	System.Object	-	TKey/None/System.Runtime.CompilerServices.ITuple|TValue/None	struct	utils::multi_key::MultiKeyDictionary<(i32, i64), String>
+DBreeze.Utils.MultiKeySortedDictionary`2	class	System.Object	-	TKey/None/System.Runtime.CompilerServices.ITuple|TValue/None	type	utils::multi_key::MultiKeySortedDictionary<(i32, i64), String>
+DBreeze.Utils.StringProcessing	static	System.Object	-	-	struct	utils::StringProcessing
+DBreeze.Utils.XmlSerializator	static	System.Object	-	-	struct	data_types::XmlSerializator
+DBreeze.eTransactionTablesLockTypes	enum	System.Int32	System.IComparable|System.IConvertible|System.IFormattable|System.ISpanFormattable	-	enum	LockMode

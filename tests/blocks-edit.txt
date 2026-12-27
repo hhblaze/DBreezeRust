@@ -1,0 +1,37 @@
+before dynamic offset-0000000680000000 null null
+before fixed offset-0000000680000000 null null
+before child offset-0000000680000000 null null
+three offsets 1 1 1 1
+three dynamic offset-0000000600000003 [070809] [070809]
+three fixed offset-0000000600000003 [070809] [070809]
+three child offset-0000000600000003 [070809] [070809]
+zero dynamic []
+zero fixed []
+zero child []
+rollback dynamic offset-0000000600000003 [070809] [070809]
+rollback fixed offset-0000000600000003 [070809] [070809]
+rollback child offset-0000000600000003 [070809] [070809]
+again offsets 1 1 1 1
+again dynamic offset-0000000600000006 [010203040506] [010203040506]
+again fixed offset-0000000600000006 [010203040506] [010203040506]
+again child offset-0000000600000006 [010203040506] [010203040506]
+grow offsets 0 0 0 1
+grow dynamic offset-0000000700000007 [0B0C0D0E0F1011] [0B0C0D0E0F1011]
+grow fixed offset-0000000700000007 [0B0C0D0E0F1011] [0B0C0D0E0F1011]
+grow child offset-0000000700000007 [0B0C0D0E0F1011] [0B0C0D0E0F1011]
+append offsets 0 0 1 1
+append dynamic zero-0000000080000000 null null
+append fixed zero-0000000080000000 null null
+append child offset-0000000780000000 null null
+two offsets - - 1 1
+two dynamic offset-0000000200000002 [0B16] [0B16]
+two fixed offset-0000000200000002 [0B16] [0B16]
+two child offset-0000000700000002 [0B16] [0B16]
+child-append offsets 1 1 0 1
+child-append dynamic offset-0000000200000001 [21] [21]
+child-append fixed offset-0000000200000001 [21] [21]
+child-append child offset-0000000100000001 [21] [21]
+final offsets 1 1 1 1
+final dynamic offset-0000000280000000 null null
+final fixed offset-0000000280000000 null null
+final child offset-0000000180000000 null null

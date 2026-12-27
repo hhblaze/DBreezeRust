@@ -1,0 +1,10 @@
+part 1 646566
+part 2 null
+part 9 6E6577
+part 10 6C61746572
+max 6D6178
+side 343536
+nested 676869
+object 018007 OK
+object 02007FFFFFFFD1918007 OK
+object 0301FFFF OK

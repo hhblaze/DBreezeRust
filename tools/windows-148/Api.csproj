@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../windows-api/Program.cs" Link="Program.cs" />
+    <Compile Include="ReferenceIdentity.cs" />
+    <Reference Include="DBreeze" HintPath="$(DBreezeDll)" />
+  </ItemGroup>
+</Project>

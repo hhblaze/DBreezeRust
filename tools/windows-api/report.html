@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBreeze · Скорость API на Windows AMD64</title>
+<style>
+:root{color-scheme:light;--text:#142c40;--muted:#516579;--line:#dce4ec;--blue:#2458be;--rust:#bb4b19;--slate:#566e89;--teal:#086956}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:#f2f5f8;font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1300px,96%);margin:24px auto 44px}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #de8924;outline-offset:2px}
+.hero{background:#102a42;border-radius:20px;color:white;overflow:hidden;padding:24px 32px 28px;position:relative}
+.hero:after{content:"";position:absolute;inset:0 0 0 51%;background:radial-gradient(circle at 70% 160%,#147774 0,transparent 71%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.brand,.row,.switch,.tags,.sub,.mast,.legend,.badge{display:flex;align-items:center}
+.row,.mast{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:650;font-size:17px;gap:10px}
+.brand svg{height:28px;width:28px}
+.brand span{padding-left:14px;margin-left:4px;border-left:1px solid #53718b;font-size:11px;color:#a8cddf;text-transform:uppercase;letter-spacing:1.55px}
+.tags{font-size:13px;font-weight:500;gap:16px;color:#c0d3e2}
+.tags button,.tags a{padding:5px 0;color:#e0f6ff;font-size:13px;text-decoration:none}
+.tags button:hover,.tags a:hover{text-decoration:underline}
+.mast{margin-top:24px}
+h1{font-size:clamp(28px,3vw,39px);line-height:1.14;letter-spacing:-1.25px;margin:0 0 9px;font-weight:660}
+.hero p{margin:0;color:#c4d9e8;font-size:14px}
+.legend{gap:25px;align-self:flex-end;margin-bottom:3px}
+.legend div{display:grid;font-size:12px;color:#c1d9e5}
+.legend b{font-weight:600;font-size:17px;color:#fff}
+.card{background:#fff;box-shadow:0 3px 14px #32496808;border:1px solid var(--line);border-radius:16px;margin-top:16px}
+.controls{padding:16px 21px 0}
+.switch{background:#ebf0f5;padding:4px;border-radius:10px;gap:3px}
+.switch button{border-radius:7px;padding:8px 18px;font-size:14px;color:#445b71;font-weight:600}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #1e416222;color:#122b41}
+#mode button[aria-pressed=true]{background:#183c59;color:white}
+select{max-width:100%;border:1px solid #d5e0e9;background:white;border-radius:9px;padding:9px 13px;font-size:14px;font-weight:500}
+.sub{gap:10px;color:var(--muted);font-size:13px;margin:15px 0;flex-wrap:wrap}
+.sub b{font-weight:600;color:#193e5b}
+.sub button{font-size:13px;padding:0;color:var(--blue);font-weight:600;margin-left:auto}
+.scroll{overflow:auto;border-radius:0 0 16px 16px}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px}
+.grid{min-width:1000px}
+th,td{text-align:right;padding:10px 14px;vertical-align:middle;border-bottom:1px solid #e6ecf1}
+th{font-weight:600}
+th:first-child{text-align:left;padding-left:22px}
+th small,td small{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.45}
+thead th{background:white;border-top:1px solid var(--line);padding:11px 14px;font-size:14px;white-space:nowrap;line-height:1.45}
+.grid>thead th:first-child{width:23%}
+.grid>thead th:nth-child(2){width:12%;text-align:left}
+.grid>thead th:nth-child(3),.grid>thead th:nth-child(4),.grid>thead th:nth-child(5){width:13.6%}
+.grid>thead th:nth-child(6),.grid>thead th:nth-child(7){width:12.1%;font-size:13px}
+th:last-child,td:last-child{padding-right:22px}
+td.volume{text-align:left;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;background:var(--c);border-radius:3px;margin-right:6px;vertical-align:1px}
+.name{color:var(--c)}
+.section th{padding-top:10px;padding-bottom:10px;background:#eaf0f6;letter-spacing:.05px;color:#2d4960;font-size:14px}
+.section span{margin-right:12px;color:#62819c;font-weight:500;font-size:12px}
+.case th{font-weight:550}
+.case{cursor:pointer;background:white}
+.case:hover,.case.expanded{background:#f6f9fc}
+.case button{text-align:left;padding:0;font:inherit;width:100%;display:flex;gap:9px;align-items:center;line-height:1.36}
+.case button:before{content:"+";display:inline-block;width:12px;flex:none;color:#607b96;font-weight:400;font-size:17px}
+.case.expanded button:before{content:"−";color:var(--blue)}
+.value{font-size:16px;line-height:1.18}
+.value strong{font-weight:700;color:var(--c)}
+.track{position:relative;width:100%;height:4px;border-radius:2px;background:#e9eef2;margin-top:6px;overflow:hidden}
+.track i{position:absolute;height:100%;background:var(--c);right:0;border-radius:3px;min-width:1px}
+.badge{justify-content:center;display:inline-flex;min-width:78px;border-radius:7px;padding:5px 8px;font-size:13px;font-weight:650}
+.up{color:#00634d;background:#dcf4ea}
+.down{color:#a03940;background:#fbe8e9}
+.close{color:#455c71;background:#e9eff4}
+.compare{background:#f7fafb}
+.compare td{padding:12px 22px 14px;text-align:left;color:#3b5365;font-size:13px}
+.compare b{color:#19354b;font-weight:600}
+.compare .row{justify-content:flex-start;gap:28px;margin-top:7px}
+.detail td{padding:16px 30px;background:#f6f9fc;text-align:left;color:#3c566b;font-size:14px;border-bottom:1px solid #c9d7e3}
+.detail p{margin:0 0 11px;max-width:98ch}
+.raw{table-layout:auto;background:white;border-radius:8px;border:1px solid var(--line)}
+.raw th,.raw td{padding:7px 12px;font-size:13px;border:0;text-align:right;background:transparent;white-space:nowrap}
+.raw th:first-child{text-align:left}
+.raw th{font-size:12px}
+.raw thead th{border-bottom:1px solid var(--line)}
+.raw td:nth-last-child(2){font-weight:650}
+.raw td:last-child{color:var(--muted);font-size:12px}
+.details-note{font-size:12px;margin:7px 0 0;color:var(--muted)}
+.guide{margin:13px 10px 0;color:var(--muted);font-size:13px}
+.guide em{font-weight:600;font-style:normal}
+details{padding:16px 22px}
+summary{font-size:16px;font-weight:600;cursor:pointer}
+details ol{padding-left:20px;max-width:102ch;color:#375167}
+details li{margin:9px 0}
+details code{overflow-wrap:anywhere;font-size:12px}
+#versions{font-size:13px;margin:15px 0 0}
+footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;margin:16px 10px;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media screen and (min-width:1060px){
+ .scroll{overflow:visible}
+ .grid>thead>tr>th{position:sticky;top:0;z-index:2;box-shadow:0 2px 2px #204a6610}
+}
+@media(max-width:1059px){
+ main{margin:10px auto 22px;width:97%}.hero{padding:20px;border-radius:14px}.legend{gap:16px}.legend b{font-size:15px}
+ .controls{padding:13px 12px 0}.switch button{padding:7px 12px}.sub{margin:11px 0}.sub button{margin:0}
+ .grid .case th:first-child,.grid thead th:first-child{position:sticky;left:0;z-index:2;background:white;box-shadow:4px 0 6px #19344a0a}
+ .mast{margin-top:15px}.tags{gap:13px}.brand span{letter-spacing:.8px}.grid th:first-child{padding-left:12px}
+ .grid thead th:first-child{width:20%}.card{margin-top:10px}.detail td{padding:12px}.guide{font-size:12px}
+}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{width:100%;margin:0}.hero{padding:12px 16px}.hero .mast{margin:7px 0 0}
+ h1{font-size:25px}.tags button,.tags a,.sub button,select,.switch button[aria-pressed=false],.case button:before{display:none}
+ .controls{padding:8px 0}.card{border:none;box-shadow:none}.sub{margin:5px 0}
+ .grid{min-width:0;font-size:11px}thead th,.section th{font-size:11px!important}.value{font-size:12px}
+ td,th,thead th,th:first-child,td:last-child,th:last-child{padding:5px 7px}.badge{min-width:54px;font-size:11px;padding:3px}
+ .scroll{overflow:visible}.volume,th small,td small,.guide,td.volume{font-size:10px}.case,.section,.detail,.compare{break-inside:avoid}
+ .section{break-after:avoid}.detail{display:none}.track{height:2px;margin-top:3px}details{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="row"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 19 16 26 29 19V24L16 31 3 24Z" fill="#63d5c6"/><path d="M3 11 16 18 29 11V16L16 23 3 16Z" fill="#a2e8de"/><path d="M3 8 16 1 29 8 16 15Z" fill="white"/></svg>DBreeze<span>Windows AMD64</span></div>
+<div class="tags"><span id="date"></span><button type="button" id="methodLink">Методика</button><button type="button" id="csv">Скачать CSV</button><button type="button" onclick="window.print()">Печать</button></div></div>
+<div class="mast"><div><h1>Скорость API DBreeze</h1><p>Две версии .NET 8 и нативный Rust · Сборки Release</p></div>
+<div class="legend"><div><b>100 000</b>записей</div><div><b>21</b>нагрузка</div><div><b>6</b>повторов</div><div><b id="cpu"></b>процессор</div></div></div>
+</header>
+<section class="card">
+<div class="controls">
+<div class="row">
+<div class="switch" id="mode" role="group" aria-label="Хранилище"><button data-v="disk" aria-pressed="true">Диск</button><button data-v="memory" aria-pressed="false">В памяти</button></div>
+<select id="group" aria-label="Группа операций"><option value="-1">Все операции</option></select>
+<div class="switch" id="metric" role="group" aria-label="Отображение"><button data-v="speed" aria-pressed="true">Скорость</button><button data-v="time" aria-pressed="false">Время, мс</button></div>
+</div>
+<div class="sub"><b id="hint"></b><span>Полосы сравнивают скорость внутри строки.</span><button id="expand">Раскрыть замеры</button></div>
+</div>
+<div class="scroll"><table class="grid" aria-label="Сравнение DBreeze 1.138, 1.147 и Rust"><thead>
+<tr><th scope="col">Операция<small>Нажмите для деталей</small></th><th scope="col">Объём<small>За повтор</small></th>
+<th class="name" style="--c:var(--slate)" scope="col"><i class="dot"></i>.NET 1.138<small>1.138.2026.603</small></th>
+<th class="name" style="--c:var(--blue)" scope="col"><i class="dot"></i>.NET 1.147<small>1.147.2026.1224</small></th>
+<th class="name" style="--c:var(--rust)" scope="col"><i class="dot"></i>Rust<small>0.117.0</small></th>
+<th scope="col">1.147 / 1.138<small>По скорости</small></th><th scope="col">Rust / 1.147<small>По скорости</small></th></tr>
+</thead><tbody id="results"></tbody></table></div>
+</section>
+<p class="guide">Скорость рассчитана по медиане времени шести повторов. Коэффициент <em>2,00×</em> означает вдвое быстрее, <em>0,50×</em> — вдвое медленнее. Разница до 5% выделена серым. Запись включает Commit. Для диапазонов и поиска запрос учитывается после чтения всех результатов.</p>
+<details class="card" id="method"><summary>Условия сравнения и проверка данных</summary><ol id="notes"></ol><div id="versions"></div></details>
+<footer><span id="stamp"></span><span>DBreeze.Net8 · DBreezeRust</span></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("data").textContent);
+const engines=[".NET 1.138",".NET 1.147","Rust"], colors=["slate","blue","rust"];
+const state={mode:"disk",metric:"speed",group:-1};
+const opened=new Set();
+function fmt(x,places=0){
+  return x.toLocaleString("ru-RU",{minimumFractionDigits:places,maximumFractionDigits:places});
+}
+function median(times){
+  const values=times.slice().sort((x,y)=>x-y);
+  return (values[2]+values[3])/2;
+}
+function badge(r){
+  const cls=r>1.05?"up":r<0.95?"down":"close";
+  return '<td><span class="badge '+cls+'">'+fmt(r,2)+'×</span></td>';
+}
+function detail(key,description,series){
+  const rounds=series.map((times,i)=>{
+    const cells=times.concat(median(times)).map(t=>'<td>'+fmt(t/1e6,3)+'</td>').join("");
+    const spread=fmt(Math.min(...times)/1e6,2)+" – "+fmt(Math.max(...times)/1e6,2);
+    return '<tr><th scope="row">'+engines[i]+'</th>'+cells+'<td>'+spread+'</td></tr>';
+  }).join("");
+  return '<tr class="detail" id="detail-'+key+'"'+(opened.has(key)?"":" hidden")+'><td colspan="7"><p>'+description+'</p>'+
+    '<table class="raw"><thead><tr><th>Время, мс</th><th>№ 1</th><th>№ 2</th><th>№ 3</th><th>№ 4</th><th>№ 5</th><th>№ 6</th><th>Медиана</th><th>Мин. – макс.</th></tr></thead>'+
+    '<tbody>'+rounds+'</tbody></table><div class="details-note">В каждом повторе свой порядок запуска. Время дано за весь объём работы в строке.</div></td></tr>';
+}
+function note(title,values){
+  const parts=values.map((v,i)=>'<span style="--c:var(--'+colors[i]+')"><i class="dot"></i>'+engines[i]+' &nbsp;<b>'+v+'</b></span>');
+  return '<tr class="compare"><td colspan="7"><b>'+title+'</b><div class="row">'+parts.join("")+'</div></td></tr>';
+}
+function visible(){
+  return d.cases.filter(c=>state.group===-1||state.group===c[1]);
+}
+function updateExpand(){
+  const expanded=visible().every(c=>opened.has(c[0]));
+  $("expand").textContent=expanded?"Свернуть замеры":"Раскрыть замеры";
+}
+function render(){
+  const rows=d.rows[state.mode],speed=state.metric==="speed";
+  $("hint").textContent=speed?"Чем больше, тем быстрее.":"Меньше времени — быстрее.";
+  let last=-1,html="";
+  for(const [key,g,name,volume,unit,n,description] of visible()){
+    if(g!==last){
+      html+='<tr class="section"><th colspan="7"><span>0'+(g+1)+'</span>'+d.groups[g]+'</th></tr>';
+      last=g;
+    }
+    const series=rows[key],times=series.map(median),best=Math.min(...times);
+    const expanded=opened.has(key);
+    html+='<tr class="case'+(expanded?" expanded":"")+'" data-key="'+key+'">'+
+      '<th scope="row"><button aria-controls="detail-'+key+'" aria-expanded="'+expanded+'">'+name+'</button></th>'+
+      '<td class="volume">'+volume+'<small>'+(speed?unit:"мс за повтор")+'</small></td>';
+    times.forEach((t,i)=>{
+      const value=speed?fmt(n*1e9/t):fmt(t/1e6,2);
+      html+='<td class="value" style="--c:var(--'+colors[i]+')">'+(t===best?'<strong>'+value+'</strong>':value)+
+        '<div class="track" aria-hidden="true"><i style="width:'+(best/t*100)+'%"></i></div></td>';
+    });
+    html+=badge(times[0]/times[1])+badge(times[1]/times[2])+'</tr>'+detail(key,description,series);
+    if(key==="read4"){
+      html+=note("Скорость четырёх читателей относительно одного при тех же 100 000 запросов",
+        times.map((t,i)=>fmt(median(rows.point[i])/t,2)+"×"));
+    }
+    if(key==="knn"){
+      html+=note("Recall@10 · медианная доля найденных ближайших соседей по сравнению с точным поиском",
+        d.quality[state.mode].map(x=>fmt(median(x)/20,2)+"%"));
+    }
+  }
+  $("results").innerHTML=html;
+  updateExpand();
+}
+$("results").addEventListener("click",event=>{
+  const tr=event.target.closest(".case");
+  if(!tr)return;
+  const key=tr.dataset.key,show=!opened.has(key);
+  if(show)opened.add(key);else opened.delete(key);
+  tr.classList.toggle("expanded",show);
+  tr.querySelector("button").setAttribute("aria-expanded",String(show));
+  $("detail-"+key).hidden=!show;
+  updateExpand();
+});
+$("expand").addEventListener("click",()=>{
+  const keys=visible().map(c=>c[0]),collapse=keys.every(key=>opened.has(key));
+  for(const key of keys)if(collapse)opened.delete(key);else opened.add(key);
+  render();
+});
+for(const field of ["mode","metric"]){
+  const buttons=$(field).querySelectorAll("button");
+  for(const b of buttons)b.addEventListener("click",()=>{
+    state[field]=b.dataset.v;
+    for(const other of buttons)other.setAttribute("aria-pressed",String(other===b));
+    render();
+  });
+}
+d.groups.forEach((g,i)=>$("group").add(new Option(g,i)));
+$("group").addEventListener("change",()=>{state.group=Number($("group").value);render();});
+$("methodLink").addEventListener("click",()=>{
+  $("method").open=true;
+  $("method").scrollIntoView();
+  $("method").querySelector("summary").focus({preventScroll:true});
+});
+$("csv").addEventListener("click",()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff",d.csv],{type:"text/csv;charset=utf-8"}));
+  a.download="windows-api-1.147.csv";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+});
+$("date").textContent=d.date;
+$("cpu").textContent=(d.meta.cpu.match(/i\d-\w+/)||[d.meta.cpu])[0];
+$("stamp").textContent=d.date+" · "+d.meta.cpu+" · "+d.meta.threads+" логических процессоров";
+for(const note of d.method){
+  const el=document.createElement("li");
+  el.textContent=note;
+  $("notes").append(el);
+}
+for(const [name,sha] of [
+  ...Object.entries(d.meta.comparators).map(([v,s])=>[".NET "+v,s.split(" ")[1]]),
+  ["libdbreeze.rlib",d.meta.library],["Входной набор",d.meta.sha256]
+]){
+  const el=document.createElement("div"),code=document.createElement("code");
+  code.textContent=sha;
+  el.append(name+" · SHA-256 ",code);
+  $("versions").append(el);
+}
+render();
+</script>
+</body>
+</html>

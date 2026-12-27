@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Core.cs;ReferenceIdentity.cs;$(InputDir)/Suite.cs;$(InputDir)/Parallel.cs" />
+    <Reference Include="DBreeze" HintPath="$(DBreezeDll)" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.20" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.6" />
+  </ItemGroup>
+</Project>
