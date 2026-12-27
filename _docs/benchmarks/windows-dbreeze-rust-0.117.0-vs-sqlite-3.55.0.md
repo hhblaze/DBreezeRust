@@ -12,23 +12,23 @@ DBreeze Rust reached **40.12×** SQLite throughput on random bulk inserts with o
 
 ## Throughput
 
-| Workload | Operations | Unit | DBreeze Rust | DBreeze .NET | SQLite | Rust / .NET | Rust / SQLite |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Sequential bulk insert † | 1,000,000 | writes/s | 2,720,571 | 1,771,043 | 474,142 | 1.54× | 5.74× |
-| Sequential insert, batches of 1,000 † | 1,000,000 | writes/s | 71,979 | 71,932 | 226,236 | 1.00× | 0.32× |
-| Parallel insert, 20 writers, batches of 50 | 200,000 | writes/s | 16,089 | 15,730 | 14,605 | 1.02× | 1.10× |
-| Random bulk insert | 1,000,000 | writes/s | 1,649,760 | 982,051 | 41,117 | 1.68× | 40.12× |
-| Random point reads, 100% hits | 250,000 | queries/s | 522,830 | 546,342 | 147,104 | 0.96× | 3.55× |
-| Mixed point reads, 90% hits | 250,000 | queries/s | 560,424 | 624,216 | 163,621 | 0.90× | 3.43× |
-| Full forward traversal | 1,000,000 | rows/s | 3,194,310 | 2,837,848 | 2,352,201 | 1.13× | 1.36× |
-| Full backward traversal | 1,000,000 | rows/s | 3,548,713 | 2,773,596 | 2,358,304 | 1.28× | 1.50× |
-| Bounded range reads, 1,000 rows per query | 1,000,000 | rows/s | 2,721,086 | 2,675,943 | 2,574,605 | 1.02× | 1.06× |
-| Parallel point reads, 4 readers | 400,000 | queries/s | 1,620,960 | 1,430,775 | 208,753 | 1.13× | 7.76× |
-| Prefix traversal | 1,000,000 | rows/s | 2,356,230 | 2,693,627 | 2,282,012 | 0.87× | 1.03× |
-| Random update | 250,000 | writes/s | 62,059 | 44,099 | 43,753 | 1.41× | 1.42× |
-| Random delete | 100,000 | writes/s | 171,429 | 109,580 | 31,725 | 1.56× | 5.40× |
+| Workload | Operations | Unit | DBreeze Rust | DBreeze .NET | SQLite | Rust / .NET | Rust / SQLite | .NET / SQLite |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sequential bulk insert † | 1,000,000 | writes/s | 2,720,571 | 1,771,043 | 474,142 | 1.54× | 5.74× | 3.74× |
+| Sequential insert, batches of 1,000 † | 1,000,000 | writes/s | 71,979 | 71,932 | 226,236 | 1.00× | 0.32× | 0.32× |
+| Parallel insert, 20 writers, batches of 50 | 200,000 | writes/s | 16,089 | 15,730 | 14,605 | 1.02× | 1.10× | 1.08× |
+| Random bulk insert | 1,000,000 | writes/s | 1,649,760 | 982,051 | 41,117 | 1.68× | 40.12× | 23.88× |
+| Random point reads, 100% hits | 250,000 | queries/s | 522,830 | 546,342 | 147,104 | 0.96× | 3.55× | 3.71× |
+| Mixed point reads, 90% hits | 250,000 | queries/s | 560,424 | 624,216 | 163,621 | 0.90× | 3.43× | 3.82× |
+| Full forward traversal | 1,000,000 | rows/s | 3,194,310 | 2,837,848 | 2,352,201 | 1.13× | 1.36× | 1.21× |
+| Full backward traversal | 1,000,000 | rows/s | 3,548,713 | 2,773,596 | 2,358,304 | 1.28× | 1.50× | 1.18× |
+| Bounded range reads, 1,000 rows per query | 1,000,000 | rows/s | 2,721,086 | 2,675,943 | 2,574,605 | 1.02× | 1.06× | 1.04× |
+| Parallel point reads, 4 readers | 400,000 | queries/s | 1,620,960 | 1,430,775 | 208,753 | 1.13× | 7.76× | 6.85× |
+| Prefix traversal | 1,000,000 | rows/s | 2,356,230 | 2,693,627 | 2,282,012 | 0.87× | 1.03× | 1.18× |
+| Random update | 250,000 | writes/s | 62,059 | 44,099 | 43,753 | 1.41× | 1.42× | 1.01× |
+| Random delete | 100,000 | writes/s | 171,429 | 109,580 | 31,725 | 1.56× | 5.40× | 3.45× |
 
-Throughput uses the median elapsed time of six measured trials per engine. Both ratio columns compare Rust throughput with the named engine. The † marker means the longest trial took more than 1.5 times as long as the shortest for at least one engine.
+Throughput uses the median elapsed time of six measured trials per engine. Each ratio divides the throughput of the first engine by the throughput of the second. The † marker means the longest trial took more than 1.5 times as long as the shortest for at least one engine.
 
 <details>
 <summary>Elapsed time and spread</summary>
