@@ -10,6 +10,8 @@ description: База знаний проекта DBreezeRust.
 
 - [Действующий эталон DBreeze.Net8 1.149](porting-handoff-1.149.md) — точные DLL для приёмки и восстановления, контрольные суммы и порядок проверок.
 
+- [TODO — память DBreeze .NET на Android и iOS](net8-mobile-memory-todo.md) — замеры на телефонах, профили памяти и освобождение кешей. Устройства IoT рассматриваются отдельно.
+
 - [Замеры DBreeze .NET 1.149 и DBreezeRust 0.117.0](benchmarks-1.149.md) — Windows x64, 66 общих сценариев, шесть повторов и сверка результатов HNSW. [HTML](../benchmarks/windows-dbreeze-rust-1.149.html) · [Markdown](../benchmarks/windows-dbreeze-rust-1.149.md) · [CSV](../benchmarks/windows-dbreeze-rust-1.149.csv)
 
 - [DBreeze Rust 0.117.0 vs. SQLite 3.55.0 on Windows x64](../benchmarks/windows-dbreeze-rust-0.117.0-vs-sqlite-3.55.0.md) · [Raw timings and checksums](../benchmarks/windows-dbreeze-rust-0.117.0-vs-sqlite-3.55.0-measurements.csv)
