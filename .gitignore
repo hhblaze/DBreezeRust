@@ -22,3 +22,4 @@ Desktop.ini
 # .NET build output for tools
 /tools/**/obj/
 /tools/**/bin/
+/.github/workflows/release-python.yml
