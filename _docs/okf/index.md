@@ -6,9 +6,31 @@ description: База знаний проекта DBreezeRust.
 
 # Организация проекта
 
+- [Создание индекса и Unicode1](text-bm25.md#unicode1-и-собственная-токенизация) — встроенный анализатор, режим готовых токенов и [замеры](../benchmarks/unicode1-tokenizer.md).
+
+- [DBreezeRust 0.118.0 и Python 0.1.0](cargo-release-0.118.0.md) — состав, проверка архивов и общий сценарий поиска.
+- [DBreeze .NET, Rust и SQLite](https://github.com/hhblaze/DBreeze/blob/master/Documentation/benchmarks/DBreezeVsSQLite.md) — единый обновляемый отчёт о производительности.
+
+- [RandomKeySorter within one transaction](rks-batches.md) — flush sizes, memory and key repetition on Windows x64, 29 December 2026.
+
+- [Random bulk insertion, 0.117.0 and the working tree](random-insert-ab.md) — [alternating trials and load sensitivity](../benchmarks/windows-random-insert-ab-0.117.0-2026-12-29.md), 29 December 2026.
+
+- [DBreeze Rust, release .NET 1.149 and SQLite 3.55.0 — repeat measurement](../benchmarks/windows-dbreeze-rust-net149-sqlite-2026-12-28-repeat.md) — 28 December 2026, six trials per engine and [changes against both earlier measurements](../benchmarks/windows-dbreeze-rust-net149-sqlite-2026-12-28-repeat-comparison.csv).
+
+- [BM25 transaction and maintenance memory](bm25-memory.md) — large batches, draft queries, Verify and Rebuild.
+
+- [DBreeze Rust, DBreeze .NET and SQLite 3.55.0 on Windows x64](../benchmarks/windows-dbreeze-rust-dotnet-sqlite-bm25-pages-2026-12-28.md) — 28 December 2026 working trees, 13 disk workloads and six trials per engine. [Timings and checksums](../benchmarks/windows-dbreeze-rust-dotnet-sqlite-bm25-pages-2026-12-28-measurements.csv)
+
+- [DBreezeRust BM25 mutation and reader retention audit](bm25-churn-audit.md) — archived measurements of the initial experiment.
+
+- [BM25, BM25F и TextHybridRRFSearch](text-bm25.md) — [отдельная очередь](text-bm25.md#отдельная-очередь-bm25), обработка больших транзакций, проверка, миграция и коннектор Python.
+- [BM25 and HNSW through CPython](bm25-wheel-checks.md) — Windows x64, 430–100,000 documents, filtered Recall@10.
+
 - [Cargo-пакет и выпуск DBreezeRust 0.117.0](cargo-release-0.117.0.md) — Windows x64, Linux x64 и ARM64, подпись, crates.io и GitHub Releases.
 
-- [Действующий эталон DBreeze.Net8 1.149](porting-handoff-1.149.md) — точные DLL для приёмки и восстановления, контрольные суммы и порядок проверок.
+- [Обмен и аварийное восстановление](interop.md) — запуск `interop.ps1` с пустым каталогом сборки.
+- [Выбор последней релизной DLL](porting-strategy.md#выбор-релизной-dll) — правило приёмки Rust.
+- [Контрольная точка DBreeze.Net8 1.149](porting-handoff-1.149.md) — точные DLL для приёмки и восстановления, контрольные суммы и порядок проверок.
 
 - [TODO — память DBreeze .NET на Android и iOS](net8-mobile-memory-todo.md) — замеры на телефонах, профили памяти и освобождение кешей. Устройства IoT рассматриваются отдельно.
 

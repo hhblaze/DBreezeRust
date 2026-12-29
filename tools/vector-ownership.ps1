@@ -8,10 +8,10 @@ New-Item -ItemType Directory -Path $folder | Out-Null
 Write-Output $folder
 & ./tools/build-probes.ps1 -Reference 1.149
 $probe='.artifacts/probes-1.149/bin/Probes/release/Probes.dll'
-cargo build --locked --offline --lib
-if($LASTEXITCODE){throw 'Rust build failed'}
+. ./tools/rust-deps.ps1
+$deps=Get-DBreezeRustDependencies
 $rust="$folder/vector_ownership.exe"
-rustc --edition 2024 -D warnings --extern dbreeze=.artifacts/target/debug/libdbreeze.rlib -L dependency=.artifacts/target/debug/deps tools/vector_ownership.rs -o $rust
+rustc --edition 2024 -D warnings --extern dbreeze=.artifacts/target/debug/libdbreeze.rlib @deps tools/vector_ownership.rs -o $rust
 if($LASTEXITCODE){throw 'Rust probe build failed'}
 
 function Invoke-OwnershipCheck([string]$Engine,[string]$Step,[string]$Path) {

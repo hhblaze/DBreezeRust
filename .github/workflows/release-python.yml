@@ -1,0 +1,99 @@
+name: DBreeze Python
+
+on:
+  push:
+    branches: ['python/**']
+    tags: ['python-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: PythonCnnector
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Check version, licenses and Rust binding
+        run: |
+          python tools/check_release.py
+          cargo fmt --check
+          cargo clippy --release --locked -- -D warnings
+          python -m pip install maturin==1.17.3 abi3audit==0.0.26 twine==7.0.0
+      - name: Build a native wheel
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            python -m pip install ziglang==0.14.1
+            maturin build --locked --release --zig --compatibility manylinux_2_17 -o dist
+          else
+            maturin build --locked --release -o dist
+          fi
+          python -m abi3audit --strict --summary dist/*.whl
+          python -m pip install --no-deps --no-index dist/*.whl
+          python -I -B -m unittest discover -s tests -v
+      - name: Verify the source distribution and Python interface
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          python -m pip install mypy==2.5.0
+          python -m mypy.stubtest dbreeze
+          python -m mypy --strict --python-version 3.10 python/dbreeze/__init__.pyi
+          maturin sdist -o dist
+          python -m pip wheel --no-build-isolation --no-deps --no-index dist/*.tar.gz -w rebuilt
+          python tools/check_release.py dist/*.whl dist/*.tar.gz rebuilt/*.whl
+          python -m pip install --force-reinstall --no-deps --no-index rebuilt/*.whl
+          python -I -B -m unittest discover -s tests
+      - name: Check package metadata
+        run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-${{ matrix.os }}
+          path: PythonCnnector/dist/*
+          if-no-files-found: error
+
+  audit:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-*
+          merge-multiple: true
+          path: dist
+      - run: python3 PythonCnnector/tools/check_release.py --complete dist/*
+      - run: sha256sum dist/*
+
+  publish:
+    needs: audit
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/python-v') && github.repository == 'hhblaze/DBreezeRust'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/dbreeze/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-*
+          merge-multiple: true
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

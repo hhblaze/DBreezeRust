@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="544" viewBox="0 0 1040 544" role="img" aria-labelledby="title description">
+<title id="title">Random insert throughput by system load outside the DBreeze worker</title>
+<desc id="description">Each dot represents one whole transaction of one million uniquely keyed rows, including commit. Left, rebuilt 0.117.0. Right, current. Both slow down under heavier load. The scales match.</desc>
+<rect width="1040" height="544" rx="14" fill="#fdfdfa"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1d303a" style="font-variant-numeric:tabular-nums">
+<text x="38" y="42" font-size="25" font-weight="600">Random insertion slows down under heavier CPU load</text>
+<text x="38" y="71" font-size="16" fill="#475960">One million Int64 keys  ·  256-byte values  ·  one commit  ·  Windows x64</text>
+<text x="84" y="116" font-size="20" font-weight="600" fill="#116577">Rust 0.117.0, rebuilt</text>
+<text x="84" y="139" font-size="14" fill="#475960">Million writes/s</text>
+<path d="M84 427h394" stroke="#99a8a6"/>
+<text x="71" y="432" font-size="14" text-anchor="end" fill="#4a5960">0.0</text>
+<path d="M84 359.5h394" stroke="#dce4e1"/>
+<text x="71" y="364.5" font-size="14" text-anchor="end" fill="#4a5960">0.5</text>
+<path d="M84 292h394" stroke="#dce4e1"/>
+<text x="71" y="297" font-size="14" text-anchor="end" fill="#4a5960">1.0</text>
+<path d="M84 224.5h394" stroke="#dce4e1"/>
+<text x="71" y="229.5" font-size="14" text-anchor="end" fill="#4a5960">1.5</text>
+<path d="M84 157h394" stroke="#dce4e1"/>
+<text x="71" y="162" font-size="14" text-anchor="end" fill="#4a5960">2.0</text>
+<text x="84" y="452" font-size="14" text-anchor="middle" fill="#475960">0%</text>
+<text x="140.28571428571428" y="452" font-size="14" text-anchor="middle" fill="#475960">10%</text>
+<text x="196.57142857142856" y="452" font-size="14" text-anchor="middle" fill="#475960">20%</text>
+<text x="252.85714285714286" y="452" font-size="14" text-anchor="middle" fill="#475960">30%</text>
+<text x="309.1428571428571" y="452" font-size="14" text-anchor="middle" fill="#475960">40%</text>
+<text x="365.42857142857144" y="452" font-size="14" text-anchor="middle" fill="#475960">50%</text>
+<text x="421.7142857142857" y="452" font-size="14" text-anchor="middle" fill="#475960">60%</text>
+<text x="478" y="452" font-size="14" text-anchor="middle" fill="#475960">70%</text>
+<circle cx="327.98" cy="291.16" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 1 · 43.3% · 1.006 M writes/s</title></circle>
+<circle cx="283.75" cy="277.05" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 2 · 35.5% · 1.111 M writes/s</title></circle>
+<circle cx="310.46" cy="292.39" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 3 · 40.2% · 0.997 M writes/s</title></circle>
+<circle cx="336.11" cy="273.14" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 4 · 44.8% · 1.140 M writes/s</title></circle>
+<circle cx="353.88" cy="293.11" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 5 · 47.9% · 0.992 M writes/s</title></circle>
+<circle cx="136.73" cy="214.81" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 6 · 9.4% · 1.572 M writes/s</title></circle>
+<circle cx="133.77" cy="209.17" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 7 · 8.8% · 1.614 M writes/s</title></circle>
+<circle cx="129.21" cy="216.78" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 8 · 8.0% · 1.557 M writes/s</title></circle>
+<circle cx="135.60" cy="214.13" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 9 · 9.2% · 1.577 M writes/s</title></circle>
+<circle cx="148.36" cy="213.67" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 10 · 11.4% · 1.580 M writes/s</title></circle>
+<circle cx="297.68" cy="268.21" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 11 · 38.0% · 1.176 M writes/s</title></circle>
+<circle cx="257.32" cy="269.92" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 12 · 30.8% · 1.164 M writes/s</title></circle>
+<circle cx="277.81" cy="263.63" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 13 · 34.4% · 1.210 M writes/s</title></circle>
+<circle cx="270.75" cy="267.58" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 14 · 33.2% · 1.181 M writes/s</title></circle>
+<circle cx="361.03" cy="290.29" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 15 · 49.2% · 1.013 M writes/s</title></circle>
+<circle cx="336.50" cy="284.22" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 16 · 44.9% · 1.058 M writes/s</title></circle>
+<circle cx="332.60" cy="282.90" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 17 · 44.2% · 1.067 M writes/s</title></circle>
+<circle cx="387.18" cy="299.72" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 18 · 53.9% · 0.943 M writes/s</title></circle>
+<circle cx="314.50" cy="286.80" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 19 · 41.0% · 1.038 M writes/s</title></circle>
+<circle cx="320.83" cy="286.67" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 20 · 42.1% · 1.039 M writes/s</title></circle>
+<circle cx="339.28" cy="284.97" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 21 · 45.4% · 1.052 M writes/s</title></circle>
+<circle cx="324.89" cy="279.86" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 22 · 42.8% · 1.090 M writes/s</title></circle>
+<circle cx="288.26" cy="284.77" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 23 · 36.3% · 1.054 M writes/s</title></circle>
+<circle cx="397.47" cy="297.76" r="4.7" fill="#116577" fill-opacity="0.74" stroke="#116577" stroke-width="0"><title>Unrestricted · 24 · 55.7% · 0.957 M writes/s</title></circle>
+<circle cx="152.22" cy="228.48" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 1 · 12.1% · 1.471 M writes/s</title></circle>
+<circle cx="146.54" cy="223.28" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 2 · 11.1% · 1.509 M writes/s</title></circle>
+<circle cx="154.77" cy="225.05" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 3 · 12.6% · 1.496 M writes/s</title></circle>
+<circle cx="168.59" cy="227.38" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 4 · 15.0% · 1.479 M writes/s</title></circle>
+<circle cx="148.81" cy="219.11" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 5 · 11.5% · 1.540 M writes/s</title></circle>
+<circle cx="153.28" cy="228.84" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 6 · 12.3% · 1.468 M writes/s</title></circle>
+<circle cx="142.72" cy="223.39" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 7 · 10.4% · 1.508 M writes/s</title></circle>
+<circle cx="157.41" cy="232.39" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 8 · 13.0% · 1.442 M writes/s</title></circle>
+<circle cx="134.03" cy="218.71" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 9 · 8.9% · 1.543 M writes/s</title></circle>
+<circle cx="176.22" cy="231.86" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 10 · 16.4% · 1.446 M writes/s</title></circle>
+<circle cx="360.32" cy="293.08" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 11 · 49.1% · 0.992 M writes/s</title></circle>
+<circle cx="140.05" cy="215.99" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 12 · 10.0% · 1.563 M writes/s</title></circle>
+<circle cx="139.58" cy="211.33" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 13 · 9.9% · 1.598 M writes/s</title></circle>
+<circle cx="198.19" cy="239.14" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 14 · 20.3% · 1.392 M writes/s</title></circle>
+<circle cx="223.54" cy="252.21" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 15 · 24.8% · 1.295 M writes/s</title></circle>
+<circle cx="166.77" cy="224.15" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 16 · 14.7% · 1.503 M writes/s</title></circle>
+<circle cx="137.05" cy="214.48" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 17 · 9.4% · 1.574 M writes/s</title></circle>
+<circle cx="200.16" cy="250.90" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 18 · 20.6% · 1.304 M writes/s</title></circle>
+<circle cx="142.54" cy="219.40" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 19 · 10.4% · 1.538 M writes/s</title></circle>
+<circle cx="139.25" cy="213.69" r="5.5" fill="none" fill-opacity="0.74" stroke="#116577" stroke-width="1.6"><title>Quiet start · 20 · 9.8% · 1.580 M writes/s</title></circle>
+<text x="588" y="116" font-size="20" font-weight="600" fill="#b74b21">Current Rust working tree</text>
+<text x="588" y="139" font-size="14" fill="#475960">Million writes/s</text>
+<path d="M588 427h394" stroke="#99a8a6"/>
+<text x="575" y="432" font-size="14" text-anchor="end" fill="#4a5960">0.0</text>
+<path d="M588 359.5h394" stroke="#dce4e1"/>
+<text x="575" y="364.5" font-size="14" text-anchor="end" fill="#4a5960">0.5</text>
+<path d="M588 292h394" stroke="#dce4e1"/>
+<text x="575" y="297" font-size="14" text-anchor="end" fill="#4a5960">1.0</text>
+<path d="M588 224.5h394" stroke="#dce4e1"/>
+<text x="575" y="229.5" font-size="14" text-anchor="end" fill="#4a5960">1.5</text>
+<path d="M588 157h394" stroke="#dce4e1"/>
+<text x="575" y="162" font-size="14" text-anchor="end" fill="#4a5960">2.0</text>
+<text x="588" y="452" font-size="14" text-anchor="middle" fill="#475960">0%</text>
+<text x="644.2857142857143" y="452" font-size="14" text-anchor="middle" fill="#475960">10%</text>
+<text x="700.5714285714286" y="452" font-size="14" text-anchor="middle" fill="#475960">20%</text>
+<text x="756.8571428571429" y="452" font-size="14" text-anchor="middle" fill="#475960">30%</text>
+<text x="813.1428571428571" y="452" font-size="14" text-anchor="middle" fill="#475960">40%</text>
+<text x="869.4285714285714" y="452" font-size="14" text-anchor="middle" fill="#475960">50%</text>
+<text x="925.7142857142858" y="452" font-size="14" text-anchor="middle" fill="#475960">60%</text>
+<text x="982" y="452" font-size="14" text-anchor="middle" fill="#475960">70%</text>
+<circle cx="843.13" cy="295.02" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 1 · 45.3% · 0.978 M writes/s</title></circle>
+<circle cx="899.38" cy="312.62" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 2 · 55.3% · 0.847 M writes/s</title></circle>
+<circle cx="812.17" cy="300.61" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 3 · 39.8% · 0.936 M writes/s</title></circle>
+<circle cx="945.65" cy="291.26" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 4 · 63.5% · 1.006 M writes/s</title></circle>
+<circle cx="779.19" cy="276.64" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 5 · 34.0% · 1.114 M writes/s</title></circle>
+<circle cx="786.13" cy="278.13" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 6 · 35.2% · 1.103 M writes/s</title></circle>
+<circle cx="625.20" cy="206.74" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 7 · 6.6% · 1.632 M writes/s</title></circle>
+<circle cx="625.11" cy="199.66" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 8 · 6.6% · 1.684 M writes/s</title></circle>
+<circle cx="622.22" cy="210.37" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 9 · 6.1% · 1.605 M writes/s</title></circle>
+<circle cx="715.26" cy="237.36" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 10 · 22.6% · 1.405 M writes/s</title></circle>
+<circle cx="817.13" cy="280.95" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 11 · 40.7% · 1.082 M writes/s</title></circle>
+<circle cx="815.49" cy="282.08" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 12 · 40.4% · 1.074 M writes/s</title></circle>
+<circle cx="830.09" cy="286.99" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 13 · 43.0% · 1.037 M writes/s</title></circle>
+<circle cx="812.99" cy="280.17" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 14 · 40.0% · 1.088 M writes/s</title></circle>
+<circle cx="766.67" cy="270.74" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 15 · 31.7% · 1.157 M writes/s</title></circle>
+<circle cx="784.29" cy="273.18" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 16 · 34.9% · 1.139 M writes/s</title></circle>
+<circle cx="863.70" cy="294.13" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 17 · 49.0% · 0.984 M writes/s</title></circle>
+<circle cx="841.09" cy="289.00" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 18 · 45.0% · 1.022 M writes/s</title></circle>
+<circle cx="829.34" cy="284.57" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 19 · 42.9% · 1.055 M writes/s</title></circle>
+<circle cx="836.32" cy="288.05" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 20 · 44.1% · 1.029 M writes/s</title></circle>
+<circle cx="826.11" cy="294.06" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 21 · 42.3% · 0.985 M writes/s</title></circle>
+<circle cx="830.91" cy="282.67" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 22 · 43.2% · 1.069 M writes/s</title></circle>
+<circle cx="817.83" cy="281.82" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 23 · 40.8% · 1.075 M writes/s</title></circle>
+<circle cx="868.68" cy="290.60" r="4.7" fill="#b74b21" fill-opacity="0.74" stroke="#b74b21" stroke-width="0"><title>Unrestricted · 24 · 49.9% · 1.010 M writes/s</title></circle>
+<circle cx="667.46" cy="224.90" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 1 · 14.1% · 1.497 M writes/s</title></circle>
+<circle cx="659.47" cy="221.94" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 2 · 12.7% · 1.519 M writes/s</title></circle>
+<circle cx="681.81" cy="240.15" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 3 · 16.7% · 1.384 M writes/s</title></circle>
+<circle cx="641.99" cy="218.33" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 4 · 9.6% · 1.546 M writes/s</title></circle>
+<circle cx="652.90" cy="220.47" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 5 · 11.5% · 1.530 M writes/s</title></circle>
+<circle cx="635.95" cy="220.36" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 6 · 8.5% · 1.531 M writes/s</title></circle>
+<circle cx="648.30" cy="221.14" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 7 · 10.7% · 1.525 M writes/s</title></circle>
+<circle cx="642.75" cy="224.70" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 8 · 9.7% · 1.499 M writes/s</title></circle>
+<circle cx="645.46" cy="206.71" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 9 · 10.2% · 1.632 M writes/s</title></circle>
+<circle cx="743.47" cy="255.45" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 10 · 27.6% · 1.271 M writes/s</title></circle>
+<circle cx="772.27" cy="258.52" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 11 · 32.7% · 1.248 M writes/s</title></circle>
+<circle cx="652.19" cy="215.94" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 12 · 11.4% · 1.563 M writes/s</title></circle>
+<circle cx="653.21" cy="216.34" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 13 · 11.6% · 1.560 M writes/s</title></circle>
+<circle cx="655.99" cy="222.93" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 14 · 12.1% · 1.512 M writes/s</title></circle>
+<circle cx="650.42" cy="227.01" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 15 · 11.1% · 1.481 M writes/s</title></circle>
+<circle cx="703.10" cy="230.24" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 16 · 20.4% · 1.457 M writes/s</title></circle>
+<circle cx="637.57" cy="223.44" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 17 · 8.8% · 1.508 M writes/s</title></circle>
+<circle cx="638.26" cy="218.98" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 18 · 8.9% · 1.541 M writes/s</title></circle>
+<circle cx="646.02" cy="215.00" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 19 · 10.3% · 1.570 M writes/s</title></circle>
+<circle cx="633.12" cy="220.06" r="5.5" fill="none" fill-opacity="0.74" stroke="#b74b21" stroke-width="1.6"><title>Quiet start · 20 · 8.0% · 1.533 M writes/s</title></circle>
+<text x="521" y="482" font-size="16" text-anchor="middle">CPU busy outside the test process, share of machine capacity</text>
+<circle cx="45" cy="516" r="5" fill="#475960"/><circle cx="308" cy="516" r="5.5" fill="none" stroke="#475960" stroke-width="1.6"/>
+<text x="60" y="521" font-size="15" >Unrestricted starts (24 pairs)</text>
+<text x="324" y="521" font-size="15" >Quiet starts (20 pairs)</text>
+<text x="991" y="521" font-size="14" text-anchor="end" fill="#475960">One observation per point</text>
+</g></svg>

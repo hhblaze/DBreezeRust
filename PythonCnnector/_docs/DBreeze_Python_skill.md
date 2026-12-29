@@ -1,0 +1,237 @@
+# DBreeze for Python applications
+
+Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use a standard CPython 3.13 x64 Windows environment with the matching wheel. No .NET runtime or database service is required.
+
+## Open, write and read
+
+Install the supplied wheel into the application environment with `python -m pip install --no-index path/to/the.whl`. Import `Engine` from `dbreeze`. Use a single long-lived engine per path. `Engine.open()` gives an in-memory database. Close the engine before handing a disk database to a different process or runtime.
+
+```python
+from dbreeze import Engine
+
+with Engine.open("catalog") as db:
+    with db.transaction() as tx:
+        tx.synchronize_tables("titles", "authors")
+        tx.insert("titles", 17, "Pump assembly")
+        tx.insert("authors", 17, "Mira")
+        tx.commit()
+    with db.transaction() as tx:
+        row = tx.select("titles", 17, value_type=str)
+        assert row.exists and row.value == "Pump assembly"
+```
+
+- Explicitly commit writes. Context exit discards outstanding edits. Call `rollback()` after a failed write if you retain the transaction. Choose table names before writing. Reserve all write tables together once with `synchronize_tables(*names)`.
+- Each thread owns its transaction. Do not nest transactions on one thread or share a transaction between workers. Keep the entire transaction inside a synchronous function when using an async application. Never suspend it across `await`.
+- Use `bytes`, UTF-8 `str`, or signed 64-bit `int` consistently for keys and values. The default read type is bytes. A stored `None` has `exists=True`. A missing row has `exists=False`. Use `remove_key(table, key)` for deletion.
+- Read pages with `scan(table, key_type=int, value_type=str, limit=1000)`. Continue with `start=page[-1][0], inclusive=False`. For descending traversal add `backward=True` to every call. Fresh transactions can see intervening writes.
+
+## Choose a search profile
+
+Use a separate search table for each profile. Keep existing WABI indexes intact. Install the dbreeze wheel that matches your Python interpreter. Python calls the same Rust tokenizer through the bundled native extension.
+
+### Create or validate an index at startup
+
+`text_bm25_create` establishes the definition. `text_bm25_insert` replaces one document. Each dedicated search table stores its own profile. One successful creation and commit is enough for the lifetime of that index. The engine can open before you decide to use search. Create during initialization, deployment or lazy setup before the first insert. Ordinary inserts and queries use the stored definition.
+
+```python
+from dbreeze import Engine
+
+with Engine.open("notes-db") as db:
+    index = "notes-bm25"
+    with db.transaction() as setup:
+        setup.text_bm25_create(index, {})
+        setup.commit()
+```
+
+The default definition `{}` uses one field named `body` and the built-in analyzer. The explicit equivalent is `{"analyzer": "Unicode1"}`.
+
+### Write and search in ordinary transactions
+
+Run the following program after the setup program, in the same working directory. Opening the engine again demonstrates persistence. In a long-running application, keep the engine open and reuse it.
+
+```python
+from dbreeze import Engine
+
+with Engine.open("notes-db") as db:
+    index = "notes-bm25"
+    with db.transaction() as tx:
+        tx.text_bm25_insert(index, {
+            "id": 7, "text": {"body": "Café in München"}
+        })
+        tx.commit()
+    with db.transaction() as read:
+        result = read.text_bm25_search(index, text="MÜNCHEN")
+        assert result["items"][0]["id"] == 7
+```
+
+- Calling Create again with the same definition validates the existing index. It keeps documents, pending work and the index revision. Calling it once per application startup is convenient on disk, but optional. Avoid calling it in the write loop because validation still reserves the table for writing.
+- A disk index survives closing and reopening the engine. A new in-memory engine starts empty. Create the index again after discarding its table or starting a new in-memory database.
+- A first insert into an uninitialized index fails with IndexNotReady. Creating and inserting in one transaction is also valid when initial data and the profile must commit together. Rolling that transaction back leaves the index uninitialized.
+- A different field order, weight, analyzer or vector profile raises SchemaMismatch. Roll back the failed write. Use a fresh name and import from the original application rows to change a profile. Do not mix WABI, ordinary rows and ranked documents in one table.
+
+### How Unicode1 creates searchable terms
+
+BM25 ranks documents by the terms they contain. A tokenizer turns a field or query into an ordered sequence of terms. For “pump seal pump”, the term pump occurs twice. Those repetitions affect term frequency and document length. The query uses the same analysis so that a word entered at search time can match an indexed term.
+
+Unicode1 is built in and selected by default. It requires no language pack, dictionary, plug-in or operating-system locale setting. Both engines use the same Unicode 17.0 character and case tables. The Python connector calls the Rust implementation. Supply the document key "text" and query argument text=. Use `dbreeze.tokenize` to inspect the exact output.
+
+```python
+from dbreeze import tokenize
+print(" / ".join(tokenize("MÜNCHEN Straße Café C‑02")))
+```
+
+A letter or a decimal digit starts a term. Combining marks stay with their base. A single dot, underscore or supported hyphen between groups stays inside a term. Other punctuation separates terms. There is no minimum word length beyond one base character.
+
+The analyzer uses canonical normalization (NFC), full locale-independent Unicode case folding and NFC again. It maps U+2010, U+2011, U+2013 and U+2212 to the ASCII hyphen. Canonically equivalent spellings match. Accents remain significant. In particular café and cafe are distinct, as are ё and е.
+
+| Input | Tokens in order |
+|---|---|
+| `MÜNCHEN Straße STRASSE` | `münchen, strasse, strasse` |
+| `français CAFÉ cafe` | `français, café, cafe` |
+| `Ёлка елка Київ` | `ёлка, елка, київ` |
+| `C‑02 v1.2 a_b A--3` | `c-02, v1.2, a_b, a, 3` |
+| `Σςσ ١٢٣ हिन्दी` | `σσσ, ١٢٣, हिन्दी` |
+| `東京 北京大学` | `東京, 北京大学` |
+
+Unicode1 recognizes characters across scripts. It does not infer a language, remove stop words, stem inflections or split compounds. Pump and pumps remain different terms. A continuous run such as 北京大学 stays one term. A query for 北京 alone does not match it. Use application tokens when word boundaries depend on a dictionary or a model.
+
+### Supply a custom tokenizer
+
+Choose PretokenizedV1 to own the rules. Implement a function in the application and call it for both documents and queries. The application supplies arrays of complete, nonempty tokens. DBreeze preserves case, punctuation, order and repeated occurrences in documents. It does not call your function or store its code. Select `{"analyzer": "PretokenizedV1"}` when creating the table. Use the document key "fields" and query argument tokens=. Omit the raw text inputs in this mode.
+
+The example splits on ASCII spaces, keeps C++ intact and splits one known Chinese compound using a small dictionary rule. Its document has four tokens, including C++ twice. The query requires both C++ and 北京. Lowercase c++ would be a different token.
+
+```python
+from dbreeze import Engine
+
+
+def terms(text):
+    out = []
+    for word in text.split(" "):
+        if word == "北京大学":
+            out.extend(["北京", "大学"])
+        elif word:
+            out.append(word)
+    return out
+
+
+with Engine.open("notes-db") as db:
+    index = "courses-v1"
+    with db.transaction() as setup:
+        setup.text_bm25_create(index, {"analyzer": "PretokenizedV1"})
+        setup.commit()
+
+    with db.transaction() as tx:
+        tx.text_bm25_insert(index, {
+            "id": 9, "fields": {"body": terms("C++ 北京大学 C++")}
+        })
+        tx.commit()
+
+    with db.transaction() as read:
+        hits = read.text_bm25_search(
+            index, tokens=terms("C++ 北京"), all=True
+        )
+        assert hits["items"][0]["id"] == 9
+```
+
+Use the same tokenizer and version in every writing or querying client. DBreeze can validate the stored mode, but cannot detect changes in an external dictionary. Version the table name and rebuild from source when your rules change. A maintenance rebuild only has the indexed tokens.
+
+### Weight fields and combine text with vectors
+
+Use `weight` and `b` per field for BM25F. The defaults are 1 and 0.75. The saturation parameter `k1` defaults to 1.2. The default IDF profile is `Positive`. Use stable nonnegative integer IDs up to 2**63 - 1. With `all=True`, every distinct query term must match.
+
+For a reproducible example, run this script in a new directory. The titles table contains the lookup projection only. Keep the complete source elsewhere if you need to change the profile.
+
+```python
+from time import monotonic, sleep
+from dbreeze import Engine
+
+index = "manuals-bm25"
+schema = {
+    "fields": [{"name": "title", "weight": 4.0}, {"name": "body"}],
+    "metadata": {"live": "Boolean"},
+    "dimension": 2, "space": "demo",
+}
+
+
+def manual(i, title, body, live, vector):
+    return {
+        "id": i, "text": {"title": title, "body": body},
+        "meta": {"live": live}, "vector": vector, "space": "demo",
+    }
+
+
+docs = [
+    manual(101, "Pump seal", "Repair kit", True, [0.8, 0.6]),
+    manual(102, "Motor care", "Pump guide", True, [1.0, 0.0]),
+    manual(103, "Pump parts", "Pump draft", False, [1.0, 0.0]),
+]
+with Engine.open("manuals-db") as db:
+    with db.transaction() as setup:
+        setup.text_bm25_create(index, schema)
+        setup.commit()
+
+    with db.transaction() as tx:
+        tx.synchronize_tables("titles", index)
+        for doc in docs:
+            tx.insert("titles", doc["id"], doc["text"]["title"])
+        tx.text_bm25_insert_batch(index, docs)
+        tx.commit()
+
+    q = dict(
+        text="pump", vector=[1.0, 0.0], space="demo",
+        filter={"eq": {"live": True}},
+        text_weight=2.0, explain=True, limit=2,
+    )
+    with db.transaction() as tx:
+        text = tx.text_bm25_search(index, **q)
+        vector = tx.text_vector_search(index, **q)
+        fused = tx.text_hybrid_rrf_search(index, **q)
+        for hit in fused["items"]:
+            i = hit["id"]
+            title = tx.select("titles", i, value_type=str).value
+            print(i, title, round(hit["score"], 6))
+        assert text["items"][0]["id"] == 101
+        assert vector["items"][0]["id"] == 102
+        assert [h["id"] for h in fused["items"]] == [101, 102]
+
+    with db.transaction() as tx:
+        tx.synchronize_tables("titles", index)
+        edit = manual(102, "Drive care", "Pump guide", True, [1, 0])
+        tx.insert("titles", 102, "Drive care")
+        tx.text_bm25_insert(index, edit, deferred_indexing=True)
+        tx.remove_key("titles", 103)
+        tx.text_bm25_remove(index, 103, deferred_indexing=True)
+        tx.commit()
+
+    until = monotonic() + 15
+    while True:
+        with db.transaction() as tx:
+            if tx.text_bm25_pending(index) == 0:
+                break
+        if monotonic() >= until:
+            raise TimeoutError("Index still has pending edits")
+        sleep(0.02)
+
+    with db.transaction() as tx:
+        assert tx.text_bm25_verify_summary(index)["count"] == 2
+```
+
+The title match wins text rank one. The exact vector match wins vector rank one. The filter excludes draft 103. RRF gives 101 the higher score because `2/61 + 1/62` exceeds `2/62 + 1/61`. Each channel adds its weight divided by `c + rank`, starting at rank 1. A missing ID contributes zero. Defaults are `c=60`, two weights of 1, `text_window=50`, `vector_window=50` and `limit=10`. For external ranked lists call `fuse_rrf([{"ids": [101, 102]}, {"ids": [102]}])` from `dbreeze`.
+
+## Queries, filtering and vector recall
+
+- The result is a dictionary. Read `items`, `revision`, `candidates`, `approximate`, `partial` and `reason`. With `explain=True` each hit can include an explanation. Hybrid results expose `lexical` and `vector` rankings. Resolve IDs against the application table. Handle a missing row when the index is catching up.
+- Declare metadata as `Keyword`, `Boolean` or `Int64`. Apply filters before ranking. Example with declared fields `filter={"one_of": {"state": ["published", "archived"]}, "ranges": {"year": {"min": 2024}}, "exists": ["author"]}`. Range bounds are inclusive unless `exclude_min` or `exclude_max` is set.
+- Set one vector dimension and embedding space per index. Supply nonzero finite vectors of that dimension and use the same space in documents and queries. The default compares exact cosine similarity.
+- To build a graph, reserve the index and a fresh empty graph table, call `tx.text_bm25_rebuild(index, graph_table="manuals-graph")`, then commit. Request `hnsw=True`. The candidate budget defaults to 1,000. Keep `exact_fallback=True` unless partial results are acceptable.
+- For repeated queries use `text_bm25_search_batch`, `text_vector_search_batch` or `text_hybrid_rrf_search_batch` with a list of query dictionaries. Bound batches because Python materializes inputs and results.
+
+## Writes and maintenance
+
+- `text_bm25_insert` and `text_bm25_insert_batch` replace complete documents, including metadata and coordinates. Use `text_bm25_remove` or `text_bm25_remove_batch` for deletion. Application-table writes never update the search index automatically.
+- Default indexing is synchronous. Pass `deferred_indexing=True` to a write for background work. Validation and tokenization still happen in the calling transaction. A later synchronous update supersedes pending work for the same ID. Search sees the last indexed document until the new version is applied. Stop writers and poll with a deadline in fresh transactions before maintenance.
+- To backfill an existing application table, read a bounded page, finish the reader, convert rows to documents, write a batch and advance the checkpoint only after commit. Pause writes or reconcile inserts, changes and deletions before cutover.
+- `text_bm25_stats` returns the frequency map. `text_bm25_verify_summary` checks internal consistency without returning that map. `text_bm25_verify` also returns it. Rebuild regenerates derived data from the indexed documents. It cannot infer missing application edits. Commit `text_bm25_compact` after requesting compaction.
+- Configure `Engine.open(path, bm25_sort_buffer_size=40 * 1024 * 1024)` for the default 40 MiB per growing sort buffer. Large local sorts may use temporary files. This setting does not bound total process memory.
+- Catch `DBreezeError` outside the transaction block and inspect `code` and `operation`. Check the definition, ID, field names, metadata types and vector space first. Preserve a closed backup of the complete database before destructive maintenance.

@@ -1,0 +1,104 @@
+{
+  "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "logical_processors": 12,
+  "os": "10.0.26300",
+  "architecture": "AMD64",
+  "rustc": [
+    "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "binary: rustc",
+    "commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+    "commit-date: 2026-12-22",
+    "host: x86_64-pc-windows-msvc",
+    "release: 1.101.0",
+    "LLVM version: 23.1.8"
+  ],
+  "benchmark_checkout_commit": "77687775941efa420995b10885a16ed03df64c73",
+  "source": "dbreeze 0.117.0 from crates.io using Cargo.toml.orig and Cargo.lock",
+  "target": "x86_64-pc-windows-msvc",
+  "checkout": "working tree in Release, native Windows x64, unmodified engine under test",
+  "historical_packaged_rlib": "16c0195bec49627d343f891d360dc8eb09c05d860ad30984e2138c48ee36022c",
+  "historical_archive": "f12e35ae4fe466d38d68a2577b7bea6d9a75389cece12883960d45bc6359aa0a",
+  "source_digest_rule": "SHA-256 of sorted concatenated UTF-8 relative paths, NUL and binary SHA-256 of each file with CRLF normalized to LF",
+  "release_source": "1b52e475386bd618e0b40a322027855a24a06aec5a5a0cd82d4af10b6f867ea0",
+  "checkout_source": "a7293e9a596eb80195b6da8319f06264316a70b8debfe03006662cca7ac1b443",
+  "unchanged_files": 157,
+  "changed_files": [
+    "src/engine.rs",
+    "src/engine/indexer.rs",
+    "src/engine/net8.rs",
+    "src/engine/pinned.rs",
+    "src/lib.rs",
+    "src/transactions.rs"
+  ],
+  "new_files": [
+    "src/text_bm25/mod.rs",
+    "src/text_bm25/pages.rs",
+    "src/text_bm25/rank.rs",
+    "src/text_bm25/runs.rs",
+    "src/text_bm25/storage.rs"
+  ],
+  "sha256": {
+    "published_crate": "40dccaa6291799a7e516d8f7f6e8ba5032669bf6b25db545786398f790937363",
+    "release_rebuilt_target": "4c5aaedd766c230d857d4b7fcd2568001b66c1951eeca29b8966ff063c254cd4",
+    "release_lf_target": "a85aa9b911dd84dfc85bc990c04bfc35af092518ffe7315d54e4844008fc39e0",
+    "release_lf_native": "bd17bab7b3e2960c16f6c725e4e5a57f868449de2a85d1197ea18b72ea536a9d",
+    "checkout": "326a7b7c507a4607088c0675098cafe98f8606e90b1792b2fee28a93bf74efa5",
+    "checkout_manifest": "ca65b14ff938160a37e7966ced9f814b89b506c0b0bb52b972823aa7c1ca90a2",
+    "checkout_lock": "9081d894154f67d091153380e18707ec94b615347ca72575a3d96869b0736618",
+    "release_manifest": "20c9694d1bfd1f0477a42ce0108b967e9d8139155442b55b8a4b522b71a1cde3",
+    "release_lock": "39d94125b33b213a6b6476c8c1293077a4bc1b41fa3d1422b5f1c217a30fc7f5",
+    "first_probe": "d3798aea242a58a49e066645bf96ce09b9ef992a37984e853b88ddc8d682cd1a",
+    "current.exe": "56bc8c2550a9b94f487c419ae758cfacb69ca133d05b7c7b23514111202a2d3b",
+    "release.exe": "145af37d1f6988574255d60a7658491317b144e516635d59f6b766e69836bc2a",
+    "native.exe": "aacb758cf628a7a1e9be95e6441bc70b983c63d3df15bad929b5063b549f86d3",
+    "pristine.exe": "28af8aa22fa171c9ae02c205e7720bca55e33babec1b4c788c08f2c84c88f5bc",
+    "head.exe": "33cda715e137174abd221dd7b7706d74c393b51e909c529a7eb8e7301fd4bd6f",
+    "classic-release.exe": "bed4cdca544e5c16787845b44a352c70ef3babb6a6f0c2c47d66623a57f95d46",
+    "classic-current.exe": "cba6a02274918b12ed78b7ed0345a6616d8d3d41ffb3d3840f49846f1c2c69d1",
+    "insert-check/random_ab.py": "2db469c34ff0a966f7a958b4de2e150ce13743dea7f3cc42c15553752c739442",
+    "insert-check/random_ab.rs": "49adac2a9376d9221f857136b11c71396a15dc320644e4153e9ed5d70995df92",
+    "insert-check/random_suite.py": "22ca7f9b26fb9a4876ef639e5e5e4702f56c3bd16292392ecaf83b523a06d434",
+    "windows-148/core.rs": "5926f1d19626aec617ea63ea1f20658290566aa2d381affd1909f514a00e1a09",
+    "windows-sqlite/bench.rs": "b6a3134dbf418e971d9ac238905692260de58787c50ac641fd1cd301cc0d83ff",
+    "windows-sqlite/sqlite.rs": "57de49ca051e2aeb7730edfbcc33e976a0fd9841318bc01fa907da5cd0ce4f18",
+    "10000.bin": "b6f6bf42bf60b872ea20dcc3a739928905c11336f0b05876f7b505dbc3463f99",
+    "1000000.bin": "defbc8e3ca9fcc241ebd6e93c91d054560f15634889ae8046a55c316ffed450d"
+  },
+  "series": {
+    "paired": {
+      "start": "2026-12-29T00:16:41.614+01:00",
+      "last_start": "2026-12-29T00:17:31.964+01:00",
+      "rows": 48
+    },
+    "quiet": {
+      "start": "2026-12-29T00:26:18.625+01:00",
+      "last_start": "2026-12-29T00:27:50.697+01:00",
+      "rows": 40
+    },
+    "classic": {
+      "start": "2026-12-29T00:17:34.888+01:00",
+      "last_start": "2026-12-29T00:25:05.934+01:00",
+      "rows": 156
+    },
+    "order": {
+      "start": "2026-12-29T00:25:46.252+01:00",
+      "last_start": "2026-12-29T00:26:10.462+01:00",
+      "rows": 36
+    },
+    "primary": {
+      "start": "2026-12-29T00:11:10.113+01:00",
+      "last_start": "2026-12-29T00:11:36.118+01:00",
+      "rows": 32
+    },
+    "matched": {
+      "start": "2026-12-29T00:11:37.968+01:00",
+      "last_start": "2026-12-29T00:12:09.988+01:00",
+      "rows": 48
+    },
+    "correctness": {
+      "start": "2026-12-29T00:16:29.229+01:00",
+      "last_start": "2026-12-29T00:16:37.558+01:00",
+      "rows": 4
+    }
+  }
+}

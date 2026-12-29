@@ -1,20 +1,23 @@
-param([switch]$Prepared)
+param([switch]$Prepared, $Interop)
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
-if(!$Prepared){
+if(!$Prepared -and !$Interop){
     & ./tools/build-hooks.ps1
     cargo build --locked --offline --example interop --features crash-tests
     if($LASTEXITCODE){throw 'Remote crash probe build failed'}
 }
-$rust='.artifacts/target/debug/examples/interop.exe'
-$oracle='.artifacts/hooks-1.149.2026.1227/bin/Oracle/release/Oracle.dll'
+$rust = if ($Interop) { "$env:CARGO_TARGET_DIR/debug/examples/interop.exe" } else { '.artifacts/target/debug/examples/interop.exe' }
+$oracle = if ($Interop) { $Interop.Release.Runner } else { '.artifacts/hooks-1.149.2026.1227/bin/Oracle/release/Oracle.dll' }
 $root="$PWD/.artifacts/remote-crash/$([guid]::NewGuid())"
 Write-Output $root
 $priorHash=$env:DBREEZE_REFERENCE_SHA256
 $priorNet=$env:DBREEZE_NET_CRASH_AT
 $priorRust=$env:DBREEZE_CRASH_AT
 function Invoke-RemoteAction([string]$RuntimeName,[string]$Action,[string]$Folder,[int]$Expected=0){
-    if($RuntimeName -eq 'net'){dotnet $oracle $Action $Folder remote}else{& $rust $Action $Folder remote}
+    if ($RuntimeName -eq 'net') {
+        $runner = if ($Interop -and $Expected -eq 86) { $Interop.Hooks.Runner } else { $oracle }
+        dotnet $runner $Action $Folder remote
+    } else { & $rust $Action $Folder remote }
     if($LASTEXITCODE -ne $Expected){throw "Remote action $RuntimeName $Action $Folder exit $LASTEXITCODE expected $Expected"}
 }
 function Test-RemoteParticipant([string]$Source) {
@@ -67,7 +70,9 @@ function Test-RemoteParticipant([string]$Source) {
     }
 }
 try{
-    $env:DBREEZE_REFERENCE_SHA256=(Get-FileHash '.artifacts/hooks-1.149.2026.1227/bin/DBreeze.Net8/release/DBreeze.dll').Hash
+    $env:DBREEZE_REFERENCE_SHA256 = if ($Interop) { $Interop.Hooks.Hash } else {
+        (Get-FileHash '.artifacts/hooks-1.149.2026.1227/bin/DBreeze.Net8/release/DBreeze.dll').Hash
+    }
     $env:DBREEZE_NET_CRASH_AT=$null
     $env:DBREEZE_CRASH_AT=$null
     foreach($runtime in 'net','rust'){

@@ -14,16 +14,17 @@ use std::{
     io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
 };
-pub(crate) const INTERNAL: [&str; 4] = [
+pub(crate) const INTERNAL: [&str; 5] = [
     "_DBreezeSchema",
     "_DBreezeTranJrnl",
     "_DBreezeTextIndexer",
     "_DBreezeResources",
+    "_DBreezeBM25Indexer",
 ];
 const EXT: [&str; 3] = ["", "rol", "rhp"];
 fn filename(id: u64) -> String {
     let n = u64::MAX - id;
-    if (1..=4).contains(&n) {
+    if (1..=INTERNAL.len() as u64).contains(&n) {
         INTERNAL[n as usize - 1].to_owned()
     } else {
         id.to_string()

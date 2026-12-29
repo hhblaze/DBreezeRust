@@ -10,6 +10,10 @@ Set-Location "$PSScriptRoot/.."
 if ($Reference -ne '1.149') { Write-Output "HISTORICAL DBreeze $Reference" }
 $out = if ($Reference -eq '1.143') { "$PWD/.artifacts/oracle" } else { "$PWD/.artifacts/oracle-$Reference" }
 $properties = @("-p:DBreezeBaseline=$Reference")
+if (!$AssemblyPath -and $Reference -eq '1.149') {
+    . "$PSScriptRoot/release-package.ps1"
+    $AssemblyPath = Get-DBreezeReleaseDll -BuildRoot "$PWD/.artifacts/interop-build" -RequiredVersion 1.149.2026.1227
+}
 if ($AssemblyPath) {
     $properties += "-p:DBreezeAssemblyReference=$((Resolve-Path -LiteralPath $AssemblyPath).Path)"
 }

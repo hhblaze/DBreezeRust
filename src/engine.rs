@@ -113,7 +113,45 @@ impl Default for VectorLayerConfiguration {
         Self { dense: 1000 }
     }
 }
+/// Per-engine BM25 settings layered over an existing configuration.
+/// Keeping the settings separate preserves both public configuration struct literals.
+#[derive(Clone, Debug)]
+#[must_use]
+pub struct WithBM25<C> {
+    config: C,
+    sort_buffer_size: usize,
+}
+
+impl WithBM25<Configuration> {
+    /// Open with the configured BM25 threshold and default read caches.
+    pub fn open(self) -> Result<DBreezeEngine> {
+        self.open_with_cache(Default::default())
+    }
+
+    /// The BM25 threshold is independent of page and node cache capacity.
+    pub fn open_with_cache(self, options: crate::CacheOptions) -> Result<DBreezeEngine> {
+        DBreezeEngine::initialize_bound(
+            self.config,
+            options,
+            &EngineStatus::pending(),
+            None,
+            &[],
+            pinned::Open::Normal,
+            self.sort_buffer_size,
+        )
+    }
+}
+
 impl Configuration {
+    /// Set a positive byte threshold for each local BM25 sorting buffer.
+    /// Call `.open()?` on the result. The default is 40 MiB.
+    pub fn with_bm25_sort_buffer_size(self, bytes: usize) -> WithBM25<Self> {
+        WithBM25 {
+            config: self,
+            sort_buffer_size: bytes,
+        }
+    }
+
     /// DBreezeConfiguration() defaults to disk, an empty path and an
     /// inactive backup. Supply a directory before opening a disk engine.
     /// Configuration::default() remains the in-memory Rust default.
@@ -317,6 +355,7 @@ impl TableRoute {
 }
 pub(crate) struct State {
     pub config: Configuration,
+    pub(crate) bm25_sort_buffer_size: usize,
     working_directory: PathBuf,
     memory_only: bool,
     // A disk path could be reinterpreted as a server name by 1.143.
@@ -632,6 +671,14 @@ impl State {
                 memory_override: false,
             })
         }
+    }
+    pub(crate) fn bm25_folder(&self, name: &str) -> Result<Option<PathBuf>> {
+        let route = self.route(name)?;
+        Ok(if route.mode() == StorageMode::Disk {
+            route.folder
+        } else {
+            None
+        })
     }
     pub(crate) fn table_mode(&self, name: &str) -> Result<StorageMode> {
         Ok(self.route(name)?.mode())
@@ -1072,6 +1119,7 @@ impl DBreezeEngine {
             None,
             &[],
             pinned::Open::Registered,
+            crate::text_bm25::DEFAULT_SORT_BUFFER_SIZE,
         )
     }
     /// Open with engine-wide limits on disk and remote read caches.
@@ -1096,6 +1144,7 @@ impl DBreezeEngine {
             None,
             tables,
             pinned::Open::Normal,
+            crate::text_bm25::DEFAULT_SORT_BUFFER_SIZE,
         )
     }
     pub(crate) fn initialize(
@@ -1103,7 +1152,15 @@ impl DBreezeEngine {
         options: crate::CacheOptions,
         status: &EngineStatus,
     ) -> Result<Self> {
-        Self::initialize_bound(config, options, status, None, &[], pinned::Open::Normal)
+        Self::initialize_bound(
+            config,
+            options,
+            status,
+            None,
+            &[],
+            pinned::Open::Normal,
+            crate::text_bm25::DEFAULT_SORT_BUFFER_SIZE,
+        )
     }
     fn initialize_bound(
         mut config: Configuration,
@@ -1112,7 +1169,14 @@ impl DBreezeEngine {
         shared_net8: Option<net8::Binding>,
         text_queue_replay: &[&str],
         opening: pinned::Open<'_>,
+        bm25_sort_buffer_size: usize,
     ) -> Result<Self> {
+        if bm25_sort_buffer_size == 0 {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "BM25 sort buffer size must be positive",
+            ));
+        }
         let require_registered = !matches!(opening, pinned::Open::Normal);
         let cache = Arc::new(crate::cache::Cache::new(options)?);
         let replay_folder = config
@@ -1164,13 +1228,14 @@ impl DBreezeEngine {
                 pins.verify_tables(&config, &schema)?;
             }
             let aux = placement::Auxiliary::inspect(config.database_folder())?;
-            if pins
-                .as_ref()
-                .is_some_and(|p| !p.system(indexer::NAME).is_empty())
+            if let Some(pins) = pins.as_ref()
+                && !pins.system(indexer::NAME).is_empty()
             {
                 check(
                     aux.queue == placement::Mode::Existing
-                        && aux.resources == placement::Mode::Existing,
+                        && aux.resources == placement::Mode::Existing
+                        && (aux.bm25 == placement::Mode::Existing
+                            || pins.system(indexer::BM25_NAME).is_empty()),
                     "missing pinned auxiliary files",
                 )?;
             }
@@ -1186,6 +1251,7 @@ impl DBreezeEngine {
             disk.recycle_registered_undo()?;
         }
         let mut s = State {
+            bm25_sort_buffer_size,
             schema,
             working_directory,
             memory_only,
@@ -1230,6 +1296,7 @@ impl DBreezeEngine {
             queue = system;
             Ok(table)
         })?;
+        s.open_bm25_queue(auxiliary.bm25)?;
         if require_registered {
             s.resources = resources::open(auxiliary.resources.open(
                 &s.config,

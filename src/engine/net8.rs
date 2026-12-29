@@ -213,11 +213,33 @@ impl Net8Configuration {
         Ok(settings)
     }
 
+    /// Open a snapshot with a custom BM25 sort threshold in bytes.
+    pub fn with_bm25_sort_buffer_size(self, bytes: usize) -> super::WithBM25<Self> {
+        super::WithBM25 {
+            config: self,
+            sort_buffer_size: bytes,
+        }
+    }
+
     pub(crate) fn initialize(
         &self,
         lazy: bool,
         status: &EngineStatus,
         shared: Option<Arc<RwLock<Self>>>,
+    ) -> Result<DBreezeEngine> {
+        self.initialize_with_bm25(
+            lazy,
+            status,
+            shared,
+            crate::text_bm25::DEFAULT_SORT_BUFFER_SIZE,
+        )
+    }
+    fn initialize_with_bm25(
+        &self,
+        lazy: bool,
+        status: &EngineStatus,
+        shared: Option<Arc<RwLock<Self>>>,
+        bm25_sort_buffer_size: usize,
     ) -> Result<DBreezeEngine> {
         let mut settings = self.snapshot(lazy)?;
         // Keep a null reference distinct from the ordinary text defaults.
@@ -240,10 +262,23 @@ impl Net8Configuration {
             binding,
             &[],
             super::pinned::Open::Normal,
+            bm25_sort_buffer_size,
         )
         .map_err(init_error)?;
         engine.resources_net8()?;
         Ok(engine)
+    }
+}
+
+impl super::WithBM25<Net8Configuration> {
+    /// Open using the CLR configuration snapshot and the selected threshold.
+    pub fn open(self) -> Result<DBreezeEngine> {
+        self.config.initialize_with_bm25(
+            false,
+            &EngineStatus::pending(),
+            None,
+            self.sort_buffer_size,
+        )
     }
 }
 

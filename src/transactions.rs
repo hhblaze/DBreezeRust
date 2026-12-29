@@ -219,6 +219,7 @@ pub struct Transaction<'a> {
     pub(crate) pending_text: BTreeMap<String, crate::text_search::TextEdits>,
     pub(crate) text_blocks: crate::text_search::BlockReader,
     pub(crate) text_update_incomplete: bool,
+    pub(crate) bm25: Option<Box<crate::text_bm25::Pending>>,
     sorter_limit: i32,
     pending: BTreeMap<String, BTreeMap<Vec<u8>, Pending>>,
     writes: BTreeMap<String, Arc<Draft>>,
@@ -308,6 +309,7 @@ impl<'a> Transaction<'a> {
             pending_text: Default::default(),
             text_blocks: Default::default(),
             text_update_incomplete: false,
+            bm25: None,
             sorter_limit: RandomKeySorter::DEFAULT_LIMIT,
             pending: BTreeMap::new(),
             writes: BTreeMap::new(),
@@ -367,6 +369,13 @@ impl<'a> Transaction<'a> {
         // The separate explicit session lock lasts until Drop.
         self.engine.release(false);
     }
+    // Reserve before looking up the original document. Opening a mutable
+    // draft here would turn even an unchanged replacement into a write.
+    pub(crate) fn reserve_bm25(&mut self, name: &str) -> Result<()> {
+        valid(name)?;
+        drop(self.reserve_write(name)?);
+        Ok(())
+    }
     fn reserve_write(
         &mut self,
         name: &str,
@@ -398,6 +407,7 @@ impl<'a> Transaction<'a> {
 
     fn ready_for_restore(&mut self, name: &str) -> Result<()> {
         valid(name)?;
+        self.require_bm25_idle(name)?;
         // Opening the writer alone is not TableIsModified. Inspect the
         // participant under its draft lock before discarding any handles.
         if self.writes.get(name).is_some_and(|draft| draft.modified())
@@ -555,6 +565,7 @@ impl<'a> Transaction<'a> {
         self.discard_writes(false);
     }
     fn discard_writes(&mut self, net8: bool) {
+        self.bm25 = None;
         self.text_blocks.clear();
         self.text_update_incomplete = false;
         self.disposed_dirty_donor = None;
@@ -592,6 +603,13 @@ impl<'a> Transaction<'a> {
         self.ensure_text_update_complete()?;
         self.net8_vectors.ensure_usable()?;
         self.check_disposed_donor(true)?;
+        let mut bm25_tasks = Vec::new();
+        if let Some(pending) = self.bm25.take()
+            && let Err(error) = crate::text_bm25::prepare(self, *pending, &mut bm25_tasks)
+        {
+            self.rollback();
+            return Err(error);
+        }
         if let Err(error) = self
             .flush_retained_graphs()
             .and_then(|()| self.flush_net8_graphs())
@@ -603,6 +621,10 @@ impl<'a> Transaction<'a> {
         // Only an explicit rollback may make this transaction reusable.
         self.text_update_incomplete = !self.pending_text.is_empty();
         let tasks = self.apply_pending_text()?;
+        if bm25_tasks.iter().any(|name| tasks.contains_key(name)) {
+            self.rollback();
+            return Err(crate::invalid("WABI and BM25 require separate tables"));
+        }
         self.text_update_incomplete = false;
         let state = self.engine.lock()?;
         self.unregister_drafts();
@@ -610,7 +632,7 @@ impl<'a> Transaction<'a> {
             .into_iter()
             .map(|(name, draft)| (name, draft.for_commit()))
             .collect();
-        if let Err(error) = self.engine.publish(state, drafts, &tasks) {
+        if let Err(error) = self.engine.publish(state, drafts, &tasks, bm25_tasks) {
             self.rollback();
             return Err(error);
         }
@@ -888,6 +910,7 @@ impl<'a> Transaction<'a> {
     }
     /// Logical clear. Rolling back restores the previous rows.
     pub fn remove_all_keys(&mut self, name: &str) -> Result<()> {
+        self.require_bm25_idle(name)?;
         self.require_text_idle(name)?;
         self.draft(name)?;
         // A competing writer could have enqueued work while we waited.
@@ -902,6 +925,7 @@ impl<'a> Transaction<'a> {
     /// A concurrent reader of this table prevents recreation.
     pub fn remove_all_keys_with_recreation(&mut self, name: &str) -> Result<()> {
         use crate::exceptions::{DBreezeErrorCode as Code, DBreezeException};
+        self.require_bm25_idle(name)?;
         self.require_text_idle(name)?;
         let mut state = self.reserve_write(name)?;
         state.require_index_idle(name)?;

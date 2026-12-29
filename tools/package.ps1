@@ -15,6 +15,9 @@ foreach ($target in $targets){
     if($LASTEXITCODE){throw "Compilation failed $target"}
     foreach ($lib in $libs){
         foreach($file in $lib.filenames){
+            if ($lib.target.name -eq 'serde_derive' -and $file.EndsWith('.dll')) {
+                Copy-Item -LiteralPath $file -Destination "$p/deps"
+            }
             if($file.EndsWith('.rlib') -and [IO.Path]::GetFullPath($file).StartsWith("$PWD\.artifacts\target\$target\release\",[StringComparison]::OrdinalIgnoreCase)){
                 if($lib.target.name -eq 'dbreeze'){Copy-Item $file "$p/libdbreeze.rlib"}else{Copy-Item $file "$p/deps"}
             }

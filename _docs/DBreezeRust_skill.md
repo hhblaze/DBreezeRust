@@ -1,14 +1,11 @@
-# DBreezeRust for LLM agents (0.117.0 preview)
+# DBreezeRust for LLM agents
 
-Use the Rust 2024 crate `dbreeze`. The current reference is DBreeze.Net8
-1.149.2026.1227. Compatibility checks are in progress. Work on a copy, retain an offline
-backup, and never let two engines access one database concurrently. Keep the
-same codecs and vector component type across all applications.
-
-The Rust engine runs without .NET. The minimum file exchange target is
-DBreeze.Net8 1.144. Use the pinned 1.149 build for current behavior. Earlier version numbers
-below identify the origin of a rule or a historical test. Keep explicit
-replay modes on disposable test databases.
+Use the Rust 2024 crate `dbreeze` 0.118.0. It runs without a .NET runtime.
+Keep one engine per directory, close it before handing the database to another
+process, and use matching table placement, codecs and vector component types.
+For ranked search use DBreeze .NET 1.150 or a matching DBreezeRust client.
+For ordinary tables the minimum file exchange target is DBreeze.Net8 1.144.
+Use [ranked search](#ranked-text-and-hybrid-search) for BM25F and RRF.
 
 [Quick start](#quick-start) · [API map](#transaction-and-scheme-api-map) ·
 [Locking](#reservations-and-visibility) · [Ranges](#ordered-reads) ·
@@ -4497,6 +4494,259 @@ fn main() -> Result<()> {
     tx.commit()
 }
 ```
+
+## Ranked text and hybrid search
+
+Use a separate search table for each profile. Keep existing WABI indexes intact. Add the dbreeze crate to a Rust 2024 application. The text_bm25 module ships in the same crate. Import Analyzer from dbreeze::text_bm25 when selecting a profile explicitly.
+
+### Create or validate an index at startup
+
+`text_bm25_create` establishes the definition. `text_bm25_insert` replaces one document. Each dedicated search table stores its own profile. One successful creation and commit is enough for the lifetime of that index. The engine can open before you decide to use search. Create during initialization, deployment or lazy setup before the first insert. Ordinary inserts and queries use the stored definition.
+
+```rust,no_run
+use dbreeze::{DBreezeEngine, Result};
+use dbreeze::text_bm25::Definition;
+
+fn main() -> Result<()> {
+    let db = DBreezeEngine::open("notes-db")?;
+    let index = "notes-bm25";
+    {
+        let mut setup = db.get_transaction()?;
+        setup.text_bm25_create(index, &Definition::default())?;
+        setup.commit()?;
+    }
+    Ok(())
+}
+```
+
+The default definition `Definition::default()` uses one field named `body` and the built-in analyzer. The explicit equivalent is `Definition { analyzer: Analyzer::Unicode1, ..Default::default() }`.
+
+### Write and search in ordinary transactions
+
+Run the following program after the setup program, in the same working directory. Opening the engine again demonstrates persistence. In a long-running application, keep the engine open and reuse it.
+
+```rust,no_run
+use dbreeze::{DBreezeEngine, Result};
+use dbreeze::text_bm25::{Document, Query};
+
+fn main() -> Result<()> {
+    let db = DBreezeEngine::open("notes-db")?;
+    let index = "notes-bm25";
+    {
+        let mut tx = db.get_transaction()?;
+        tx.text_bm25_insert(index, Document {
+            id: 7,
+            text: [("body".into(), "Café in München".into())].into(),
+            ..Default::default()
+        })?;
+        tx.commit()?;
+    }
+    let read = db.get_transaction()?;
+    let q = Query { text: "MÜNCHEN".into(), ..Default::default() };
+    assert_eq!(read.text_bm25_search(index, &q)?.items[0].id, 7);
+    Ok(())
+}
+```
+
+- Calling Create again with the same definition validates the existing index. It keeps documents, pending work and the index revision. Calling it once per application startup is convenient on disk, but optional. Avoid calling it in the write loop because validation still reserves the table for writing.
+- A disk index survives closing and reopening the engine. A new in-memory engine starts empty. Create the index again after discarding its table or starting a new in-memory database.
+- A first insert into an uninitialized index fails with IndexNotReady. Creating and inserting in one transaction is also valid when initial data and the profile must commit together. Rolling that transaction back leaves the index uninitialized.
+- A different field order, weight, analyzer or vector profile raises SchemaMismatch. Roll back the failed write. Use a fresh name and import from the original application rows to change a profile. Do not mix WABI, ordinary rows and ranked documents in one table.
+
+### How Unicode1 creates searchable terms
+
+BM25 ranks documents by the terms they contain. A tokenizer turns a field or query into an ordered sequence of terms. For “pump seal pump”, the term pump occurs twice. Those repetitions affect term frequency and document length. The query uses the same analysis so that a word entered at search time can match an indexed term.
+
+Unicode1 is built in and selected by default. It requires no language pack, dictionary, plug-in or operating-system locale setting. Both engines use the same Unicode 17.0 character and case tables. The Python connector calls the Rust implementation. Supply Document.text and Query.text. Use `dbreeze::text_bm25::tokenize` to inspect the exact output.
+
+```rust,no_run
+let terms = dbreeze::text_bm25::tokenize("MÜNCHEN Straße Café C‑02");
+println!("{}", terms.join(" / "));
+```
+
+A letter or a decimal digit starts a term. Combining marks stay with their base. A single dot, underscore or supported hyphen between groups stays inside a term. Other punctuation separates terms. There is no minimum word length beyond one base character.
+
+The analyzer uses canonical normalization (NFC), full locale-independent Unicode case folding and NFC again. It maps U+2010, U+2011, U+2013 and U+2212 to the ASCII hyphen. Canonically equivalent spellings match. Accents remain significant. In particular café and cafe are distinct, as are ё and е.
+
+| Input | Tokens in order |
+|---|---|
+| `MÜNCHEN Straße STRASSE` | `münchen, strasse, strasse` |
+| `français CAFÉ cafe` | `français, café, cafe` |
+| `Ёлка елка Київ` | `ёлка, елка, київ` |
+| `C‑02 v1.2 a_b A--3` | `c-02, v1.2, a_b, a, 3` |
+| `Σςσ ١٢٣ हिन्दी` | `σσσ, ١٢٣, हिन्दी` |
+| `東京 北京大学` | `東京, 北京大学` |
+
+Unicode1 recognizes characters across scripts. It does not infer a language, remove stop words, stem inflections or split compounds. Pump and pumps remain different terms. A continuous run such as 北京大学 stays one term. A query for 北京 alone does not match it. Use application tokens when word boundaries depend on a dictionary or a model.
+
+### Supply a custom tokenizer
+
+Choose PretokenizedV1 to own the rules. Implement a function in the application and call it for both documents and queries. The application supplies arrays of complete, nonempty tokens. DBreeze preserves case, punctuation, order and repeated occurrences in documents. It does not call your function or store its code. Select `analyzer: Analyzer::PretokenizedV1` when creating the table. Use Document.fields and Query.tokens. Omit the raw text inputs in this mode.
+
+The example splits on ASCII spaces, keeps C++ intact and splits one known Chinese compound using a small dictionary rule. Its document has four tokens, including C++ twice. The query requires both C++ and 北京. Lowercase c++ would be a different token.
+
+```rust,no_run
+use dbreeze::{DBreezeEngine, Result};
+use dbreeze::text_bm25::{Analyzer, Definition, Document, Query};
+
+fn terms(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for word in text.split(' ').filter(|s| !s.is_empty()) {
+        if word == "北京大学" {
+            out.extend(["北京".to_owned(), "大学".to_owned()]);
+        } else {
+            out.push(word.to_owned());
+        }
+    }
+    out
+}
+
+fn main() -> Result<()> {
+    let db = DBreezeEngine::open("notes-db")?;
+    let index = "courses-v1";
+    {
+        let mut setup = db.get_transaction()?;
+        setup.text_bm25_create(index, &Definition {
+            analyzer: Analyzer::PretokenizedV1,
+            ..Default::default()
+        })?;
+        setup.commit()?;
+    }
+    {
+        let mut tx = db.get_transaction()?;
+        tx.text_bm25_insert(index, Document {
+            id: 9,
+            fields: [("body".into(), terms("C++ 北京大学 C++"))].into(),
+            ..Default::default()
+        })?;
+        tx.commit()?;
+    }
+    let read = db.get_transaction()?;
+    let q = Query {
+        tokens: terms("C++ 北京"), all: true, ..Default::default()
+    };
+    assert_eq!(read.text_bm25_search(index, &q)?.items[0].id, 9);
+    Ok(())
+}
+```
+
+Use the same tokenizer and version in every writing or querying client. DBreeze can validate the stored mode, but cannot detect changes in an external dictionary. Version the table name and rebuild from source when your rules change. A maintenance rebuild only has the indexed tokens.
+
+### Weight fields and combine text with vectors
+
+Define multiple ordered `Field` values for BM25F. The defaults are `weight = 1.0`, `b = 0.75`, `k1 = 1.2`, and `Idf::Positive`. A field weight scales normalized term frequency before saturation. `Idf::Fts5Compat` selects the alternative IDF formula.
+
+Run the following program in a fresh directory. It stores a title projection for lookup. Keep all original inputs elsewhere for recovery or changing the profile.
+
+```rust,no_run
+use dbreeze::{DBreezeEngine, Result};
+use dbreeze::text_bm25::{Definition, Document, Field, Filter};
+use dbreeze::text_bm25::{Kind, Query};
+
+fn manual(id: i64, title: &str, body: &str,
+          live: bool, v: [f64; 2]) -> Document {
+    Document {
+        id,
+        text: [("title".into(), title.into()),
+               ("body".into(), body.into())].into(),
+        meta: [("live".into(), live.into())].into(),
+        vector: Some(v.into()),
+        space: "demo".into(),
+        ..Default::default()
+    }
+}
+
+fn main() -> Result<()> {
+    let db = DBreezeEngine::open("manuals-db")?;
+    let index = "manuals-bm25";
+    let schema = Definition {
+        fields: vec![
+            Field { name: "title".into(), weight: 4.0,
+                    ..Default::default() },
+            Field::default(),
+        ],
+        metadata: [("live".into(), Kind::Boolean)].into(),
+        dimension: 2,
+        space: "demo".into(),
+        ..Default::default()
+    };
+    {
+        let mut setup = db.get_transaction()?;
+        setup.text_bm25_create(index, &schema)?;
+        setup.commit()?;
+    }
+    let docs = [
+        manual(101, "Pump seal", "Repair kit", true, [0.8, 0.6]),
+        manual(102, "Motor care", "Pump guide", true, [1., 0.]),
+        manual(103, "Pump parts", "Pump draft", false, [1., 0.]),
+    ];
+    {
+        let mut tx = db.get_transaction()?;
+        tx.synchronize_tables(&["titles", index])?;
+        for doc in &docs {
+            tx.insert("titles", doc.id, doc.text["title"].as_str())?;
+        }
+        tx.text_bm25_insert_batch(index, docs)?;
+        tx.commit()?;
+    }
+
+    let q = Query {
+        text: "pump".into(),
+        vector: vec![1., 0.],
+        space: "demo".into(),
+        filter: Filter {
+            eq: [("live".into(), true.into())].into(),
+            ..Default::default()
+        },
+        text_weight: 2.0,
+        explain: true,
+        limit: 2,
+        ..Default::default()
+    };
+    {
+        let tx = db.get_transaction()?;
+        let text = tx.text_bm25_search(index, &q)?;
+        let vector = tx.text_vector_search(index, &q)?;
+        let fused = tx.text_hybrid_rrf_search(index, &q)?;
+        for hit in &fused.items {
+            let row = tx.select::<i64, String>("titles", hit.id)?;
+            let title = row.value()?.unwrap_or_default();
+            println!("{} {title} {:.6}", hit.id, hit.score);
+        }
+        assert_eq!(text.items[0].id, 101);
+        assert_eq!(vector.items[0].id, 102);
+        assert!(fused.items.iter().map(|h| h.id).eq([101, 102]));
+    }
+
+    {
+        let mut tx = db.get_transaction()?;
+        tx.synchronize_tables(&["titles", index])?;
+        let edit = manual(102, "Drive care", "Pump guide",
+                          true, [1., 0.]);
+        tx.insert("titles", edit.id, "Drive care")?;
+        tx.text_bm25_insert_deferred(index, edit)?;
+        tx.remove_key("titles", 103_i64)?;
+        tx.text_bm25_remove_deferred(index, 103)?;
+        tx.commit()?;
+    }
+    db.wait_for_text_indexing()?;
+    let tx = db.get_transaction()?;
+    assert_eq!(tx.text_bm25_pending(index)?, 0);
+    assert_eq!(tx.text_bm25_verify_summary(index)?.count, 2);
+    Ok(())
+}
+```
+
+The Boolean filter excludes 103 before ranking. The title weight puts 101 first for the lexical query. Exact cosine puts 102 first for the vector. The hybrid result starts with 101 because `2/61 + 1/62` exceeds `2/62 + 1/61`.
+
+- Call `text_bm25_create` with an identical definition to validate the table. Use a new table and reimport to change its profile. IDs are nonnegative `i64`. Inserts replace entire documents, including vectors and metadata. To remove several IDs use `text_bm25_remove_batch(index, &[101, 102])?`. Both batch operations have a `_deferred` variant.
+- For raw `text`, use the default `Analyzer::Unicode1` and inspect tokens with `tokenize`. With `Analyzer::PretokenizedV1` set `Document.fields` and `Query.tokens`. Keep repetitions. Set `all: true` to require all terms. Use `Kind::Keyword`, `Boolean` or `Int64` metadata and combine `eq`, `one_of`, `exists` and integer `ranges`.
+- Supply nonzero finite coordinates matching `dimension` and `space`. `text_hybrid_rrf_search` merges ranks using `weight / (c + rank)` from rank one. Missing IDs contribute zero. Both windows default to 50, final limit to 10 and `c` to 60. Inspect `lexical`, `vector`, `revision`, `approximate`, `partial` and `reason`. External lists can use `fuse_rrf`.
+- Synchronous writes are the default. Deferred writes publish in groups, leaving the last indexed document visible until processed. The last edit for each ID wins. Release the writer before calling `wait_for_text_indexing`, which waits for engine-wide work. For a deadline poll `text_bm25_pending` in fresh transactions. Handle errors before retrying with `resume_text_indexing`.
+- To backfill a frozen source, scan with `Scan::default().committed().pin_snapshot().eager()`, use `.take(1000)`, collect owned documents, close the reader, and commit a batch. Resume with `scan.start(last_id, false)?` after success. Reconcile source changes and deletions before switching queries.
+- For HNSW, reserve the index and an empty graph in the same transaction, call `text_bm25_rebuild(index, Some("manuals-graph"))?` and commit. Then set `hnsw: true`. `candidate_budget` defaults to 1,000. Keep `exact_fallback` enabled unless partial results are acceptable. For exact cosine leave `hnsw` off.
+- Use `text_bm25_stats` for stored statistics. `text_bm25_verify` returns the full frequency map and `text_bm25_verify_summary` avoids returning that map. `text_bm25_rebuild(index, None)` reconstructs derived data from indexed documents. Compare with the application source separately. Commit maintenance writes including `text_bm25_compact`.
+- Set `Configuration::with_bm25_sort_buffer_size(bytes)` before opening. The default 40 MiB applies separately to each growing sort buffer. Large local disk drafts can spill to temporary files. Bound input batches to control other allocations.
 
 ## Text and vectors
 

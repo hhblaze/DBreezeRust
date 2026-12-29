@@ -4,7 +4,7 @@ members = ["."]
 
 [package]
 name = "dbreeze"
-version = "0.117.0"
+version = "0.118.0"
 edition = "2024"
 rust-version = "1.89"
 description = "Native Rust storage engine for DBreeze databases"
@@ -35,7 +35,9 @@ zlib-rs = {version = "0.6.9", default-features = false, features = ["std"]}
 getrandom = "0.2.17"
 memchr = "2.8.4"
 roxmltree = {version = "0.21.3", default-features = false, features = ["std", "positions"]}
-serde = "1.0.228"
+serde = {version = "1.0.228", features = ["derive"]}
+# Unicode1 uses canonical composition on its pinned Unicode 17 repertoire.
+unicode-normalization = "=0.1.26"
 serde_json = {version = "1.0.149", features = ["float_roundtrip", "raw_value"]}
 sha2 = "0.10.9"
 

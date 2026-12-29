@@ -7,6 +7,11 @@ if ($Reference -ne '1.143') {
     if ($AdjustDiskScope) {throw 'Scope adjustment is only for the historical 1.143 probe'}
     $output="$PWD/.artifacts/probes-$Reference"
     $properties=@("-p:DBreezeBaseline=$Reference")
+    if ($Reference -eq '1.149') {
+        . "$PSScriptRoot/release-package.ps1"
+        $dll = Get-DBreezeReleaseDll -BuildRoot "$PWD/.artifacts/interop-build" -RequiredVersion 1.149.2026.1227
+        $properties += "-p:DBreezeAssemblyReference=$dll"
+    }
     if ($Reference -in '1.145','1.146','1.147','1.148','1.149') {
         # The benchmark still expects two pre-audit exceptions. Use the same
         # model and assertions as the rest of the benchmark on a private copy.

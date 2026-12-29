@@ -17,7 +17,11 @@ use closed::Verification;
 const SCHEMA: &str = "_DBreezeSchema";
 const JOURNAL: &str = "_DBreezeTranJrnl";
 // The closed move digest orders these differently from OpenPinned v4.
-const AUXILIARY: [&str; 2] = ["_DBreezeResources", "_DBreezeTextIndexer"];
+const AUXILIARY: [&str; 3] = [
+    "_DBreezeResources",
+    "_DBreezeTextIndexer",
+    super::super::indexer::BM25_NAME,
+];
 
 /// Independently approved local database directory and ordered placement
 /// rules. Supply absolute directories and use `None` for a MEMORY rule.

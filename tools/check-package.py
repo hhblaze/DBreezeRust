@@ -47,6 +47,8 @@ for target in targets:
                    "LICENSE":root/"LICENSE", "LICENSE-DBreeze":root/"LICENSE-DBreeze",
                    "interop.rs":root/"examples/interop.rs", "DBreezeRust_skill.md":root/"_docs/DBreezeRust_skill.md",
                    "libdbreeze.rlib":release/"libdbreeze.rlib"}
+        if not any(re.fullmatch(r"deps/serde_derive-[a-f0-9]+[.]dll", f) for f in members):
+            raise SystemExit("Missing Windows build-time serde_derive macro: " + target)
         if len(members) != len(z.infolist()) or not any(f.startswith("deps/") for f in members):
             raise SystemExit("Duplicate ZIP entries or missing dependencies")
         for path, entry in members.items():
@@ -57,6 +59,11 @@ for target in targets:
                     candidates.append(root / ".artifacts" / "target" / "release" / path)
                 contents = z.read(entry)
                 if not any(candidate.is_file() and candidate.read_bytes() == contents for candidate in candidates):
+                    raise SystemExit(f"{target} mismatch: {path}")
+            elif re.fullmatch(r"deps/serde_derive-[a-f0-9]+[.]dll", path):
+                host = root / ".artifacts" / "target" / "release"
+                candidates = [host / path, *host.glob(f"build/serde_derive/*/out/{Path(path).name}")]
+                if not any(p.is_file() and p.read_bytes() == z.read(entry) for p in candidates):
                     raise SystemExit(f"{target} mismatch: {path}")
             elif re.fullmatch(r"dependency-licenses/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", path):
                 if not entry.file_size or any(part in (".", "..") for part in path.split("/")):

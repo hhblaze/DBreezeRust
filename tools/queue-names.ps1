@@ -7,10 +7,10 @@ New-Item -ItemType Directory -Path $folder | Out-Null
 Write-Output $folder
 & ./tools/build-probes.ps1 -Reference 1.149
 $probe='.artifacts/probes-1.149/bin/Probes/release/Probes.dll'
-cargo build --locked --offline --lib
-if($LASTEXITCODE){throw 'Rust build failed'}
+. ./tools/rust-deps.ps1
+$deps=Get-DBreezeRustDependencies
 $lib='.artifacts/target/debug'
-rustc --edition 2024 -D warnings --extern "dbreeze=$lib/libdbreeze.rlib" -L "dependency=$lib/deps" tools/queue_names.rs -o "$folder/queue_names.exe"
+rustc --edition 2024 -D warnings --extern "dbreeze=$lib/libdbreeze.rlib" @deps tools/queue_names.rs -o "$folder/queue_names.exe"
 if($LASTEXITCODE){throw 'Rust queue probe build failed'}
 $options = @()
 if ($LegacyOnly) { $options += '--legacy-only' }

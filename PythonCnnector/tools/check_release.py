@@ -1,0 +1,93 @@
+"""Validate the checkout, or compare the actual PyPI payloads with this checkout."""
+import argparse
+import os
+import tarfile
+import tomllib
+import zipfile
+from email.parser import BytesParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE = ROOT.parent
+LICENSES = {"LICENSE", "LICENSE-DBreeze", "UNICODE-LICENSE.txt", "THIRD-PARTY-NOTICES.txt"}
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def check_source():
+    engine = tomllib.loads((ENGINE / "Cargo.toml").read_text("utf-8"))
+    connector = tomllib.loads((ROOT / "Cargo.toml").read_text("utf-8"))
+    version = engine["package"]["version"]
+    require(connector["package"]["version"] == version, "Connector version differs from engine")
+    require(connector["dependencies"]["dbreeze"]["version"] == "=" + version, "Engine pin differs")
+    if os.getenv("GITHUB_REF_TYPE") == "tag":
+        require(os.environ["GITHUB_REF_NAME"] == "python-v" + version, "Wrong release tag")
+    for filename in LICENSES - {"THIRD-PARTY-NOTICES.txt"}:
+        folder = ENGINE / "src/text_bm25" if filename == "UNICODE-LICENSE.txt" else ENGINE
+        require((folder / filename).read_text("utf-8") == (ROOT / filename).read_text("utf-8"),
+                f"Stale {filename}")
+    return version
+
+
+def metadata(raw, version):
+    info = BytesParser().parsebytes(raw)
+    require((info["Name"], info["Version"]) == ("dbreeze", version), "Wrong package identity")
+    require(info["Requires-Python"] == ">=3.10" and not info["Requires-Dist"], "Check requirements")
+    require(info["License-Expression"] == "BSD-2-Clause", "Check license")
+    require(set(info.get_all("License-File", [])) == LICENSES, "Incomplete notices")
+    description = info.get_payload(decode=True).decode().replace("\r\n", "\n").strip()
+    require(description == (ROOT / "PYPI.md").read_text("utf-8").strip(), "Wrong PyPI description")
+    return sorted(info.items())
+
+
+def check_archive(path, version):
+    print("Inspecting", path.name)
+    base = f"dbreeze-{version}"
+    if path.name == base + ".tar.gz":
+        with tarfile.open(path) as archive:
+            members = set(archive.getnames())
+            for name in (*LICENSES, "src/text_bm25/unicode1.bin", "PythonCnnector/Cargo.lock",
+                         "PythonCnnector/src/lib.rs", "python/dbreeze/__init__.pyi", "PYPI.md"):
+                require(f"{base}/{name}" in members, f"Source archive missing {name}")
+            for item in archive:
+                require(item.name.startswith(base + "/") and item.isfile()
+                        and not {"..", ".artifacts", ".git", "target", ".env"} & set(Path(item.name).parts),
+                        f"Unexpected member {item.name}")
+            return metadata(archive.extractfile(base + "/PKG-INFO").read(), version)
+    require(path.name.startswith(base + "-cp310-abi3-") and path.suffix == ".whl", "Wrong wheel tag")
+    with zipfile.ZipFile(path) as wheel:
+        info = base + ".dist-info/"
+        files = set(wheel.namelist())
+        native = "dbreeze/_native.pyd" if "-win_" in path.name else "dbreeze/_native.abi3.so"
+        require({n for n in files if not n.startswith(info)} ==
+                {"dbreeze/__init__.py", "dbreeze/__init__.pyi", "dbreeze/py.typed", native},
+                "Unexpected wheel contents")
+        for name in LICENSES:
+            content = wheel.read(info + "licenses/" + name).decode().replace("\r\n", "\n")
+            require(content == (ROOT / name).read_text("utf-8"), f"Wrong {name}")
+        return metadata(wheel.read(info + "METADATA"), version)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--complete", action="store_true")
+    parser.add_argument("packages", nargs="*", type=Path)
+    args = parser.parse_args()
+    version = check_source()
+    if args.complete:
+        suffixes = ("win_amd64.whl", "x86_64.whl", "aarch64.whl", "arm64.whl", ".tar.gz")
+        platforms = ("win_amd64", "manylinux", "macosx")
+        names = [p.name for p in args.packages]
+        require(len(names) == 6 and all(any(n.endswith(s) for n in names) for s in suffixes)
+                and [sum(p in n for n in names) for p in platforms] == [1, 2, 2]
+                and all(any(p in n and n.endswith("_x86_64.whl") for n in names) for p in platforms[1:]),
+                "Expected one sdist and five platform wheels")
+    results = [check_archive(p, version) for p in args.packages]
+    require(all(r == results[0] for r in results), "Inconsistent package metadata")
+
+
+if __name__ == "__main__":
+    main()

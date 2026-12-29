@@ -24,6 +24,7 @@ pub(super) enum Open<'a> {
 pub(super) struct Pins {
     // The system IDs in schema, journal, queue, resources order.
     approval: Box<[u8]>,
+    bm25: Box<[u8]>,
     // Names may change while numbers and file IDs stay the same.
     pub users: HashMap<u64, Box<[u8]>>,
 }
@@ -56,9 +57,14 @@ fn table_digest(
     width: usize,
     read_width: usize,
     consumed: Option<&HashSet<u64>>,
+    bm25: &[u8],
     mut visit: impl FnMut(u64, &[u8]) -> Result<()>,
 ) -> Result<[u8; 32]> {
     let mut digest = Sha256::new();
+    if !bm25.is_empty() {
+        digest.update(indexer::BM25_NAME.as_bytes());
+        digest.update(bm25);
+    }
     let mut ids = [0; 72];
     // The ordered schema index supplies the original, prefixed UTF-8 bytes.
     // Use registration's immutable routes, never open a user tree here.
@@ -98,6 +104,18 @@ fn table_digest(
     Ok(digest.finalize().into())
 }
 
+// Keep v4 approvals byte-identical on databases without a BM25 queue.
+// On databases with one, bind all three IDs before the ordered table rows.
+fn bm25_ids(folder: &Path, version: u8) -> Result<Box<[u8]>> {
+    let path = folder.join(indexer::BM25_NAME);
+    if version != 4 || !path.try_exists()? {
+        return Ok(Box::default());
+    }
+    let mut ids = vec![0; 72];
+    windows_ids(&path, &mut ids)?;
+    Ok(ids.into())
+}
+
 impl Pins {
     pub(super) fn preflight(folder: &Path, reference: &[u8]) -> Result<Box<Self>> {
         let version = *reference
@@ -112,6 +130,7 @@ impl Pins {
         check(ids == &reference[1..end], "Windows system files changed")?;
         Ok(Box::new(Self {
             approval: reference.into(),
+            bm25: bm25_ids(folder, version)?,
             users: HashMap::new(),
         }))
     }
@@ -121,6 +140,9 @@ impl Pins {
     }
 
     pub(super) fn system(&self, name: &str) -> &[u8] {
+        if name == indexer::BM25_NAME {
+            return &self.bm25;
+        }
         let Some(index) = SYSTEM.iter().position(|&s| s == name) else {
             return &[];
         };
@@ -133,7 +155,7 @@ impl Pins {
 
     pub(super) fn verify_tables(&mut self, config: &Configuration, schema: &Table) -> Result<()> {
         let width = self.width();
-        let digest = table_digest(config, schema, width, width, None, |id, ids| {
+        let digest = table_digest(config, schema, width, width, None, &self.bm25, |id, ids| {
             check(
                 self.users.insert(id, ids.into()).is_none(),
                 "duplicate registered table number",
@@ -199,6 +221,7 @@ impl DBreezeEngine {
             None,
             &[],
             Open::Pinned(reference),
+            crate::text_bm25::DEFAULT_SORT_BUFFER_SIZE,
         )
     }
 
@@ -221,12 +244,20 @@ impl DBreezeEngine {
         // Even when exporting v1 from a v2+ session, verify all previously
         // pinned rollback files before issuing the shorter reference.
         let read_width = state.pins.as_ref().map_or(width, |p| p.width().max(width));
+        let bm25 = bm25_ids(state.config.database_folder(), version)?;
+        if version == 4 {
+            check(
+                bm25.starts_with(state.system_ids(indexer::BM25_NAME)),
+                "pinned BM25 queue changed",
+            )?;
+        }
         let digest = table_digest(
             &state.config,
             &state.schema,
             width,
             read_width,
             Some(&state.consumed_sources),
+            &bm25,
             |number, ids| {
                 check(
                     ids.starts_with(state.user_ids(number)?),

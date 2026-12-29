@@ -5,16 +5,20 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <Import Project="Reference.props"/>
+  <ItemGroup Condition="'$(DBreezeBaseline)'=='interop'">
+    <AssemblyMetadata Include="InteropVersion" Value="$(InteropVersion)"/>
+    <AssemblyMetadata Include="InteropHash" Value="$(InteropHash)"/>
+  </ItemGroup>
   <PropertyGroup Condition="'$(DBreezeHookHash)'!=''">
     <DefineConstants>$(DefineConstants);DBREEZE_HOOKS</DefineConstants>
   </PropertyGroup>
   <!-- DBREEZE_144 marks the post-audit API shared by 1.144 through 1.149. -->
   <!-- Deployment helpers are source examples outside the exported DLL.
        Compile the originals read-only, with all outputs under .artifacts. -->
-  <PropertyGroup Condition="'$(DBreezeBaseline)'=='1.144' Or '$(DBreezeBaseline)'=='1.145' Or '$(DBreezeBaseline)'=='1.146' Or '$(DBreezeBaseline)'=='1.147' Or '$(DBreezeBaseline)'=='1.148' Or '$(DBreezeBaseline)'=='1.149'">
+  <PropertyGroup Condition="'$(DBreezeBaseline)'=='interop' Or '$(DBreezeBaseline)'=='1.144' Or '$(DBreezeBaseline)'=='1.145' Or '$(DBreezeBaseline)'=='1.146' Or '$(DBreezeBaseline)'=='1.147' Or '$(DBreezeBaseline)'=='1.148' Or '$(DBreezeBaseline)'=='1.149'">
     <DefineConstants>$(DefineConstants);DBREEZE_144</DefineConstants>
   </PropertyGroup>
-  <ItemGroup Condition="'$(DBreezeBaseline)'=='1.144' Or '$(DBreezeBaseline)'=='1.145' Or '$(DBreezeBaseline)'=='1.146' Or '$(DBreezeBaseline)'=='1.147' Or '$(DBreezeBaseline)'=='1.148' Or '$(DBreezeBaseline)'=='1.149'">
+  <ItemGroup Condition="'$(DBreezeBaseline)'=='interop' Or '$(DBreezeBaseline)'=='1.144' Or '$(DBreezeBaseline)'=='1.145' Or '$(DBreezeBaseline)'=='1.146' Or '$(DBreezeBaseline)'=='1.147' Or '$(DBreezeBaseline)'=='1.148' Or '$(DBreezeBaseline)'=='1.149'">
     <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserDateTests.cs" Link="BiserDateTests.cs"/>
     <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserUnsignedTests.cs" Link="BiserUnsignedTests.cs"/>
     <Compile Include="../../../DBreeze/DBreeze.Net8.Tests/BiserCursorTests.cs" Link="BiserCursorTests.cs"/>

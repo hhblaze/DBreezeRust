@@ -6,6 +6,7 @@ use crate::{
     utils::biser::{Compression, SetMap, decode_sets, encode_sets},
 };
 use std::{
+    collections::VecDeque,
     io,
     panic::{AssertUnwindSafe, catch_unwind},
     thread,
@@ -16,10 +17,13 @@ use std::{
 /// the database mutex. Native callbacks run on the worker, while the
 /// CLR-compatible setter dispatches each event independently.
 pub type BackgroundNotifier = Arc<dyn Fn(&str, Option<&io::Error>) + Send + Sync>;
+pub(super) const BM25_NAME: &str = "_DBreezeBM25Indexer";
+mod bm25;
 pub(super) const NAME: &str = "_DBreezeTextIndexer";
 #[derive(Default)]
 pub(super) struct Indexer {
     table: Table,
+    bm25: bm25::Queue,
     sequence: i64,
     recovered_through: i64,
     // Count durable rows per name, including batches being processed.
@@ -45,7 +49,10 @@ struct Batch {
 }
 impl State {
     pub(crate) fn require_index_idle(&self, name: &str) -> Result<()> {
-        if self.indexer.unreadable || self.indexer.pending.contains_key(name) {
+        if self.indexer.unreadable
+            || self.indexer.pending.contains_key(name)
+            || self.indexer.bm25.contains(name)
+        {
             return Err(crate::utils::FieldError::InvalidOperation.into());
         }
         Ok(())
@@ -60,6 +67,9 @@ fn decode_row(bytes: Option<Vec<u8>>) -> Result<SetMap> {
 }
 
 impl Indexer {
+    fn count(&self) -> u64 {
+        self.table.count() + self.bm25.count()
+    }
     pub(super) fn track(&mut self, tasks: &SetMap) {
         for name in tasks.keys() {
             if let Some(count) = self.pending.get_mut(name) {
@@ -108,7 +118,7 @@ impl Indexer {
                 _ => continue,
             };
             sequence = sequence.max(i64::decode(bytes)?);
-            if key.len() == 8 && !unreadable {
+            if key.len() != 10 && !unreadable {
                 match table.value(*record).and_then(decode_row) {
                     Ok(tasks) => {
                         for name in tasks.into_keys() {
@@ -121,6 +131,7 @@ impl Indexer {
         }
         Ok(Self {
             table,
+            bm25: bm25::Queue::default(),
             sequence,
             recovered_through: sequence,
             pending,
@@ -144,7 +155,8 @@ impl Indexer {
             .checked_add(1)
             .ok_or_else(|| invalid("deferred indexing sequence exhausted"))?;
         let mut table = self.table.clone();
-        table.put(self.sequence.encode()?, Some(&value))?;
+        let key = self.sequence.encode()?;
+        table.put(key, Some(&value))?;
         Ok(table)
     }
     pub(super) fn finish(&mut self, table: Table) -> Result<()> {
@@ -175,7 +187,9 @@ impl Indexer {
             keys: Vec::new(),
             tables: SetMap::new(),
             vector,
-            recovered: !vector && first.len() == 8 && i64::decode(first)? <= self.recovered_through,
+            recovered: !vector
+                && first.len() >= 8
+                && i64::decode(&first[..8])? <= self.recovered_through,
             rows: BTreeMap::new(),
         };
         let mut vectors = 0;
@@ -284,7 +298,7 @@ impl DBreezeEngine {
         }
     }
     pub fn pending_index_tasks(&self) -> Result<u64> {
-        Ok(self.lock()?.indexer.table.count())
+        Ok(self.lock()?.indexer.count())
     }
     /// Wait until dispatched indexing has finished. Drop the writing transaction
     /// first. Its reservations are retained across repeated commit cycles.
@@ -353,7 +367,7 @@ impl DBreezeEngine {
         self.schedule(state)
     }
     pub(super) fn schedule(&self, s: &mut State) -> Result<()> {
-        if s.indexer.table.count() == 0 {
+        if s.indexer.count() == 0 {
             return Ok(());
         }
         let mut handle = self
@@ -413,77 +427,124 @@ impl DBreezeEngine {
             };
             s.indexer.last_error = failure;
             s.indexer.running = false;
-            if s.indexer.table.count() == 0 {
+            if s.indexer.count() == 0 {
                 s.indexer.requested = false;
             }
             self.health.changed.notify_all();
         }
     }
     fn drain_index(&self) -> Result<Option<String>> {
-        // Never persist the skip cursor. A later pass must reconsider every row.
+        // Park failures for this pass only. Give each queue one bounded
+        // batch per round, rotating BM25 tables between chunks.
         let mut parked = None;
+        let mut failed_names = HashSet::new();
         let mut failure = None;
         let mut isolate = false;
+        let mut text_failed = false;
+        let invalid_rows = self.lock()?.indexer.bm25.invalid_rows;
+        if invalid_rows != 0 {
+            let message = format!("{invalid_rows} invalid BM25 queue records");
+            self.notify_index(
+                "TextDefferedIndexingHasFailed",
+                Some(io::Error::other(message.clone())),
+            );
+            failure = Some(message);
+        }
         loop {
-            let mut batch = {
+            let mut work = false;
+            if !text_failed {
+                match self.text_step(&mut parked, &mut isolate, &mut failure) {
+                    Ok(processed) => work = processed,
+                    Err(error) => {
+                        text_failed = true;
+                        failure = Some(error.to_string());
+                        self.notify_index("TextDefferedIndexingHasFailed", Some(error));
+                    }
+                }
+            }
+            let name = {
                 let mut s = self.lock()?;
                 if s.indexer.stopping {
                     return Ok(failure);
                 }
-                let Some(batch) = s.indexer.batch(parked.as_ref(), isolate)? else {
-                    return Ok(failure);
-                };
-                s.indexer.requested = false;
-                batch
+                s.indexer.bm25.next(&failed_names)
             };
-            #[cfg(test)]
-            {
-                let hook = self.lock()?.indexer.after_read.clone();
-                if let Some(hook) = hook {
-                    let (resume, wait) = std::sync::mpsc::channel();
-                    hook.send(resume).unwrap();
-                    wait.recv_timeout(std::time::Duration::from_secs(15))
-                        .unwrap();
+            if let Some(name) = name {
+                work = true;
+                if let Err(error) = self.bm25_step(&name) {
+                    failed_names.insert(name);
+                    failure = Some(error.to_string());
+                    self.notify_index("TextDefferedIndexingHasFailed", Some(error));
                 }
             }
-            {
-                let mut tx = self.get_transaction()?;
-                tx.synchronize_tables(
-                    &batch.tables.keys().map(String::as_str).collect::<Vec<_>>(),
-                )?;
-                // Transaction.Vector.cs defines the legacy hook as a no-op.
-                // New HNSW graphs are maintained by normal write transactions.
-                if batch.recovered
-                    && let Some(name) = tx.check_recovered_tasks(&mut batch.tables)?
-                {
-                    drop(tx);
-                    isolate = batch.keys.len() > 1;
-                    if !isolate {
-                        parked = batch.keys.pop();
-                        let reason = format!("unbound deferred WABI task for {name}");
-                        self.notify_index(
-                            "TextDefferedIndexingHasFailed",
-                            Some(io::Error::other(reason.clone())),
-                        );
-                        failure = Some(reason);
-                    }
-                    continue;
-                }
-                if !batch.vector {
-                    tx.index_pending_batch(&batch.tables)?;
-                }
-                tx.commit()?;
-            }
-            hit("index.committed");
-            let mut s = self.lock()?;
-            if s.indexer.stopping {
+            if !work {
                 return Ok(failure);
             }
-            if let Err(e) = s.indexer.acknowledge(batch.keys, batch.rows) {
-                s.fail("TextDeferredIndexer.RemoveProcessedRows");
-                return Err(e);
+        }
+    }
+
+    fn text_step(
+        &self,
+        parked: &mut Option<Vec<u8>>,
+        isolate: &mut bool,
+        failure: &mut Option<String>,
+    ) -> Result<bool> {
+        let mut batch = {
+            let s = self.lock()?;
+            if s.indexer.stopping || s.indexer.table.count() == 0 {
+                return Ok(false);
+            }
+            let Some(batch) = s.indexer.batch(parked.as_ref(), *isolate)? else {
+                return Ok(false);
+            };
+            batch
+        };
+        #[cfg(test)]
+        {
+            let hook = self.lock()?.indexer.after_read.clone();
+            if let Some(hook) = hook {
+                let (resume, wait) = std::sync::mpsc::channel();
+                hook.send(resume).unwrap();
+                wait.recv_timeout(std::time::Duration::from_secs(15))
+                    .unwrap();
             }
         }
+        if !batch.tables.is_empty() {
+            let mut tx = self.get_transaction()?;
+            tx.synchronize_tables(&batch.tables.keys().map(String::as_str).collect::<Vec<_>>())?;
+            // Transaction.Vector.cs defines the legacy hook as a no-op.
+            // New HNSW graphs are maintained by normal write transactions.
+            if batch.recovered
+                && let Some(name) = tx.check_recovered_tasks(&mut batch.tables)?
+            {
+                drop(tx);
+                *isolate = batch.keys.len() > 1;
+                if !*isolate {
+                    *parked = batch.keys.pop();
+                    let reason = format!("unbound deferred WABI task for {name}");
+                    self.notify_index(
+                        "TextDefferedIndexingHasFailed",
+                        Some(io::Error::other(reason.clone())),
+                    );
+                    *failure = Some(reason);
+                }
+                return Ok(true);
+            }
+            if !batch.vector {
+                tx.index_pending_batch(&batch.tables)?;
+            }
+            tx.commit()?;
+        }
+        hit("index.committed");
+        let mut s = self.lock()?;
+        if s.indexer.stopping {
+            return Ok(false);
+        }
+        if let Err(e) = s.indexer.acknowledge(batch.keys, batch.rows) {
+            s.fail("TextDeferredIndexer.RemoveProcessedRows");
+            return Err(e);
+        }
+        Ok(true)
     }
 }
 

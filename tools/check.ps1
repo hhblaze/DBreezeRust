@@ -45,7 +45,8 @@ try {
     Test-TableMaintenance
     & ./tools/audit-144.ps1 -WithHistory:$WithHistory
     & ./tools/interop.ps1
-    & ./tools/journal-routes.ps1 -UseExistingHooks
+    # The historical journal checks own their archived hook dependency.
+    & ./tools/journal-routes.ps1
     & ./tools/commander.ps1
     $accessors=dotnet .artifacts/oracle-1.149/bin/Oracle/release/Oracle.dll accessors
     if($LASTEXITCODE -or ($accessors -join "`n") -cne ((Get-Content tests/accessors.txt) -join "`n")){throw 'Property, link or event behavior differs'}

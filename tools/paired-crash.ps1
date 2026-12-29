@@ -1,14 +1,15 @@
 param([ValidateSet("objects","nested","vector","partial","clean")][string]$Scenario,[switch]$Prepared,[switch]$VectorDrafts,
-      [ValidateSet('commit','rollback')][string]$PriorCycle)
+      [ValidateSet('commit','rollback')][string]$PriorCycle, $Interop)
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
 & ./tools/dotnet-env.ps1
 if($VectorDrafts -and $Scenario -ne 'vector'){throw 'VectorDrafts requires -Scenario vector'}
 if($PriorCycle -and $Scenario -ne 'clean'){throw 'PriorCycle requires -Scenario clean'}
-if(!$Prepared){
+if(!$Prepared -and !$Interop){
     & ./tools/build-hooks.ps1
 }
-$oracle='.artifacts/hooks-1.149.2026.1227/bin/Oracle/release/Oracle.dll'
+$oracle = if ($Interop) { $Interop.Release.Runner } else { '.artifacts/hooks-1.149.2026.1227/bin/Oracle/release/Oracle.dll' }
+$target = if ($Interop) { $env:CARGO_TARGET_DIR } else { '.artifacts/target' }
 $isVector=$Scenario -eq 'vector'
 $isPartial=$Scenario -eq 'partial'
 $isNested=$Scenario -eq 'nested'
@@ -20,7 +21,7 @@ Write-Output $root
 . ./tools/rust-deps.ps1
 $deps = Get-DBreezeRustDependencies -BuildOptions @('--features','crash-tests')
 $rust="$root/$Scenario.exe"
-rustc --edition 2024 --extern dbreeze=.artifacts/target/debug/libdbreeze.rlib @deps $probe -o $rust
+rustc --edition 2024 --extern "dbreeze=$target/debug/libdbreeze.rlib" @deps $probe -o $rust
 if($LASTEXITCODE){throw 'Crash probe build failed'}
 
 function Invoke-PairAction([string]$RuntimeName,[string]$Action,[string]$Folder,[int]$Exit=0) {
@@ -39,7 +40,8 @@ function Invoke-PairAction([string]$RuntimeName,[string]$Action,[string]$Folder,
     }
     $mode=if($isClean){"clean-$Action"}elseif($isPartial){"pair-$Action"}elseif($isNested){"bulk-pair-$Action"}else{"cases-pair-$Action"}
     if($isClean -and $PriorCycle -and $Action -eq 'edit'){$mode+='-'+$PriorCycle.ToLowerInvariant()}
-    $observed=if($RuntimeName -eq 'net'){dotnet $oracle $Scenario $mode $Folder}else{& $rust $mode $Folder}
+    $runner = if ($Interop -and $Exit -eq 86) { $Interop.Hooks.Runner } else { $oracle }
+    $observed=if($RuntimeName -eq 'net'){dotnet $runner $Scenario $mode $Folder}else{& $rust $mode $Folder}
     if($LASTEXITCODE -ne $Exit){throw "$Scenario action $RuntimeName $Action $Folder exit $LASTEXITCODE expected $Exit"}
     if($Exit){return}
     $old=$Action -in 'base','create'
@@ -76,7 +78,9 @@ $priorHash=$env:DBREEZE_REFERENCE_SHA256
 $priorNet=$env:DBREEZE_NET_CRASH_AT
 $priorRust=$env:DBREEZE_CRASH_AT
 try{
-    $env:DBREEZE_REFERENCE_SHA256=(Get-FileHash '.artifacts/hooks-1.149.2026.1227/bin/DBreeze.Net8/release/DBreeze.dll').Hash
+    $env:DBREEZE_REFERENCE_SHA256 = if ($Interop) { $Interop.Hooks.Hash } else {
+        (Get-FileHash '.artifacts/hooks-1.149.2026.1227/bin/DBreeze.Net8/release/DBreeze.dll').Hash
+    }
     $env:DBREEZE_NET_CRASH_AT=$null
     $env:DBREEZE_CRASH_AT=$null
     if($isVector){

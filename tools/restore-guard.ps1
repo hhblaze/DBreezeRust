@@ -20,10 +20,10 @@ New-Item -ItemType Directory -Path $runRoot | Out-Null
 Write-Output $runRoot
 & ./tools/build-probes.ps1 -Reference 1.149
 $probe='.artifacts/probes-1.149/bin/Probes/release/Probes.dll'
-cargo build --locked --offline --lib
-if($LASTEXITCODE){throw 'Rust build failed'}
+. ./tools/rust-deps.ps1
+$deps=Get-DBreezeRustDependencies
 $rust="$runRoot/restore_guard.exe"
-rustc --edition 2024 -D warnings --extern dbreeze=.artifacts/target/debug/libdbreeze.rlib -L dependency=.artifacts/target/debug/deps tools/restore_guard.rs -o $rust
+rustc --edition 2024 -D warnings --extern dbreeze=.artifacts/target/debug/libdbreeze.rlib @deps tools/restore_guard.rs -o $rust
 if($LASTEXITCODE){throw 'Rust probe build failed'}
 
 # Compile each writer once. Every mode still gets its own fresh databases.
