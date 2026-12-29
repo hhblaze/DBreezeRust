@@ -10,7 +10,7 @@ description: База знаний проекта DBreezeRust.
 
 - [Создание индекса и Unicode1](text-bm25.md#unicode1-и-собственная-токенизация) — встроенный анализатор, режим готовых токенов и [замеры](../benchmarks/unicode1-tokenizer.md).
 
-- [DBreezeRust 0.118.0 и Python 0.1.0](cargo-release-0.118.0.md) — состав, проверка архивов и общий сценарий поиска.
+- [DBreezeRust 0.118.0 в crates.io](cargo-release-0.118.0.md) — контрольные суммы, подписи и [совместный выпуск с Python](python-0.118.0.md#выпуск-из-main).
 - [DBreeze .NET, Rust и SQLite](https://github.com/hhblaze/DBreeze/blob/master/Documentation/benchmarks/DBreezeVsSQLite.md) — единый обновляемый отчёт о производительности.
 
 - [RandomKeySorter within one transaction](rks-batches.md) — flush sizes, memory and key repetition on Windows x64, 29 December 2026.

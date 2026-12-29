@@ -67,5 +67,5 @@ DBreeze Rust reads and writes the DBreeze file format. File exchange targets dat
 
 ## Benchmarks
 
-- [Latest Windows x64 comparison of DBreeze .NET, DBreeze Rust and SQLite](https://github.com/hhblaze/DBreeze/blob/master/Documentation/benchmarks/DBreezeVsSQLite.md)
-- [DBreeze Rust 0.117.0 vs. DBreeze .NET 1.149 on Windows x64](https://github.com/hhblaze/DBreezeRust/blob/main/_docs/benchmarks/windows-dbreeze-rust-1.149.md)
+[Latest Windows x64 comparison of DBreeze .NET, DBreeze Rust and SQLite](https://github.com/hhblaze/DBreeze/blob/master/Documentation/benchmarks/DBreezeVsSQLite.md)
+
