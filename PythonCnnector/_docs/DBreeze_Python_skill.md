@@ -1,6 +1,6 @@
 # DBreeze for Python applications
 
-Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use standard CPython 3.10 or later with the GIL enabled. The cp310-abi3 wheel is specific to the operating system and CPU architecture. This release targets Windows x64, Linux with glibc on x64 and ARM64, and macOS on Intel and Apple silicon. No .NET runtime or database service is required.
+Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use standard CPython 3.10 or later with the GIL enabled. The cp310-abi3 wheel is specific to the operating system and CPU architecture. Version 0.118.0 ships wheels for Windows x64, Linux with glibc 2.17 or newer on x64 and ARM64, and macOS on Intel. The initial release has no native Apple silicon wheel. No .NET runtime or database service is required.
 
 ## Open, write and read
 
