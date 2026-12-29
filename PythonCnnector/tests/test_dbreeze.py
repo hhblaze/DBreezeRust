@@ -123,9 +123,15 @@ class ConnectorTests(unittest.TestCase):
             with db.transaction() as tx:
                 tx.text_bm25_create("s", {})
                 tx.text_bm25_insert_batch("s", [{"id": i, "text": {"body": "word"}} for i in range(32)])
-                self.assertTrue(any(f.startswith(".dbreeze-bm25-") for f in os.listdir(folder)))
+                # Windows deletes on close. Unix unlinks each run immediately after opening it.
+                visible = any(f.startswith(".dbreeze-bm25-") for f in os.listdir(folder))
+                self.assertEqual(visible, os.name == "nt")
                 tx.commit()
             self.assertFalse(any(f.startswith(".dbreeze-bm25-") for f in os.listdir(folder)))
+            with db.transaction() as tx:
+                result = tx.text_bm25_search("s", text="word", limit=32)
+                self.assertCountEqual([item["id"] for item in result["items"]], range(32))
+                self.assertEqual(tx.text_bm25_verify("s")["df"], {"word": 32})
 
     def test_deferred_indexing(self):
         with dbreeze.Engine() as engine:
