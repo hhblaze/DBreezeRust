@@ -2,7 +2,7 @@
 
 ![DBreeze logo](https://raw.githubusercontent.com/hhblaze/DBreeze/master/Documentation/DBreezeLogo2026_K.png)
 
-# DBreeze Rust
+# DBreeze Rust 
 
 **An embedded key–value database with full-text and vector search for Rust.**
 
