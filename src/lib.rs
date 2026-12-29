@@ -18,6 +18,7 @@ pub mod objects;
 pub mod remote;
 pub use remote::DBreezeRemoteEngine;
 pub mod storage;
+pub mod text_bm25;
 pub mod text_search;
 mod transactions;
 mod turbo_quant;

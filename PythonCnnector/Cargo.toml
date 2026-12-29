@@ -1,0 +1,22 @@
+[workspace]
+
+[package]
+name = "dbreeze-python"
+version = "0.118.0"
+rust-version = "1.89"
+description = "Python bindings for the DBreeze embedded database"
+license = "BSD-2-Clause"
+repository = "https://github.com/hhblaze/DBreezeRust"
+readme = "README.md"
+edition = "2024"
+publish = false
+include = ["/src/**", "/tests/*.py", "/Cargo.toml", "/Cargo.lock", "/README.md", "/PYPI.md"]
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+dbreeze = { path = "..", version = "=0.118.0" }
+pyo3 = { version = "0.30.1", features = ["abi3-py310"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }

@@ -69,6 +69,7 @@ impl Mode {
 #[derive(Default)]
 pub(super) struct Auxiliary {
     pub queue: Mode,
+    pub bm25: Mode,
     pub resources: Mode,
     pub torn_queue: bool,
 }
@@ -100,9 +101,12 @@ impl Auxiliary {
         }
         let (queue, torn_queue) = inspect_file(&folder.join(super::indexer::NAME))?;
         let (resources, torn_resources) = inspect_file(&folder.join("_DBreezeResources"))?;
+        let (bm25, torn_bm25) = inspect_file(&folder.join(super::indexer::BM25_NAME))?;
+        check(!torn_bm25, "incomplete BM25 rollback marker")?;
         check(!torn_resources, "incomplete resources rollback marker")?;
         Ok(Self {
             queue,
+            bm25,
             resources,
             torn_queue,
         })

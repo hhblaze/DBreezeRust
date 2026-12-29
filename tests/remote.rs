@@ -891,3 +891,40 @@ fn dispose_before_open_leaves_the_directory_absent() -> Result<()> {
     assert!(!path.exists());
     Ok(())
 }
+
+#[test]
+fn remote_bm25_opens_only_after_first_deferred_write() -> Result<()> {
+    use dbreeze::text_bm25::{Definition, Document};
+    for local_writer in [false, true] {
+        let home = root();
+        let data = home.join("tenant/db");
+        let remote = || -> Result<DBreezeEngine> {
+            DBreezeEngine::with_config(config(Arc::new(RemoteTablesHandler::new(&home)?)))
+        };
+        {
+            let db = if local_writer {
+                DBreezeEngine::open(&data)?
+            } else {
+                remote()?
+            };
+            let mut tx = db.get_transaction()?;
+            tx.text_bm25_create("s", &Definition::default())?;
+            tx.commit()?;
+            assert!(!data.join("_DBreezeBM25Indexer").try_exists()?);
+            tx.text_bm25_insert_deferred(
+                "s",
+                Document {
+                    id: 1,
+                    text: [("body".into(), "remote".into())].into(),
+                    ..Default::default()
+                },
+            )?;
+            tx.commit()?;
+        }
+        let db = remote()?;
+        db.wait_for_text_indexing()?;
+        assert_eq!(db.get_transaction()?.text_bm25_verify("s")?.count, 1);
+        assert!(data.join("_DBreezeBM25Indexer").try_exists()?);
+    }
+    Ok(())
+}

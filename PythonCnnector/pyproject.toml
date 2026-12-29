@@ -1,0 +1,30 @@
+[build-system]
+requires = ["maturin>=1.14,<2"]
+build-backend = "maturin"
+
+[project]
+name = "dbreeze"
+dynamic = ["version"]
+requires-python = ">=3.10"
+description = "Embedded transactional key-value database with BM25, vector and hybrid search"
+readme = "PYPI.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE", "LICENSE-DBreeze", "UNICODE-LICENSE.txt", "THIRD-PARTY-NOTICES.txt"]
+keywords = ["dbreeze", "embedded-database", "key-value", "bm25", "hybrid-search"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Database :: Database Engines/Servers",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/hhblaze/DBreezeRust"
+Documentation = "https://github.com/hhblaze/DBreezeRust/tree/python-v0.118.0/PythonCnnector"
+Issues = "https://github.com/hhblaze/DBreezeRust/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "dbreeze._native"
+locked = true

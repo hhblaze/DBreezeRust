@@ -47,7 +47,14 @@ impl DBreezeEngine {
         mut state: MutexGuard<'a, State>,
         mut tables: Tables,
         tasks: &SetMap,
+        bm25: Vec<String>,
     ) -> Result<()> {
+        if !bm25.is_empty() {
+            // Reserve the wake-up before any participant can commit. The
+            // worker must acquire this writer's reservation before reading.
+            state.arm_bm25(bm25)?;
+            self.schedule(&mut state)?;
+        }
         // CaptureWriteTables includes writers opened in earlier cycles of
         // this transaction. A reservation alone has no tree. A consumed
         // donor is absent from State until a writer explicitly recreates it.
