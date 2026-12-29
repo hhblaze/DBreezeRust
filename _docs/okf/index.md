@@ -6,6 +6,8 @@ description: База знаний проекта DBreezeRust.
 
 # Организация проекта
 
+- [DBreeze Python 0.118.0](python-0.118.0.md) — PyPI, ABI, дистрибутивы и проверка примеров.
+
 - [Создание индекса и Unicode1](text-bm25.md#unicode1-и-собственная-токенизация) — встроенный анализатор, режим готовых токенов и [замеры](../benchmarks/unicode1-tokenizer.md).
 
 - [DBreezeRust 0.118.0 и Python 0.1.0](cargo-release-0.118.0.md) — состав, проверка архивов и общий сценарий поиска.

@@ -1,10 +1,10 @@
 # DBreeze for Python applications
 
-Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use a standard CPython 3.13 x64 Windows environment with the matching wheel. No .NET runtime or database service is required.
+Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use standard CPython 3.10 or later with the GIL enabled. The cp310-abi3 wheel is specific to the operating system and CPU architecture. Version 0.118.0 ships wheels for Windows x64, Linux with glibc 2.17 or newer on x64 and ARM64, and macOS on Intel. The initial release has no native Apple silicon wheel. No .NET runtime or database service is required.
 
 ## Open, write and read
 
-Install the supplied wheel into the application environment with `python -m pip install --no-index path/to/the.whl`. Import `Engine` from `dbreeze`. Use a single long-lived engine per path. `Engine.open()` gives an in-memory database. Close the engine before handing a disk database to a different process or runtime.
+Install from PyPI with `python -m pip install --only-binary=:all: dbreeze==0.118.0`. Verify with `python -m pip show dbreeze`. For an offline install use `python -m pip install --no-index path/to/the.whl`. Import `Engine` from `dbreeze`. Use a single long-lived engine per path. `Engine.open()` gives an in-memory database. Close the engine before handing a disk database to a different process or runtime.
 
 ```python
 from dbreeze import Engine
@@ -235,3 +235,54 @@ The title match wins text rank one. The exact vector match wins vector rank one.
 - `text_bm25_stats` returns the frequency map. `text_bm25_verify_summary` checks internal consistency without returning that map. `text_bm25_verify` also returns it. Rebuild regenerates derived data from the indexed documents. It cannot infer missing application edits. Commit `text_bm25_compact` after requesting compaction.
 - Configure `Engine.open(path, bm25_sort_buffer_size=40 * 1024 * 1024)` for the default 40 MiB per growing sort buffer. Large local sorts may use temporary files. This setting does not bound total process memory.
 - Catch `DBreezeError` outside the transaction block and inspect `code` and `operation`. Check the definition, ID, field names, metadata types and vector space first. Preserve a closed backup of the complete database before destructive maintenance.
+
+## Parameter and return value reference
+
+The wheel ships `py.typed` and Python signatures. Parameters after `*` are keyword-only. The Python and embedded Rust versions are both 0.118.0.
+
+### Engine and tables
+
+| Call | Behavior |
+| --- | --- |
+| `Engine(path=None, *, bm25_sort_buffer_size=None)` or `Engine.open(...)` | A string or path-like object selects a directory. Omit the path for memory. The optional buffer is a positive byte count per growing BM25 sort buffer. `None` uses 41,943,040 bytes (40 MiB). |
+| `db.transaction()` | Return a thread-bound transaction. Use it as a context manager. Close active transactions before `db.close()`. |
+| `tx.synchronize_tables(*names)` | Reserve the write set before writing. Pass table names as separate arguments. |
+| `tx.insert(table, key, value)` | Return `False` for a new key and `True` for an update. Use `None` for a stored null. |
+| `tx.select(table, key, *, value_type=bytes)` | Return a `Row(exists, value)`. Check `exists` before using `value`. |
+| `tx.remove_key(table, key)` | Return `True` if a key was removed. |
+| `tx.scan(table, *, key_type=bytes, value_type=bytes, backward=False, limit=1000, start=None, inclusive=True)` | Return a list of decoded pairs. Set the key and value codecs explicitly. Pass the last key with `inclusive=False` on the next page. |
+| `tx.commit()`, `tx.rollback()`, `tx.close()` | Return `None`. Commit makes changes durable for a disk database. Rollback discards pending writes. Closing ends the transaction. |
+
+### Index definitions and writes
+
+- `text_bm25_create(table, schema)` accepts a dictionary. Defaults are one `body` field, `weight=1.0`, `b=0.75`, `k1=1.2`, `idf="Positive"`, `analyzer="Unicode1"` and empty metadata. Supply 1–256 distinct field names, positive weights, `0 <= b <= 1` and nonnegative `k1`. The alternative IDF mode is `"Fts5Compat"`.
+- Declare metadata types in `schema["metadata"]` and pass values in `document["meta"]`. Vectors are disabled with `dimension=0` and an empty `space`. For vectors set both a positive dimension and a nonempty space name. `single_precision=False` keeps double precision.
+- Use `text_bm25_insert(table, document, *, deferred_indexing=False)` or `text_bm25_insert_batch(table, documents, *, deferred_indexing=False)`. Always provide an explicit nonnegative signed 64-bit `id`. Use a `text` mapping for Unicode1 or a `fields` mapping of token lists for PretokenizedV1. Optional keys include `meta`, `vector`, `space` and a string `source_version`.
+- Use `text_bm25_remove(table, doc_id, *, deferred_indexing=False)` or `text_bm25_remove_batch(table, ids, *, deferred_indexing=False)`. Create, insert, remove and rebuild return `None`. Always commit the write transaction.
+
+### Queries and inspection
+
+- `text_bm25_search(table, **query)`, `text_vector_search(table, **query)` and `text_hybrid_rrf_search(table, **query)` return a dictionary. Their `_batch(table, queries)` variants return one dictionary per input in order. Pass query keys directly to single searches. Use dictionaries in batches.
+- Use `text` or `tokens` for lexical input. `all=False` matches any term. Set `all=True` to require every term. Set `limit=10` and `explain=False` by default. Supply `vector` and `space` for vector search. `hnsw=False`, `candidate_budget=1000` and `exact_fallback=True` are the vector defaults.
+- Hybrid search defaults to `text_window=50`, `vector_window=50`, `text_weight=1.0`, `vector_weight=1.0` and `c=60`. For external rankings `fuse_rrf(lists, *, allowed=None, c=60, limit=10)` returns a list of hits directly. Each channel supplies `ids` and optionally `window` and `weight`.
+- `text_bm25_pending(table)` returns the number of pending IDs. `text_bm25_stats(table)` and `text_bm25_verify(table)` return `revision`, `count`, `lengths` and `df`. `text_bm25_verify_summary(table)` replaces the frequency map with a distinct term count named `terms`.
+- `text_bm25_rebuild(table, graph_table=None)` rebuilds derived records. A graph needs its own fresh table. `text_bm25_compact(table)` returns the number of pages marked for reuse. Commit either operation in a separate write transaction after draining pending work.
+
+### Check a small synchronous batch
+
+```python
+from dbreeze import Engine
+
+with Engine.open(bm25_sort_buffer_size=40 * 1024 * 1024) as db:
+    with db.transaction() as tx:
+        tx.text_bm25_create("parts", {})
+        tx.commit()
+    with db.transaction() as tx:
+        docs = [{"id": 8, "text": {"body": "brass seal"}}]
+        tx.text_bm25_insert_batch("parts", docs, deferred_indexing=False)
+        tx.commit()
+    with db.transaction() as tx:
+        assert tx.text_bm25_pending("parts") == 0
+        assert tx.text_bm25_verify_summary("parts")["terms"] == 2
+        assert tx.text_bm25_stats("parts")["df"]["seal"] == 1
+```

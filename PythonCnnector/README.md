@@ -4,7 +4,7 @@ DBreeze stores ordered keys, values and search indexes in your process. The whee
 
 ## Install
 
-Use standard CPython 3.10 or later with the GIL enabled. Install a binary wheel for your platform with:
+Use standard CPython 3.10 or later with the GIL enabled. The initial wheels support Windows x64, Linux x64 and ARM64 with glibc 2.17 or newer, and macOS on Intel. There is no native Apple silicon wheel in the initial release. Install a binary wheel for your platform with:
 
 ```sh
 python -m pip install --only-binary=:all: dbreeze==0.118.0

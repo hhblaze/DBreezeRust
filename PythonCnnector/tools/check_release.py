@@ -5,6 +5,7 @@ import tarfile
 import tomllib
 import zipfile
 from email.parser import BytesParser
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,13 +79,18 @@ def main():
     args = parser.parse_args()
     version = check_source()
     if args.complete:
-        suffixes = ("win_amd64.whl", "x86_64.whl", "aarch64.whl", "arm64.whl", ".tar.gz")
-        platforms = ("win_amd64", "manylinux", "macosx")
-        names = [p.name for p in args.packages]
-        require(len(names) == 6 and all(any(n.endswith(s) for n in names) for s in suffixes)
-                and [sum(p in n for n in names) for p in platforms] == [1, 2, 2]
-                and all(any(p in n and n.endswith("_x86_64.whl") for n in names) for p in platforms[1:]),
-                "Expected one sdist and five platform wheels")
+        names = {p.name for p in args.packages}
+        prefix = f"dbreeze-{version}-cp310-abi3-"
+        expected = (
+            "win_amd64.whl",
+            "manylinux*_x86_64.whl",
+            "manylinux*_aarch64.whl",
+            "macosx_*_x86_64.whl",
+        )
+        require(len(names) == len(args.packages) == len(expected) + 1
+                and f"dbreeze-{version}.tar.gz" in names
+                and all(any(fnmatchcase(n, prefix + pattern) for n in names) for pattern in expected),
+                "Expected one sdist, Windows x64, Linux x64 and ARM64, and macOS Intel")
     results = [check_archive(p, version) for p in args.packages]
     require(all(r == results[0] for r in results), "Inconsistent package metadata")
 

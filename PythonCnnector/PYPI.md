@@ -4,7 +4,7 @@ DBreeze is an embedded database for ordered key-value tables, ranked text search
 
 ## Install
 
-Use standard CPython 3.10 or later with the GIL enabled. Install a binary wheel with the following command.
+Use standard CPython 3.10 or later with the GIL enabled. The initial wheels support Windows x64, Linux x64 and ARM64 with glibc 2.17 or newer, and macOS on Intel. There is no native Apple silicon wheel in the initial release. Install a binary wheel with the following command.
 
 ```sh
 python -m pip install --only-binary=:all: dbreeze
