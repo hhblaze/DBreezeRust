@@ -38,13 +38,13 @@ def check_word():
         return matches[0]
     programs = []
     for block in blocks:
-        if block.startswith(("from dbreeze import ", "from time import ", "years = ")):
+        if block.startswith(("from dbreeze import ", "from concurrent.futures import ", "years = ")):
             if block.startswith("from dbreeze import tokenize"):
                 code, output = block.rsplit("\n", 1)
                 block = code.replace("print(", "assert (") + " == " + repr(output)
             if 'index = "notes-bm25"' in block:
                 block += "\n" + listing("    with db.transaction() as tx:\n        tx.text_bm25_insert")
-            if block.startswith("from time import "):
+            if 'index = "manuals-bm25"' in block and "def manual(" in block:
                 block += "\n" + listing("    q = dict(") + "\n" + listing("    with db.transaction() as tx:\n        tx.synchronize_tables")
             if 'def import_articles(' in block:
                 block = ('from dbreeze import Engine\nwith Engine.open("articles-db") as db, db.transaction() as tx:\n'

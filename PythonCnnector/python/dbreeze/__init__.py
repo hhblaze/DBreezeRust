@@ -1,13 +1,23 @@
 """DBreezeRust. Write operations are committed only by an explicit commit()."""
 
 import json
+from collections.abc import Iterable
 from threading import get_ident, local
 from typing import NamedTuple
 from weakref import ref
 
 from . import _native
+from ._native import CancellationToken
 
-__all__ = ["DBreezeError", "Engine", "Row", "Transaction", "fuse_rrf", "tokenize"]
+__all__ = [
+    "CancellationToken",
+    "DBreezeError",
+    "Engine",
+    "Row",
+    "Transaction",
+    "fuse_rrf",
+    "tokenize",
+]
 
 
 class DBreezeError(Exception):
@@ -21,7 +31,10 @@ def _invoke(fn, *args, operation=None):
     try:
         return fn(*args)
     except (ValueError, RuntimeError, OSError, TypeError, OverflowError) as exc:
+        if isinstance(exc, RuntimeError) and len(exc.args) == 2 and exc.args[0] == "IndexingFailed":
+            raise DBreezeError("IndexingFailed", operation or fn.__name__, exc.args[1]) from exc
         known = {
+            "Busy",
             "InvalidParameter",
             "SchemaMismatch",
             "WrongThread",
@@ -79,6 +92,10 @@ class Row(NamedTuple):
     value: bytes | str | int | None
 
 
+def _codec(kind):
+    return kind is bytes or kind is str or kind is int
+
+
 def _encode(data):
     if type(data) is bytes:
         return data
@@ -113,10 +130,31 @@ class Engine:
     def open(cls, path=None, *, bm25_sort_buffer_size=None):
         return cls(path, bm25_sort_buffer_size=bm25_sort_buffer_size)
 
-    def transaction(self):
+    def _require_no_transaction(self, operation):
         active = getattr(self._local, "active", None)
         if active is not None and active() is not None:
-            raise DBreezeError("ActiveTransaction", "transaction")
+            raise DBreezeError("ActiveTransaction", operation)
+
+    def pending_index_tasks(self) -> int:
+        """Count WABI and BM25 queue records across this engine, not document IDs."""
+        return _invoke(self._native.pending_index_tasks)
+
+    def wait_for_text_indexing(self) -> bool:
+        """Wait for engine-wide indexing to finish. Return True or raise IndexingFailed.
+
+        Close the calling thread's transaction first, including after commit.
+        Continuous writes may keep this call waiting indefinitely.
+        """
+        self._require_no_transaction("wait_for_text_indexing")
+        return _invoke(self._native.wait_for_text_indexing)
+
+    def resume_text_indexing(self) -> None:
+        """Schedule retained work after a failure. Wait separately to check its outcome."""
+        self._require_no_transaction("resume_text_indexing")
+        _invoke(self._native.resume_text_indexing)
+
+    def transaction(self):
+        self._require_no_transaction("transaction")
         tx = Transaction(self, _invoke(self._native.begin))
         self._local.active = ref(tx)
         return tx
@@ -143,15 +181,23 @@ class Transaction:
         if get_ident() != self._owner:
             raise DBreezeError("WrongThread", "close")
         if self._session is not None:
-            _invoke(self._session.close)
-            self._session = None
-            self._engine._local.active = None
+            try:
+                _invoke(self._session.close)
+            finally:
+                self._session = None
+                self._engine._local.active = None
 
     def __enter__(self):
         return self
 
     def __exit__(self, *_):
         self.close()
+
+    def _check(self, name):
+        if get_ident() != self._owner:
+            raise DBreezeError("WrongThread", name)
+        if self._session is None:
+            raise DBreezeError("Closed", name)
 
     def _call(self, name, *args, operation=None):
         if self._session is None:
@@ -177,22 +223,90 @@ class Transaction:
     def remove_key(self, table, key):
         return self._call("remove_key", table, _encode(key))
 
+    def select_many(
+        self,
+        table: str,
+        keys: Iterable[bytes | str | int],
+        *,
+        value_type: type = bytes,
+    ) -> list[Row]:
+        """Read a finite, single-type key batch in order with one native job.
+
+        Duplicates and missing rows keep their positions. The batch is materialized
+        in memory. An invalid key or undecodable value reports a zero-based position.
+        """
+        op = "select_many"
+        self._check(op)
+        if isinstance(keys, (bytes, str)) or not _codec(value_type):
+            raise DBreezeError("InvalidParameter", op)
+        try:
+            iterator = iter(keys)
+        except TypeError as exc:
+            raise DBreezeError("InvalidParameter", op, "expected an iterable of keys") from exc
+        encoded = []
+        kind = None
+        for i, key in enumerate(iterator):
+            if kind is None:
+                kind = type(key)
+            if type(key) is not kind:
+                raise DBreezeError("InvalidParameter", op, f"mixed key types at position {i}")
+            try:
+                encoded.append(_encode(key))
+            except (DBreezeError, UnicodeError) as exc:
+                raise DBreezeError("InvalidParameter", op, f"invalid key at position {i}") from exc
+        if not encoded:
+            return []
+        rows = self._call(op, table, encoded)
+        result = []
+        for i, (exists, value) in enumerate(rows):
+            try:
+                result.append(Row(exists, _decode(value, value_type)))
+            except (DBreezeError, UnicodeError) as exc:
+                raise DBreezeError(
+                    "InvalidParameter", op, f"cannot decode value at position {i}"
+                ) from exc
+        return result
+
     def scan(
         self,
-        table,
+        table: str,
         *,
-        key_type=bytes,
-        value_type=bytes,
-        backward=False,
-        limit=1000,
-        start=None,
-        inclusive=True,
-    ):
-        """Read a bounded page. Continue with start=last_key and inclusive=False."""
-        values = self._call(
-            "scan", table, backward, limit, None if start is None else _encode(start), inclusive
-        )
-        return [(_decode(key, key_type), _decode(value, value_type)) for key, value in values]
+        key_type: type = bytes,
+        value_type: type = bytes,
+        backward: bool = False,
+        limit: int = 1000,
+        start: bytes | str | int | None = None,
+        inclusive: bool = True,
+        stop: bytes | str | int | None = None,
+        stop_inclusive: bool = False,
+        prefix: bytes | str | None = None,
+    ) -> list[tuple[bytes | str | int, bytes | str | int | None]]:
+        """Read a page in traversal order from start (included) to stop (excluded).
+
+        A str or bytes prefix intersects the range. An empty prefix matches nothing.
+        For the next page, set start to the last key and inclusive=False.
+        """
+        self._check("scan")
+        if prefix is not None and type(prefix) not in (bytes, str):
+            raise DBreezeError("InvalidParameter", "scan", "expected a bytes or str prefix")
+        bounds = [type(k) for k in (start, stop, prefix) if k is not None]
+        if any(kind is not bounds[0] for kind in bounds):
+            raise DBreezeError("InvalidParameter", "scan", "bounds must have the same type")
+        try:
+            limits = (
+                None if start is None else (_encode(start), inclusive),
+                None if stop is None else (_encode(stop), stop_inclusive),
+                None if prefix is None else _encode(prefix),
+            )
+        except (DBreezeError, UnicodeError) as exc:
+            raise DBreezeError("InvalidParameter", "scan", "invalid bound") from exc
+        values = self._call("scan", table, backward, limit, limits)
+        try:
+            return [(_decode(key, key_type), _decode(value, value_type)) for key, value in values]
+        except (DBreezeError, UnicodeError) as exc:
+            if stop is None and prefix is None:
+                raise
+            raise DBreezeError("InvalidParameter", "scan", "cannot decode page") from exc
 
     def _search(self, op, table, data=None):
         payload = _invoke(_json, data, operation=op)
@@ -236,20 +350,58 @@ class Transaction:
     def text_bm25_compact(self, table):
         return self._search("compact", table)
 
-    def text_bm25_search(self, table, **query):
-        return self.text_bm25_search_batch(table, [query])[0]
+    def _rank(self, op, table, queries, token, operation):
+        self._check(operation)
+        if token is not None:
+            if not isinstance(token, CancellationToken):
+                raise DBreezeError("InvalidParameter", operation, "expected CancellationToken")
+            if token.is_cancelled:
+                raise DBreezeError("Cancelled", operation)
+        batch = list(queries)
+        for query in batch:
+            if isinstance(query, dict) and "cancel_token" in query:
+                raise DBreezeError(
+                    "InvalidParameter", operation, "pass cancel_token outside the batch"
+                )
+        # Preserve the short operation names of legacy request and engine errors.
+        payload = _invoke(_json, batch, operation=op)
+        result = self._call("search", op, table, payload, token, operation=op)
+        if result is None:
+            raise DBreezeError("Cancelled", operation)
+        return json.loads(result)
 
-    def text_bm25_search_batch(self, table, queries):
-        return self._search("text", table, list(queries))
+    def text_bm25_search(
+        self, table: str, *, cancel_token: CancellationToken | None = None, **query
+    ) -> dict:
+        """Rank documents by BM25 or BM25F. An optional token requests cooperative cancellation."""
+        return self._rank("text", table, [query], cancel_token, "text_bm25_search")[0]
 
-    def text_vector_search(self, table, **query):
-        return self.text_vector_search_batch(table, [query])[0]
+    def text_bm25_search_batch(
+        self, table: str, queries: Iterable[dict], *, cancel_token: CancellationToken | None = None
+    ) -> list[dict]:
+        """Run queries in order. Cancellation raises Cancelled without partial results."""
+        return self._rank("text", table, queries, cancel_token, "text_bm25_search_batch")
 
-    def text_vector_search_batch(self, table, queries):
-        return self._search("vector", table, list(queries))
+    def text_vector_search(
+        self, table: str, *, cancel_token: CancellationToken | None = None, **query
+    ) -> dict:
+        """Rank documents by vector similarity. An optional token requests cooperative cancellation."""
+        return self._rank("vector", table, [query], cancel_token, "text_vector_search")[0]
 
-    def text_hybrid_rrf_search(self, table, **query):
-        return self.text_hybrid_rrf_search_batch(table, [query])[0]
+    def text_vector_search_batch(
+        self, table: str, queries: Iterable[dict], *, cancel_token: CancellationToken | None = None
+    ) -> list[dict]:
+        """Run queries in order. Cancellation raises Cancelled without partial results."""
+        return self._rank("vector", table, queries, cancel_token, "text_vector_search_batch")
 
-    def text_hybrid_rrf_search_batch(self, table, queries):
-        return self._search("hybrid", table, list(queries))
+    def text_hybrid_rrf_search(
+        self, table: str, *, cancel_token: CancellationToken | None = None, **query
+    ) -> dict:
+        """Combine text and vector rankings by reciprocal rank fusion. An optional token requests cooperative cancellation."""
+        return self._rank("hybrid", table, [query], cancel_token, "text_hybrid_rrf_search")[0]
+
+    def text_hybrid_rrf_search_batch(
+        self, table: str, queries: Iterable[dict], *, cancel_token: CancellationToken | None = None
+    ) -> list[dict]:
+        """Run queries in order. Cancellation raises Cancelled without partial results."""
+        return self._rank("hybrid", table, queries, cancel_token, "text_hybrid_rrf_search_batch")

@@ -1,10 +1,10 @@
 # DBreeze for Python applications
 
-Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use standard CPython 3.10 or later with the GIL enabled. The cp310-abi3 wheel is specific to the operating system and CPU architecture. Version 0.118.0 ships wheels for Windows x64, Linux with glibc 2.17 or newer on x64 and ARM64, and macOS on Intel. The initial release has no native Apple silicon wheel. No .NET runtime or database service is required.
+Use this guide when writing Python code that opens a DBreeze database, reads or writes ordered keys, or uses ranked text and hybrid search. The `dbreeze` wheel contains the Rust engine. Use standard CPython 3.10 or later with the GIL enabled. The cp310-abi3 wheel is specific to the operating system and CPU architecture. Python 0.118.1 embeds DBreezeRust 0.118.0. The release matrix targets wheels for Windows x64, Linux with glibc 2.17 or newer on x64 and ARM64, and macOS on Intel. Apple silicon is outside this matrix. No .NET runtime or database service is required.
 
 ## Open, write and read
 
-Install from PyPI with `python -m pip install --only-binary=:all: dbreeze==0.118.0`. Verify with `python -m pip show dbreeze`. For an offline install use `python -m pip install --no-index path/to/the.whl`. Import `Engine` from `dbreeze`. Use a single long-lived engine per path. `Engine.open()` gives an in-memory database. Close the engine before handing a disk database to a different process or runtime.
+After publication, install from PyPI with `python -m pip install --only-binary=:all: dbreeze==0.118.1`. Verify with `python -m pip show dbreeze`. For an offline install use `python -m pip install --no-index path/to/the.whl`. Import `Engine` from `dbreeze`. Use a single long-lived engine per path. `Engine.open()` gives an in-memory database. Close the engine before handing a disk database to a different process or runtime.
 
 ```python
 from dbreeze import Engine
@@ -24,6 +24,126 @@ with Engine.open("catalog") as db:
 - Each thread owns its transaction. Do not nest transactions on one thread or share a transaction between workers. Keep the entire transaction inside a synchronous function when using an async application. Never suspend it across `await`.
 - Use `bytes`, UTF-8 `str`, or signed 64-bit `int` consistently for keys and values. The default read type is bytes. A stored `None` has `exists=True`. A missing row has `exists=False`. Use `remove_key(table, key)` for deletion.
 - Read pages with `scan(table, key_type=int, value_type=str, limit=1000)`. Continue with `start=page[-1][0], inclusive=False`. For descending traversal add `backward=True` to every call. Fresh transactions can see intervening writes.
+
+## Read several keys in one call
+
+`tx.select_many(table, keys, *, value_type=bytes)` returns a list of `Row` objects. One nonempty batch makes one native request in the current transaction. Key order and duplicates are preserved. A missing key, a stored null and empty bytes remain distinct.
+
+```python
+from dbreeze import Engine, Row
+
+with Engine.open() as db:
+    with db.transaction() as tx:
+        tx.insert("values", 3, None)
+        tx.insert("values", 5, b"")
+        tx.insert("values", 7, b"seven")
+        keys = (key for key in [7, 4, 3, 7, 5])
+        rows = tx.select_many("values", keys)
+        assert rows == [
+            Row(True, b"seven"), Row(False, None),
+            Row(True, None), Row(True, b"seven"), Row(True, b""),
+        ]
+        tx.commit()
+```
+
+Use a finite iterable of one key type, including a generator. Wrap a single string or bytes key in a list. A bare string, bare bytes, mixed key types, bool, None and integers outside Int64 raise `InvalidParameter`. Choose `bytes`, `str` or `int` as the value type. A read or decoding error ends the call without a partial result. Positions in diagnostics start at zero. Generator exceptions propagate. Both input keys and output rows occupy memory. Start with 100–1,000 small keys per call and reduce that size for large values. A batch sees the same transaction state as repeated calls to `select`.
+
+## Read a bounded prefix in either direction
+
+```python
+from dbreeze import Engine
+
+with Engine.open() as db:
+    with db.transaction() as tx:
+        for i in range(5):
+            tx.insert("catalog", f"book/{i}", i)
+        tx.insert("catalog", "pen/1", 6)
+        tx.commit()
+    with db.transaction() as tx:
+        opts = dict(prefix="book/", stop="book/4", limit=2,
+                    key_type=str, value_type=int)
+        first = tx.scan("catalog", **opts)
+        second = tx.scan("catalog", start=first[-1][0],
+                         inclusive=False, **opts)
+        assert [v for k, v in first + second] == [0, 1, 2, 3]
+        tail = tx.scan("catalog", prefix="book/", backward=True,
+                       start="book/4", stop="book/2",
+                       stop_inclusive=True, value_type=int)
+        assert [v for k, v in tail] == [4, 3, 2]
+```
+
+The traversal includes `start` and excludes `stop` by default. Change these ends independently with `inclusive` and `stop_inclusive`. In reverse order, start is the upper bound. An empty intersection returns an empty list. Use `limit=0` for no results. The default limit is 1,000.
+
+`prefix=None` imposes no restriction. An empty prefix (`""` or `b""`) matches nothing. An empty start or stop is a real key. Prefixes use bytes or strings. Supply a single type for all explicit bounds. Key decoding uses `key_type` independently. Strings compare by their UTF-8 bytes, without case folding. Keep direction, prefix and stop unchanged when continuing from the last key with `inclusive=False`. Use a matching key codec when feeding a decoded key into the next page. Pages can observe different commits.
+
+## Wait for deferred changes
+
+```python
+from dbreeze import Engine, DBreezeError
+
+with Engine.open() as db:
+    with db.transaction() as tx:
+        tx.text_bm25_create("notes", {})
+        tx.commit()
+    with db.transaction() as tx:
+        item = {"id": 7, "text": {"body": "brass seal"}}
+        tx.text_bm25_insert("notes", item, deferred_indexing=True)
+        tx.commit()
+
+    # The writer has left its context.
+    try:
+        db.wait_for_text_indexing()
+    except DBreezeError as exc:
+        print(exc.operation, exc.code, str(exc))
+        raise
+    assert db.pending_index_tasks() == 0
+    with db.transaction() as tx:
+        result = tx.text_bm25_search("notes", text="brass")
+        assert result["items"][0]["id"] == 7
+```
+
+- `db.wait_for_text_indexing()` releases the GIL and waits until no indexing work is requested or running. It returns `True` on success. It has no timeout or cancellation parameter. New writers can keep it waiting indefinitely. Close the writer first. Even after commit, an open transaction on the calling thread makes wait and resume raise `ActiveTransaction`.
+- `db.pending_index_tasks()` counts WABI and BM25 queue records across the engine. A record can cover multiple IDs. The count can change immediately. Use `tx.text_bm25_pending(table)` for the pending IDs in one index. A zero count alone cannot establish that the last pass succeeded.
+- On `IndexingFailed`, inspect the cause, correct it, then call `db.resume_text_indexing()` outside a transaction. It returns `None` after requesting work or finding an empty queue. Follow it with another wait. A repeated request does not start a second worker. Avoid an unconditional retry loop.
+- Closing the engine while a transaction is open raises `ActiveTransaction`. A simultaneous engine operation such as a wait can raise `Busy` on close. Let it finish before retrying close. A closed engine raises `Closed`. A failed session worker raises `WorkerFailed`.
+
+## Cancel a search from another thread
+
+```python
+from concurrent.futures import ThreadPoolExecutor
+from dbreeze import CancellationToken, DBreezeError, Engine
+
+def search(db, token):
+    with db.transaction() as tx:
+        try:
+            return tx.text_bm25_search(
+                "notes", text="seal", cancel_token=token
+            )
+        except DBreezeError as exc:
+            if exc.code != "Cancelled":
+                raise
+            # This transaction is still usable by its owner.
+            assert tx.text_bm25_stats("notes")["count"] == 1
+            return None
+
+with Engine.open() as db:
+    with db.transaction() as tx:
+        tx.text_bm25_create("notes", {})
+        tx.text_bm25_insert("notes", {"id": 7, "text": {"body": "seal"}})
+        tx.commit()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        token = CancellationToken()
+        future = pool.submit(search, db, token)
+        token.cancel()  # A user stopped the search.
+        answer = future.result()
+        assert answer is None or answer["items"][0]["id"] == 7
+```
+
+Pass `cancel_token=` to `text_bm25_search`, `text_vector_search`, `text_hybrid_rrf_search` or their three batch variants. For example, `tx.text_bm25_search_batch("notes", [{"text": "seal"}], cancel_token=token)`. Supply one token outside the query dictionaries. The default is `None`. A wrong token type or a token inside a batch item raises `InvalidParameter`.
+
+Share a token across independent searches to cancel them together. `cancel()` is thread-safe, returns `None` and can be repeated. The read-only flag `is_cancelled` never resets. Create a fresh token for another search. Only the transaction owner may use the transaction.
+
+Cancellation takes effect at a checkpoint. An HNSW traversal, a postings block, a hit explanation or fusion can delay the response. A racing call may return a complete result or raise `DBreezeError` with code `Cancelled` and the public method name. No partial batch is returned. The vector flag `partial` keeps its normal meaning. The caller still chooses whether to commit or roll back. Cancellation does not affect writes, indexing or standalone `fuse_rrf`.
 
 ## Choose a search profile
 
@@ -143,7 +263,6 @@ Use `weight` and `b` per field for BM25F. The defaults are 1 and 0.75. The satur
 For a reproducible example, run this script in a new directory. The titles table contains the lookup projection only. Keep the complete source elsewhere if you need to change the profile.
 
 ```python
-from time import monotonic, sleep
 from dbreeze import Engine
 
 index = "manuals-bm25"
@@ -204,14 +323,8 @@ with Engine.open("manuals-db") as db:
         tx.text_bm25_remove(index, 103, deferred_indexing=True)
         tx.commit()
 
-    until = monotonic() + 15
-    while True:
-        with db.transaction() as tx:
-            if tx.text_bm25_pending(index) == 0:
-                break
-        if monotonic() >= until:
-            raise TimeoutError("Index still has pending edits")
-        sleep(0.02)
+    db.wait_for_text_indexing()
+
 
     with db.transaction() as tx:
         assert tx.text_bm25_verify_summary(index)["count"] == 2
@@ -230,7 +343,7 @@ The title match wins text rank one. The exact vector match wins vector rank one.
 ## Writes and maintenance
 
 - `text_bm25_insert` and `text_bm25_insert_batch` replace complete documents, including metadata and coordinates. Use `text_bm25_remove` or `text_bm25_remove_batch` for deletion. Application-table writes never update the search index automatically.
-- Default indexing is synchronous. Pass `deferred_indexing=True` to a write for background work. Validation and tokenization still happen in the calling transaction. A later synchronous update supersedes pending work for the same ID. Search sees the last indexed document until the new version is applied. Stop writers and poll with a deadline in fresh transactions before maintenance.
+- Default indexing is synchronous. Pass `deferred_indexing=True` to a write for background work. Validation and tokenization still happen in the calling transaction. A later synchronous update supersedes pending work for the same ID. Search sees the last indexed document until the new version is applied. Stop writers, close their transactions and call `db.wait_for_text_indexing()` before maintenance.
 - To backfill an existing application table, read a bounded page, finish the reader, convert rows to documents, write a batch and advance the checkpoint only after commit. Pause writes or reconcile inserts, changes and deletions before cutover.
 - `text_bm25_stats` returns the frequency map. `text_bm25_verify_summary` checks internal consistency without returning that map. `text_bm25_verify` also returns it. Rebuild regenerates derived data from the indexed documents. It cannot infer missing application edits. Commit `text_bm25_compact` after requesting compaction.
 - Configure `Engine.open(path, bm25_sort_buffer_size=40 * 1024 * 1024)` for the default 40 MiB per growing sort buffer. Large local sorts may use temporary files. This setting does not bound total process memory.
@@ -238,7 +351,7 @@ The title match wins text rank one. The exact vector match wins vector rank one.
 
 ## Parameter and return value reference
 
-The wheel ships `py.typed` and Python signatures. Parameters after `*` are keyword-only. The Python and embedded Rust versions are both 0.118.0.
+The wheel ships `py.typed` and Python signatures. Parameters after `*` are keyword-only. The Python version is 0.118.1 and the embedded engine is 0.118.0.
 
 ### Engine and tables
 
@@ -250,7 +363,7 @@ The wheel ships `py.typed` and Python signatures. Parameters after `*` are keywo
 | `tx.insert(table, key, value)` | Return `False` for a new key and `True` for an update. Use `None` for a stored null. |
 | `tx.select(table, key, *, value_type=bytes)` | Return a `Row(exists, value)`. Check `exists` before using `value`. |
 | `tx.remove_key(table, key)` | Return `True` if a key was removed. |
-| `tx.scan(table, *, key_type=bytes, value_type=bytes, backward=False, limit=1000, start=None, inclusive=True)` | Return a list of decoded pairs. Set the key and value codecs explicitly. Pass the last key with `inclusive=False` on the next page. |
+| `tx.scan(table, *, key_type=bytes, value_type=bytes, backward=False, limit=1000, start=None, inclusive=True, stop=None, stop_inclusive=False, prefix=None)` | Return a list of decoded pairs. Set the key and value codecs explicitly. Pass the last key with `inclusive=False` on the next page. |
 | `tx.commit()`, `tx.rollback()`, `tx.close()` | Return `None`. Commit makes changes durable for a disk database. Rollback discards pending writes. Closing ends the transaction. |
 
 ### Index definitions and writes

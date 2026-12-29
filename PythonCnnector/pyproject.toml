@@ -21,7 +21,7 @@ classifiers = [
 
 [project.urls]
 Source = "https://github.com/hhblaze/DBreezeRust"
-Documentation = "https://github.com/hhblaze/DBreezeRust/tree/python-v0.118.0/PythonCnnector"
+Documentation = "https://github.com/hhblaze/DBreezeRust/tree/python-v0.118.1/PythonCnnector"
 Issues = "https://github.com/hhblaze/DBreezeRust/issues"
 
 [tool.maturin]

@@ -2,7 +2,7 @@
 
 [package]
 name = "dbreeze-python"
-version = "0.118.0"
+version = "0.118.1"
 rust-version = "1.89"
 description = "Python bindings for the DBreeze embedded database"
 license = "BSD-2-Clause"

@@ -2,20 +2,32 @@
 //! Each Python transaction owns a worker. The worker borrows its Arc locally
 //! and drops the DBreeze transaction on the thread that created it. Only owned
 //! requests cross the channel; no Python reference is used without the GIL.
-use dbreeze::{DBreezeEngine, Scan, Transaction, text_bm25::*};
+mod bounds;
+mod engine;
+mod search;
+
+use dbreeze::{Transaction, text_bm25::*};
+use engine::Engine;
 use pyo3::{
     exceptions::{PyOSError, PyRuntimeError, PyValueError},
     prelude::*,
 };
+use search::CancellationToken;
 use serde_json::Value;
 use std::{
     io::{self, Result as Io},
-    path::PathBuf,
-    sync::{Arc, mpsc},
+    sync::mpsc,
     thread::{self, JoinHandle, ThreadId},
 };
 
 type Job = Box<dyn FnOnce(&mut Transaction<'_>) + Send>;
+type ValueRow = (bool, Option<Vec<u8>>);
+
+fn read_row(t: &mut Transaction<'_>, table: &str, key: Vec<u8>) -> Io<ValueRow> {
+    let row = t.select::<_, Vec<u8>>(table, key)?;
+    Ok((row.exists(), row.value()?))
+}
+
 type Pair = (Vec<u8>, Option<Vec<u8>>);
 
 fn error(e: io::Error) -> PyErr {
@@ -32,88 +44,10 @@ fn closed() -> PyErr {
     PyRuntimeError::new_err("Closed")
 }
 
-#[pyclass]
-struct Engine {
-    db: Option<Arc<DBreezeEngine>>,
+fn worker_failed() -> PyErr {
+    PyRuntimeError::new_err("WorkerFailed")
 }
 
-#[pymethods]
-impl Engine {
-    #[new]
-    #[pyo3(signature=(path=None,bm25_sort_buffer_size=None))]
-    fn new(
-        py: Python<'_>,
-        path: Option<PathBuf>,
-        bm25_sort_buffer_size: Option<usize>,
-    ) -> PyResult<Self> {
-        let db = py
-            .detach(move || match bm25_sort_buffer_size {
-                Some(bytes) => {
-                    if path
-                        .as_deref()
-                        .and_then(|p| p.to_str())
-                        .is_some_and(|s| s.trim().is_empty())
-                    {
-                        return Err(io::Error::new(
-                            io::ErrorKind::InvalidInput,
-                            "empty database path",
-                        ));
-                    }
-                    dbreeze::Configuration {
-                        folder: path,
-                        ..Default::default()
-                    }
-                    .with_bm25_sort_buffer_size(bytes)
-                    .open()
-                }
-                None => match path {
-                    Some(p) => DBreezeEngine::open(p),
-                    None => DBreezeEngine::memory(),
-                },
-            })
-            .map_err(error)?;
-        Ok(Self {
-            db: Some(Arc::new(db)),
-        })
-    }
-    fn close(&mut self, py: Python<'_>) -> PyResult<()> {
-        if self.db.as_ref().is_some_and(|db| Arc::strong_count(db) > 1) {
-            return Err(PyRuntimeError::new_err("ActiveTransaction"));
-        }
-        let db = self.db.take();
-        py.detach(move || drop(db));
-        Ok(())
-    }
-    fn begin(&self, py: Python<'_>) -> PyResult<Session> {
-        let db = self.db.as_ref().ok_or_else(closed)?.clone();
-        let (sender, receiver) = mpsc::channel::<Job>();
-        let (ready, wait) = mpsc::sync_channel(1);
-        let worker = thread::Builder::new()
-            .name("dbreeze-python".into())
-            .spawn(move || match db.get_transaction() {
-                Ok(mut tx) => {
-                    if ready.send(Ok(())).is_err() {
-                        return;
-                    }
-                    for job in receiver {
-                        job(&mut tx);
-                    }
-                }
-                Err(e) => {
-                    let _ = ready.send(Err(e));
-                }
-            })
-            .map_err(error)?;
-        py.detach(move || wait.recv())
-            .map_err(|_| closed())?
-            .map_err(error)?;
-        Ok(Session {
-            owner: thread::current().id(),
-            sender: Some(sender),
-            worker: Some(worker),
-        })
-    }
-}
 #[pyclass]
 struct Session {
     owner: ThreadId,
@@ -139,9 +73,9 @@ impl Session {
             .send(Box::new(move |t| {
                 let _ = reply.send(f(t));
             }))
-            .map_err(|_| closed())?;
+            .map_err(|_| worker_failed())?;
         py.detach(move || wait.recv())
-            .map_err(|_| closed())?
+            .map_err(|_| worker_failed())?
             .map_err(error)
     }
 }
@@ -189,32 +123,44 @@ impl Session {
         table: String,
         key: Vec<u8>,
     ) -> PyResult<(bool, Option<Vec<u8>>)> {
+        self.run(py, move |t| read_row(t, &table, key))
+    }
+    fn select_many(
+        &self,
+        py: Python<'_>,
+        table: String,
+        keys: Vec<Vec<u8>>,
+    ) -> PyResult<Vec<ValueRow>> {
         self.run(py, move |t| {
-            let row = t.select::<_, Vec<u8>>(&table, key)?;
-            Ok((row.exists(), row.value()?))
+            keys.into_iter()
+                .enumerate()
+                .map(|(i, key)| {
+                    read_row(t, &table, key)
+                        .map_err(|e| io::Error::new(e.kind(), format!("position {i}: {e}")))
+                })
+                .collect()
         })
     }
+
     fn remove_key(&self, py: Python<'_>, table: String, key: Vec<u8>) -> PyResult<bool> {
         self.run(py, move |t| t.remove_key(&table, key))
     }
-    #[pyo3(signature=(table,backward,limit,start,inclusive))]
     fn scan(
         &self,
         py: Python<'_>,
         table: String,
         backward: bool,
         limit: usize,
-        start: Option<Vec<u8>>,
-        inclusive: bool,
+        bounds: bounds::Limits,
     ) -> PyResult<Vec<Pair>> {
+        self.check()?;
+        if limit == 0 {
+            return Ok(Vec::new());
+        }
+        let Some(s) = bounds::scan(backward, bounds).map_err(error)? else {
+            return Ok(Vec::new());
+        };
         self.run(py, move |t| {
-            let mut s = Scan::default().pin_snapshot().eager();
-            if backward {
-                s = s.backward();
-            }
-            if let Some(key) = start {
-                s = s.start(key, inclusive)?;
-            }
             t.scan::<Vec<u8>, Vec<u8>>(&table, s)?
                 .take(limit)
                 .map(|row| {
@@ -225,6 +171,18 @@ impl Session {
                 .collect()
         })
     }
+    fn search(
+        &self,
+        py: Python<'_>,
+        method: String,
+        table: String,
+        data: String,
+        token: Option<&CancellationToken>,
+    ) -> PyResult<Option<String>> {
+        let flag = token.map(|t| t.flag.clone());
+        self.run(py, move |t| search::search(t, &method, &table, &data, flag))
+    }
+
     fn dispatch(
         &self,
         py: Python<'_>,
@@ -256,18 +214,6 @@ fn dispatch(t: &mut Transaction<'_>, op: &str, table: &str, data: &str) -> Io<St
             table,
             serde_json::from_str::<Option<String>>(data)?.as_deref(),
         )?,
-        "text" | "hybrid" | "vector" => {
-            let queries: Vec<Query> = serde_json::from_str(data)?;
-            let answers = queries
-                .iter()
-                .map(|q| match op {
-                    "text" => t.text_bm25_search(table, q),
-                    "vector" => t.text_vector_search(table, q),
-                    _ => t.text_hybrid_rrf_search(table, q),
-                })
-                .collect::<Io<Vec<_>>>()?;
-            return Ok(serde_json::to_string(&answers)?);
-        }
         _ => return Err(io::Error::other("InvalidParameter")),
     }
     Ok("null".into())
@@ -296,6 +242,7 @@ fn rrf(py: Python<'_>, data: String) -> PyResult<String> {
 
 #[pymodule]
 fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<CancellationToken>()?;
     m.add_class::<Engine>()?;
     m.add_class::<Session>()?;
     m.add_function(wrap_pyfunction!(analyze, m)?)?;
